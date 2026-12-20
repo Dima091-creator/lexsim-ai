@@ -317,7 +317,7 @@
     <string name="voice_permission">Mikrofon uchun ruxsat</string>
     <string name="voice_permission_hint">Android oynasida ruxsat bering</string>
     <string name="voice_listening">Sizni tinglayapman</string>
-    <string name="voice_listening_hint">Oʻz soʻzlaringiz bilan aytib bering, bir daqiqagacha. Ovoz telefondan chiqmaydi.</string>
+    <string name="voice_listening_hint">Oʻz soʻzlaringiz bilan aytib bering, bir daqiqagacha. Internet boʻlsa, yozuvni server aniqlaydi.</string>
     <string name="voice_processing">Savolni aniqlayapman…</string>
     <string name="voice_processing_hint">Mikrofon yopildi. Biroz kuting</string>
     <string name="voice_loading">Ovoz tayyorlanmoqda…</string>

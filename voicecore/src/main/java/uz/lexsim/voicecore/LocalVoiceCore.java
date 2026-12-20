@@ -46,6 +46,14 @@ public final class LocalVoiceCore implements VoiceCore {
         return router;
     }
 
+    /** Вопросы распознаёт сервер, а модели телефона остаются запасными. */
+    public void useCloud(CloudEngine.Transcriber cloud) {
+        for (VoiceLanguage each : VoiceLanguage.values()) {
+            RecognitionEngine local = router.engineFor(each);
+            if (local != null) router.use(each, new CloudEngine(cloud, local));
+        }
+    }
+
     /** Запасной вариант: распознаёт служба телефона, а не модели внутри приложения. */
     public void useSystemRecognition(boolean enabled) {
         useSystemRecognition = enabled;

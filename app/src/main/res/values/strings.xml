@@ -317,7 +317,7 @@
     <string name="voice_permission">Нужен доступ к микрофону</string>
     <string name="voice_permission_hint">Разрешите его в окне Android</string>
     <string name="voice_listening">Слушаю вас</string>
-    <string name="voice_listening_hint">Рассказывайте своими словами, до минуты. Звук не покидает телефон.</string>
+    <string name="voice_listening_hint">Рассказывайте своими словами, до минуты. Когда есть интернет, запись распознаёт сервер.</string>
     <string name="voice_processing">Разбираю вопрос…</string>
     <string name="voice_processing_hint">Микрофон выключен. Подождите немного</string>
     <string name="voice_loading">Готовлю голос…</string>

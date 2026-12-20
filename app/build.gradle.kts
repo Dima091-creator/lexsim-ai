@@ -1,6 +1,14 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+}
+
+// Временный ключ для показа. Файл local.properties не попадает в git; после сдачи ключ уедет на сервер.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use(::load)
 }
 
 android {
@@ -14,6 +22,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+        val groqKey = localProperties.getProperty("GROQ_API_KEY").orEmpty().trim()
+        buildConfigField("String", "GROQ_API_KEY", "\"$groqKey\"")
         ndk {
             // Остальные наборы команд нужны только эмуляторам и удвоили бы размер APK.
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")

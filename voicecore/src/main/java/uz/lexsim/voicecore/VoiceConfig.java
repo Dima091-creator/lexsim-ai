@@ -31,6 +31,15 @@ public final class VoiceConfig {
             "mehnat shartnomasi",
             "ishdan bo'shatish");
 
+    /** Подсказка серверному распознаванию: задаёт алфавит и знакомит с частыми словами. */
+    public static String speechHint(VoiceLanguage language) {
+        return switch (language) {
+            case UZ -> "Oʻzbek tilida, lotin yozuvida: " + String.join(", ", HOTWORDS_UZ) + ".";
+            case RU -> "Вопрос о правах: зарплата, увольнение, аренда, алименты, пенсия.";
+            case EN -> "";
+        };
+    }
+
     private VoiceConfig() {
     }
 
