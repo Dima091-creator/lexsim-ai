@@ -22,6 +22,7 @@ class SettingsStore(context: Context) {
             putString(MODE, next.mode.name)
             putStringSet(TOPICS, next.topics.map { it.name }.toSet())
             putBoolean(ONBOARDING_DONE, next.onboardingDone)
+            putBoolean(CLOUD_UZBEK, next.cloudUzbek)
         }
         state.value = next
     }
@@ -34,6 +35,7 @@ class SettingsStore(context: Context) {
             .mapNotNull { name -> Topic.entries.find { it.name == name } }
             .toSet(),
         onboardingDone = prefs.getBoolean(ONBOARDING_DONE, false),
+        cloudUzbek = prefs.getBoolean(CLOUD_UZBEK, false),
     )
 
     private fun deviceLanguage(): AppLanguage =
@@ -44,5 +46,6 @@ class SettingsStore(context: Context) {
         const val MODE = "mode"
         const val TOPICS = "topics"
         const val ONBOARDING_DONE = "onboarding_done"
+        const val CLOUD_UZBEK = "cloud_uzbek"
     }
 }

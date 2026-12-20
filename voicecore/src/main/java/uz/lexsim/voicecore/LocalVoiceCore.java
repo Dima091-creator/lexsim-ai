@@ -29,16 +29,23 @@ public final class LocalVoiceCore implements VoiceCore {
     private AudioFocusRequest focus;
     private VoiceLanguage language = VoiceLanguage.RU;
     private boolean useSystemRecognition;
+    private final boolean offlineModels;
     private Question question;
     private Reply reply;
 
     public LocalVoiceCore(Context context) {
+        this(context, true);
+    }
+
+    /** {@code offlineModels} выключен в лёгкой сборке: моделей в APK нет, распознаёт только сервер. */
+    public LocalVoiceCore(Context context, boolean offlineModels) {
+        this.offlineModels = offlineModels;
         app = context.getApplicationContext();
         audio = app.getSystemService(AudioManager.class);
         system = new SystemRecognition(app);
         speech = new SystemSpeech(app);
-        router.use(VoiceLanguage.RU, new RussianEngine(app));
-        router.use(VoiceLanguage.UZ, new UzbekEngine(app));
+        router.use(VoiceLanguage.RU, offlineModels ? new RussianEngine(app) : new NoModelEngine());
+        router.use(VoiceLanguage.UZ, offlineModels ? new UzbekEngine(app) : new NoModelEngine());
     }
 
     /** Сюда подключается серверное распознавание, если узбекская модель на телефоне окажется слабой. */
@@ -273,7 +280,7 @@ public final class LocalVoiceCore implements VoiceCore {
         @Override public void onStarted() {
             if (reply != this) return;
             callback.onStarted();
-            if (reply != this || !VoiceConfig.supportsVoiceStop(language) || !microphoneAllowed()) return;
+            if (reply != this || !offlineModels || !VoiceConfig.supportsVoiceStop(language) || !microphoneAllowed()) return;
             stopListener = StopListener.start(app, text,
                 () -> main.post(() -> {
                     if (reply == this) callback.onVoiceStopReady();

@@ -21,6 +21,11 @@ interface AiGateway {
     /** Ответ всегда JSON, который подходит под [ChatRequest.schema]. */
     @Throws(IOException::class)
     fun chat(request: ChatRequest): JSONObject
+
+    companion object {
+        /** Служебное поле ответа: какая модель отвечала. */
+        const val MODEL = "_model"
+    }
 }
 
 class ChatRequest(

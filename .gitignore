@@ -31,3 +31,4 @@ voicecore/src/main/assets/
 results.csv
 *.wav
 release/
+__pycache__/

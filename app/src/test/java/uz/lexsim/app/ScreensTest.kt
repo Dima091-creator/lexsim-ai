@@ -1,10 +1,12 @@
 package uz.lexsim.app
 
+import android.os.Looper
 import android.Manifest
 import android.animation.ValueAnimator
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
@@ -12,6 +14,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -53,6 +56,8 @@ private const val TABLET = "w1280dp-h800dp-land-hdpi"
 private const val TABLET_PORTRAIT = "w800dp-h1280dp-port-hdpi"
 
 /** Проверяет поведение экранов и сохраняет их снимки в `app/build/screens`. */
+private const val LABOR_CODE = "Трудовой кодекс Республики Узбекистан"
+
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ScreensTest {
@@ -90,6 +95,15 @@ class ScreensTest {
         compose.waitForIdle()
     }
 
+    /** Ответ готовится в фоновом потоке, а Robolectric сам главный поток не двигает. */
+    private fun waitForAnswer() {
+        compose.waitUntil(5_000) {
+            shadowOf(Looper.getMainLooper()).idle()
+            !viewModel.isAnswering
+        }
+        compose.waitForIdle()
+    }
+
     private fun shot(name: String) = compose.onRoot().captureRoboImage("build/screens/$name.png")
 
     private fun allScreens(prefix: String) {
@@ -102,8 +116,8 @@ class ScreensTest {
             "chat" to Routes.CHAT,
             "history" to Routes.HISTORY,
             "laws" to Routes.LAWS,
-            "act" to Routes.act("labor"),
-            "article" to Routes.article("labor-253"),
+            "act" to Routes.act("-6257288"),
+            "article" to Routes.article("lex:-6257288:m253"),
             "cases" to Routes.cases("work"),
             "progress" to Routes.PROGRESS,
             "subscription" to Routes.SUBSCRIPTION,
@@ -166,12 +180,19 @@ class ScreensTest {
         start()
         shot("tablet-home")
         go(Routes.CHAT)
-        compose.onNodeWithText(text(R.string.chat_2_title)).performClick()
-        compose.onNodeWithText(text(R.string.chat_2_question)).assertIsDisplayed()
+        compose.runOnIdle {
+            viewModel.send("test")
+            viewModel.openConversation(null)
+        }
+        compose.onNodeWithText("test").performClick()
+        compose.onAllNodesWithText("test").assertCountEquals(2)
         shot("tablet-chat")
         go(Routes.LAWS)
-        compose.onNodeWithText(text(R.string.act_labor)).performClick()
-        compose.onNodeWithText(text(R.string.article_heading, "253")).assertIsDisplayed()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText(LABOR_CODE).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(LABOR_CODE).performClick()
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithText(text(R.string.article_heading, "1")).fetchSemanticsNodes().isNotEmpty()
+        }
         shot("tablet-laws")
     }
 
@@ -208,6 +229,7 @@ class ScreensTest {
         go(Routes.CHAT)
         compose.onNode(hasSetTextAction()).performTextInput("test?")
         compose.onNodeWithContentDescription(text(R.string.chat_send)).performClick()
+        waitForAnswer()
         compose.onNodeWithText(text(R.string.chat_no_answer)).assertExists()
         compose.onNodeWithText(text(R.string.chat_disclaimer)).assertIsDisplayed()
         shot("phone-chat-refusal")
@@ -233,11 +255,12 @@ class ScreensTest {
         compose.runOnIdle { core.listening!!.onResult(RecognitionResult("aliment uchun", VoiceLanguage.RU)) }
         compose.onNode(hasSetTextAction()).assertTextContains("Aliment uchun")
         compose.runOnIdle { assertEquals(Routes.CHAT, nav.currentDestination?.route) }
-        assertTrue(viewModel.sentIn(null).isEmpty())
+        assertTrue(viewModel.chats.isEmpty())
         shot("voice-question-in-field")
 
         compose.onNodeWithContentDescription(text(R.string.chat_send)).performClick()
-        compose.runOnIdle { assertEquals(text(R.string.chat_no_answer), core.spoken) }
+        waitForAnswer()
+        assertEquals(text(R.string.chat_no_answer), core.spoken)
         compose.runOnIdle { core.speaking!!.onStarted() }
         compose.onNodeWithText(text(R.string.voice_reading)).assertIsDisplayed()
         compose.runOnIdle { core.speaking!!.onVoiceStopReady() }
@@ -256,6 +279,7 @@ class ScreensTest {
         go(Routes.CHAT)
         compose.onNode(hasSetTextAction()).performTextInput("test?")
         compose.onNodeWithContentDescription(text(R.string.chat_send)).performClick()
+        waitForAnswer()
         compose.runOnIdle { assertNull(core.spoken) }
     }
 
@@ -269,7 +293,7 @@ class ScreensTest {
         compose.onNodeWithContentDescription(text(R.string.chat_mic)).performClick()
         compose.runOnIdle { core.listening!!.onResult(RecognitionResult("aliment", VoiceLanguage.RU)) }
         compose.onNode(hasSetTextAction()).assertTextContains("test aliment")
-        compose.runOnIdle { assertEquals("salary", viewModel.conversationId) }
+        compose.runOnIdle { assertNull(viewModel.conversationId) }
     }
 
     @Test
@@ -325,7 +349,7 @@ class ScreensTest {
         compose.runOnIdle {
             core.listening!!.onListening()
             core.listening!!.onLevel(0.6f)
-            core.listening!!.onPartial(text(R.string.chat_1_question))
+            core.listening!!.onPartial(text(R.string.chat_greeting))
         }
         shot("voice-tablet")
     }
@@ -339,7 +363,7 @@ class ScreensTest {
         compose.onNodeWithContentDescription(text(R.string.chat_mic)).performClick()
         compose.runOnIdle {
             core.listening!!.onListening()
-            core.listening!!.onPartial(text(R.string.chat_1_question))
+            core.listening!!.onPartial(text(R.string.chat_greeting))
         }
         compose.onNode(hasSetTextAction()).assertIsDisplayed()
         compose.onNodeWithText(text(R.string.voice_done)).assertIsDisplayed()

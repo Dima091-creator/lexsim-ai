@@ -1,0 +1,31 @@
+id;topic;language;question;expected
+1;WORK;ru;Начальник второй месяц не отдаёт зарплату, что мне делать?;lex:-6257288:m333|lex:-6257288:m253
+2;WORK;uz;Ish beruvchi ikki oydan beri maoshimni bermayapti, nima qilsam boʻladi?;lex:-6257288:m333|lex:-6257288:m253
+3;WORK;ru;Меня сокращают. За какой срок должны предупредить?;lex:-6257288:m165
+4;WORK;uz;Meni sababsiz ishdan boʻshatishdi, qanday qilib qaytib ishga tiklanaman?;lex:-6257288:m174|lex:-6257288:m560|lex:-6257288:m161
+5;WORK;ru;Я беременна, могут ли меня уволить?;lex:-6257288:m408|lex:-6257288:m163
+6;WORK;uz;Yiliga necha kun mehnat taʼtili olishim kerak?;lex:-6257288:m217
+7;WORK;ru;Сколько доплачивают, если оставляют работать вечером сверх нормы?;lex:-6257288:m262
+8;WORK;uz;Oʻz arizam bilan ishdan ketsam, necha kun oldin aytishim kerak?;lex:-6257288:m160
+9;WORK;ru;Какой максимальный испытательный срок на новой работе?;lex:-6257288:m130
+10;HOUSING;ru;Хозяин квартиры посреди договора поднял плату, это законно?;lex:-180552:m611
+11;HOUSING;uz;Uy egasi ijara haqini birdan ikki baravar oshirdi, haqqi bormi?;lex:-180552:m611
+12;HOUSING;ru;Хозяин требует съехать завтра, хотя договор ещё действует;lex:-180552:m615|lex:-180552:m616|lex:-6445145:m47
+13;HOUSING;uz;Ijaradagi kvartirada kapital taʼmirni kim qilishi kerak?;lex:-180552:m610
+14;HOUSING;ru;Квартиру, которую я снимаю, продали. Мой договор ещё действует?;lex:-180552:m604
+15;HOUSING;uz;Uyimiz davlat ehtiyoji uchun buzilyapti, oʻrniga nima berishadi?;lex:-106136:m27|lex:-6445145:m47
+16;FAMILY;ru;Сколько алиментов платят на двоих детей?;lex:-104720:m99
+17;FAMILY;uz;Bitta bola uchun aliment oylikning qancha qismi boʻladi?;lex:-104720:m99
+18;FAMILY;ru;Как делят квартиру, купленную в браке, после развода?;lex:-104720:m27|lex:-104720:m23
+19;FAMILY;uz;Xotinim homilador, ajrashishga ariza bersam boʻladimi?;lex:-104720:m39
+20;FAMILY;uz;Otamdan meros qolgan uy ajrashganda boʻlinadimi?;lex:-104720:m25
+21;SHOPPING;ru;Купил телефон, через неделю он перестал включаться. Что требовать от магазина?;lex:-4704:m13|lex:-4704:m14|lex:-4704:m15
+22;SHOPPING;uz;Doʻkondan olgan poyabzalim oʻlchami toʻgʻri kelmadi, almashtirib berishadimi?;lex:-4704:m18
+23;SHOPPING;ru;За сколько дней магазин обязан заменить бракованный холодильник?;lex:-4704:m14
+24;SHOPPING;uz;Sotuvchi chek bermayapti, shunday qilishga haqqi bormi?;lex:-4704:m10
+25;PENSION;ru;В каком возрасте женщина выходит на пенсию?;lex:-112314:m7
+26;PENSION;uz;Ish stajim 12 yil, menga pensiya tayinlashadimi?;lex:-112314:m8|lex:-112314:m29
+27;PENSION;ru;Куда идти оформлять пенсию по возрасту?;lex:-112314:m43
+28;BUSINESS;ru;Налоговая при камеральной проверке пришла ко мне в магазин, имеет право?;lex:-4674902:m138
+29;BUSINESS;uz;Soliq auditi haqida meni necha kun oldin ogohlantirishlari kerak?;lex:-4674902:m140
+30;BUSINESS;uz;Hokimiyat doʻkonimni homiylikka majburlayapti, bu toʻgʻrimi?;lex:-97664:m241^4|lex:-111453:m192^4

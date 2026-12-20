@@ -13,6 +13,9 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import java.util.Locale
 import uz.lexsim.app.settings.AppLanguage
 import uz.lexsim.app.settings.SettingsStore
@@ -20,7 +23,14 @@ import uz.lexsim.app.ui.LexSimApp
 import uz.lexsim.app.voice.VoiceController
 
 class MainActivity : ComponentActivity() {
-    private val viewModel: AppViewModel by viewModels()
+    private val viewModel: AppViewModel by viewModels {
+        viewModelFactory {
+            initializer {
+                val app = application as LexSimApplication
+                AppViewModel(createSavedStateHandle(), app.chatStore, { question, previous -> app.assistant.answer(question, previous) })
+            }
+        }
+    }
     private lateinit var store: SettingsStore
     private val voice: VoiceController by lazy { (application as LexSimApplication).voice }
     private lateinit var shownLanguage: AppLanguage

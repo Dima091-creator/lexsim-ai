@@ -31,6 +31,7 @@ import uz.lexsim.app.data.ArticleRisk
 import uz.lexsim.app.data.DemoData
 import uz.lexsim.app.data.RiskLevel
 import uz.lexsim.app.settings.UserMode
+import uz.lexsim.app.ui.LocalLaws
 import uz.lexsim.app.ui.Routes
 import uz.lexsim.app.ui.components.DemoNote
 import uz.lexsim.app.ui.components.LexCard
@@ -38,6 +39,7 @@ import uz.lexsim.app.ui.components.ListRow
 import uz.lexsim.app.ui.components.ScreenColumn
 import uz.lexsim.app.ui.components.SectionTitle
 import uz.lexsim.app.ui.components.TopBar
+import uz.lexsim.app.ui.isRussian
 import uz.lexsim.app.ui.theme.LexColors
 
 @Composable
@@ -140,6 +142,7 @@ private fun look(level: RiskLevel): RiskLook = when (level) {
 
 @Composable
 private fun RiskMap(risks: List<ArticleRisk>, openArticle: (String) -> Unit) {
+    val laws = LocalLaws.current ?: return
     SectionTitle(stringResource(R.string.risk_title))
     LexCard(Modifier.fillMaxWidth()) {
         Text(
@@ -150,23 +153,24 @@ private fun RiskMap(risks: List<ArticleRisk>, openArticle: (String) -> Unit) {
         risks.forEach { risk -> RiskRow(risk) }
     }
     risks.filter { it.level == RiskLevel.HIGH }.forEach {
-        val article = DemoData.article(it.articleId)
+        val article = laws.article(it.articleId) ?: return@forEach
         ListRow(
             stringResource(R.string.article_heading, article.number),
             { openArticle(it.articleId) },
             icon = R.drawable.ic_book,
-            subtitle = stringResource(article.title),
+            subtitle = article.heading,
         )
     }
 }
 
 @Composable
 private fun RiskRow(risk: ArticleRisk) {
+    val article = LocalLaws.current?.article(risk.articleId) ?: return
     val look = look(risk.level)
     Column(Modifier.padding(top = 14.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(6.dp)) {
         Text(
-            stringResource(DemoData.actOf(risk.articleId).shortTitle) + " · " +
-                stringResource(R.string.source_article, DemoData.article(risk.articleId).number),
+            article.act.short(isRussian()) + " · " +
+                stringResource(R.string.source_article, article.number),
             style = MaterialTheme.typography.titleSmall,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {

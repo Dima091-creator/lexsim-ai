@@ -19,8 +19,8 @@ public final class CloudEngine implements RecognitionEngine {
 
     /** Сам запрос к серверу. Приложение решает, к какому именно. */
     public interface Transcriber {
-        /** Есть ли сейчас смысл пробовать: ключ задан и сеть подключена. */
-        boolean available();
+        /** Есть ли сейчас смысл пробовать: ключ задан, сеть подключена, сервер хорош для этого языка. */
+        boolean available(VoiceLanguage language);
 
         /** Звук: моно, 16 бит, {@link VoiceConfig#SAMPLE_RATE}. Вызывается в рабочем потоке. */
         String transcribe(short[] pcm, VoiceLanguage language) throws IOException;
@@ -53,7 +53,7 @@ public final class CloudEngine implements RecognitionEngine {
     }
 
     @Override public Session open(VoiceLanguage language, Listener listener) {
-        if (!cloud.available()) return local.open(language, listener);
+        if (!cloud.available(language)) return local.open(language, listener);
         CloudSession session = new CloudSession(language, listener);
         session.backup = local.open(language, session);
         return session;

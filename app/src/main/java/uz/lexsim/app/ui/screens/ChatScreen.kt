@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -37,10 +38,17 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -49,19 +57,23 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import uz.lexsim.app.AppViewModel
 import uz.lexsim.app.R
 import uz.lexsim.app.Rating
-import uz.lexsim.app.SentQuestion
-import uz.lexsim.app.data.Conversation
-import uz.lexsim.app.data.DemoData
+import uz.lexsim.app.ai.AnswerKind
+import uz.lexsim.app.ai.LawAnswer
+import uz.lexsim.app.chat.AnswerText
+import uz.lexsim.app.chat.Exchange
 import uz.lexsim.app.settings.UserMode
+import uz.lexsim.app.ui.LocalLaws
 import uz.lexsim.app.ui.LocalNotice
 import uz.lexsim.app.ui.Routes
-import uz.lexsim.app.ui.components.DemoNote
 import uz.lexsim.app.ui.components.ListRow
-import uz.lexsim.app.ui.components.ListenButton
 import uz.lexsim.app.ui.components.LogoMark
 import uz.lexsim.app.ui.components.ScreenColumn
 import uz.lexsim.app.ui.components.SecondaryButton
@@ -90,7 +102,7 @@ fun ChatScreen(
                         Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
                         style = MaterialTheme.typography.titleLarge,
                     )
-                    ConversationList(viewModel.conversationId, viewModel::openConversation)
+                    ConversationList(viewModel, viewModel.conversationId, viewModel::openConversation)
                 }
             }
         }
@@ -107,13 +119,13 @@ fun ChatScreen(
 }
 
 @Composable
-private fun ConversationList(current: String?, onOpen: (String?) -> Unit) {
+private fun ConversationList(viewModel: AppViewModel, current: String?, onOpen: (String?) -> Unit) {
     SecondaryButton(stringResource(R.string.chat_new), { onOpen(null) }, icon = R.drawable.ic_plus)
-    DemoData.conversations.forEach {
+    viewModel.chats.forEach {
         ListRow(
-            title = stringResource(it.title),
-            subtitle = stringResource(it.topic.label) + " · " + it.answeredAt,
-            icon = it.topic.icon,
+            title = it.exchanges.first().question,
+            subtitle = dateAndTime(it.exchanges.last().askedAt),
+            icon = R.drawable.ic_chat,
             selected = it.id == current,
             trailing = null,
             onClick = { onOpen(it.id) },
@@ -121,11 +133,16 @@ private fun ConversationList(current: String?, onOpen: (String?) -> Unit) {
     }
 }
 
+internal fun dateAndTime(millis: Long): String = format(millis, "dd.MM.yyyy, HH:mm")
+
+private fun format(millis: Long, pattern: String): String =
+    Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern(pattern))
+
 @Composable
-fun HistoryScreen(onBack: () -> Unit, onOpen: (String?) -> Unit) {
+fun HistoryScreen(viewModel: AppViewModel, onBack: () -> Unit, onOpen: (String?) -> Unit) {
     Column {
         TopBar(stringResource(R.string.chat_history), onBack)
-        ScreenColumn { ConversationList(current = null, onOpen) }
+        ScreenColumn { ConversationList(viewModel, current = null, onOpen) }
     }
 }
 
@@ -140,10 +157,13 @@ private fun Dialog(
     modifier: Modifier,
 ) {
     val id = viewModel.conversationId
-    val sent = viewModel.sentIn(id)
+    val exchanges = viewModel.exchangesIn(id)
     val scroll = rememberScrollState()
-    LaunchedEffect(id, sent.size) {
-        if (sent.isNotEmpty()) scroll.animateScrollTo(Int.MAX_VALUE)
+    var lastQuestion by remember { mutableIntStateOf(0) }
+    LaunchedEffect(id, exchanges.size, exchanges.lastOrNull()?.answer) {
+        // Ответ бывает длиннее экрана, читать его начинают с вопроса.
+        withFrameNanos {}
+        if (exchanges.isNotEmpty()) scroll.animateScrollTo(lastQuestion)
     }
     Column(modifier.fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
         ChatHeader(onHistory)
@@ -153,12 +173,20 @@ private fun Dialog(
                 Arrangement.spacedBy(12.dp),
             ) {
                 FromMadina { Text(stringResource(R.string.chat_greeting), style = MaterialTheme.typography.bodyLarge) }
-                if (id != null) {
-                    val conversation = DemoData.conversation(id)
-                    Question(stringResource(conversation.question), conversation.askedAt)
-                    FromMadina { Answer(conversation, mode, viewModel, voice, openArticle) }
+                exchanges.forEachIndexed { index, exchange ->
+                    val place = if (index == exchanges.lastIndex) {
+                        Modifier.onGloballyPositioned { lastQuestion = it.positionInParent().y.toInt() }
+                    } else {
+                        Modifier
+                    }
+                    Question(exchange.question, format(exchange.askedAt, "HH:mm"), place)
+                    FromMadina {
+                        when (val answer = exchange.answer) {
+                            null -> Searching()
+                            else -> Answer(exchange, answer, mode, viewModel, voice, openArticle)
+                        }
+                    }
                 }
-                sent.forEach { SentPair(it, voice) }
             }
         }
         Text(
@@ -221,8 +249,8 @@ private fun FromMadina(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun Question(text: String, time: String) {
-    Row(Modifier.fillMaxWidth(), Arrangement.End) {
+private fun Question(text: String, time: String, modifier: Modifier) {
+    Row(modifier.fillMaxWidth(), Arrangement.End) {
         Spacer(Modifier.width(48.dp))
         Surface(
             Modifier.weight(1f, fill = false).widthIn(max = 520.dp),
@@ -249,50 +277,63 @@ private fun Question(text: String, time: String) {
     }
 }
 
-/** Базы ещё нет, поэтому на новый вопрос Мадина честно отвечает отказом. */
 @Composable
-private fun SentPair(question: SentQuestion, voice: VoiceController) {
-    Question(question.text, question.time)
-    val answer = stringResource(R.string.chat_no_answer)
-    FromMadina {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(answer, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-            ListenButton { voice.speak(answer) }
-        }
+private fun Searching() {
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+        Text(stringResource(R.string.chat_searching), style = MaterialTheme.typography.bodyLarge)
     }
 }
 
 @Composable
 private fun Answer(
-    conversation: Conversation,
+    exchange: Exchange,
+    answer: LawAnswer,
     mode: UserMode,
     viewModel: AppViewModel,
     voice: VoiceController,
     openArticle: (String) -> Unit,
 ) {
-    val aloud = answerForListening(conversation, mode)
+    val context = LocalContext.current
+    val laws = LocalLaws.current
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (mode == UserMode.CITIZEN) {
-            AnswerTitle(R.string.chat_right)
-            Text(stringResource(conversation.right), style = MaterialTheme.typography.bodyLarge)
-        } else {
-            AnswerTitle(R.string.chat_norm)
-            conversation.articleIds.map(DemoData::article).forEach { article ->
-                Text(
-                    stringResource(R.string.source_article, article.number) + ". " + stringResource(article.text),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+        when (answer.kind) {
+            AnswerKind.NOT_FOUND -> Text(stringResource(R.string.chat_no_answer), style = MaterialTheme.typography.bodyLarge)
+            AnswerKind.ARTICLES -> Text(stringResource(R.string.chat_only_articles), style = MaterialTheme.typography.bodyLarge)
+            AnswerKind.ANSWER -> {
+                AnswerTitle(R.string.chat_right)
+                Text(answer.right, style = MaterialTheme.typography.bodyLarge)
+                if (answer.steps.isNotEmpty()) AnswerTitle(R.string.chat_steps)
+                answer.steps.forEachIndexed { index, step -> Step(index + 1, step) }
+                if (answer.where.isNotEmpty()) {
+                    AnswerTitle(R.string.chat_where)
+                    Text(answer.where, style = MaterialTheme.typography.bodyLarge)
+                }
+                // Юристу нужен сам текст нормы рядом с объяснением.
+                if (mode == UserMode.PRO) Norm(answer.sources.first())
             }
         }
-        AnswerTitle(R.string.chat_steps)
-        conversation.steps.forEachIndexed { index, step -> Step(index + 1, stringResource(step)) }
-        AnswerTitle(R.string.chat_where)
-        Text(stringResource(conversation.where), style = MaterialTheme.typography.bodyLarge)
-        conversation.articleIds.forEach { SourceCard(it, openArticle) }
-        SecondaryButton(stringResource(R.string.voice_listen), { voice.speak(aloud) }, icon = R.drawable.ic_sound)
-        DemoNote()
-        AnswerActions(conversation, viewModel)
+        answer.sources.forEach { SourceCard(it, openArticle) }
+        SecondaryButton(
+            stringResource(R.string.voice_listen),
+            { voice.speak(AnswerText(context, answer, laws).forListening(), russian = answer.russian) },
+            icon = R.drawable.ic_sound,
+        )
+        if (answer.kind != AnswerKind.NOT_FOUND) AnswerActions(exchange, answer, viewModel)
     }
+}
+
+@Composable
+private fun Norm(uid: String) {
+    val laws = LocalLaws.current ?: return
+    val article = remember(uid, laws) { laws.article(uid) } ?: return
+    AnswerTitle(R.string.chat_norm)
+    Text(
+        article.body,
+        maxLines = 8,
+        overflow = TextOverflow.Ellipsis,
+        style = MaterialTheme.typography.bodyMedium,
+    )
 }
 
 @Composable
@@ -311,73 +352,39 @@ private fun Step(number: Int, text: String) {
 }
 
 @Composable
-private fun AnswerActions(conversation: Conversation, viewModel: AppViewModel) {
+private fun AnswerActions(exchange: Exchange, answer: LawAnswer, viewModel: AppViewModel) {
     val context = LocalContext.current
     val notice = LocalNotice.current
+    val laws = LocalLaws.current
     val copied = stringResource(R.string.notice_copied)
-    val text = answerAsText(conversation)
-    val rating = viewModel.ratings[conversation.id]
-    val saved = conversation.id in viewModel.favorites
+    val text = { AnswerText(context, answer, laws).forSharing(exchange.question) }
+    val rating = viewModel.ratings[exchange.id]
+    val saved = exchange.id in viewModel.favorites
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         ActionIcon(R.drawable.ic_like, R.string.chat_like, rating == Rating.LIKE) {
-            viewModel.rate(conversation.id, Rating.LIKE)
+            viewModel.rate(exchange.id, Rating.LIKE)
         }
         ActionIcon(R.drawable.ic_dislike, R.string.chat_dislike, rating == Rating.DISLIKE) {
-            viewModel.rate(conversation.id, Rating.DISLIKE)
+            viewModel.rate(exchange.id, Rating.DISLIKE)
         }
         ActionIcon(R.drawable.ic_copy, R.string.chat_copy) {
             context.getSystemService(ClipboardManager::class.java)
-                .setPrimaryClip(ClipData.newPlainText(null, text))
+                .setPrimaryClip(ClipData.newPlainText(null, text()))
             // Начиная с Android 13 система сама показывает, что текст скопирован.
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) notice(copied)
         }
-        ActionIcon(R.drawable.ic_share, R.string.chat_share) { share(context, text) }
+        ActionIcon(R.drawable.ic_share, R.string.chat_share) { share(context, text()) }
         ActionIcon(
             R.drawable.ic_bookmark,
             if (saved) R.string.chat_saved else R.string.chat_save,
             saved,
-        ) { viewModel.toggleFavorite(conversation.id) }
-        Spacer(Modifier.weight(1f))
-        Text(conversation.answeredAt, color = LexColors.InkSoft, style = MaterialTheme.typography.labelMedium)
+        ) { viewModel.toggleFavorite(exchange.id) }
     }
 }
 
 private fun share(context: Context, text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
     context.startActivity(Intent.createChooser(send, null))
-}
-
-/** То же, что на экране, но без служебных пометок: их слышать не нужно. */
-@Composable
-private fun answerForListening(conversation: Conversation, mode: UserMode): String {
-    val main = if (mode == UserMode.CITIZEN) {
-        listOf(stringResource(conversation.right))
-    } else {
-        conversation.articleIds.map(DemoData::article).map {
-            stringResource(R.string.source_article, it.number) + ". " + stringResource(it.text)
-        }
-    }
-    val steps = conversation.steps.map { stringResource(it) }
-    val sources = conversation.articleIds.map { id ->
-        stringResource(DemoData.actOf(id).shortTitle) + ", " +
-            stringResource(R.string.source_article, DemoData.article(id).number) + "."
-    }
-    return (main + steps + stringResource(conversation.where) + sources + stringResource(R.string.chat_disclaimer))
-        .joinToString("\n")
-}
-
-@Composable
-private fun answerAsText(conversation: Conversation): String {
-    val sources = conversation.articleIds.map { id ->
-        stringResource(R.string.source_title, stringResource(DemoData.actOf(id).shortTitle)) + ", " +
-            stringResource(R.string.source_article, DemoData.article(id).number)
-    }
-    val steps = conversation.steps.mapIndexed { index, step -> "${index + 1}. " + stringResource(step) }
-    return (
-        listOf(stringResource(conversation.question), stringResource(conversation.right)) + steps +
-            stringResource(conversation.where) + sources + stringResource(R.string.demo_note) +
-            stringResource(R.string.chat_disclaimer)
-        ).joinToString("\n")
 }
 
 @Composable
@@ -395,11 +402,10 @@ private fun ActionIcon(@DrawableRes icon: Int, description: Int, active: Boolean
 @Composable
 private fun InputBar(viewModel: AppViewModel, voice: VoiceController, onAsk: () -> Unit) {
     val text = viewModel.draft
-    val answer = stringResource(R.string.chat_no_answer)
     val notice = LocalNotice.current
     val soon = stringResource(R.string.notice_soon)
     val description = stringResource(R.string.chat_input_description)
-    val send = { if (viewModel.sendDraft()) voice.speak(answer) }
+    val send = { viewModel.sendDraft() }
     val microphoneFree = !voice.phase.isInput
     Surface(Modifier.fillMaxWidth(), color = LexColors.Surface) {
         Box(contentAlignment = Alignment.Center) {
@@ -449,9 +455,10 @@ private fun InputBar(viewModel: AppViewModel, voice: VoiceController, onAsk: () 
                     ),
                 )
                 val ready = text.isNotBlank()
+                val free = if (ready) !viewModel.isAnswering else microphoneFree
                 FilledIconButton(
                     onClick = { if (ready) send() else onAsk() },
-                    enabled = ready || microphoneFree,
+                    enabled = free,
                     modifier = Modifier.padding(horizontal = 4.dp).size(52.dp),
                 ) {
                     Icon(

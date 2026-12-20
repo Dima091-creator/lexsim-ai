@@ -18,6 +18,9 @@ import uz.lexsim.voicecore.VoiceConfig
 import uz.lexsim.voicecore.VoiceLanguage
 
 private const val SPEECH_MODEL = "whisper-large-v3-turbo"
+
+/** На узбекском turbo путает слова и алфавиты, полная модель заметно точнее. */
+private const val SPEECH_MODEL_UZ = "whisper-large-v3"
 private const val MAIN_MODEL = "openai/gpt-oss-120b"
 private const val LIGHT_MODEL = "openai/gpt-oss-20b"
 
@@ -40,7 +43,7 @@ class GroqGateway(
         fun field(name: String, value: String) = body.write(
             "--$boundary\r\nContent-Disposition: form-data; name=\"$name\"\r\n\r\n$value\r\n".toByteArray(),
         )
-        field("model", SPEECH_MODEL)
+        field("model", if (language == VoiceLanguage.UZ) SPEECH_MODEL_UZ else SPEECH_MODEL)
         field("language", language.tag)
         field("response_format", "json")
         field("temperature", "0")
@@ -74,7 +77,7 @@ class GroqGateway(
         val body = JSONObject()
             .put("model", model)
             .put("temperature", 0.2)
-            .put("reasoning_effort", "low")
+            .put("reasoning_effort", if (request.light) "low" else "medium")
             .put("max_completion_tokens", request.maxTokens)
             .put(
                 "messages",
@@ -94,6 +97,7 @@ class GroqGateway(
         }
         return try {
             JSONObject(answer.getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content"))
+                .put(AiGateway.MODEL, model)
         } catch (broken: JSONException) {
             throw IOException("Unexpected answer of $model", broken)
         }

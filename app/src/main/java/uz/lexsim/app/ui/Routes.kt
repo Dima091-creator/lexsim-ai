@@ -1,5 +1,6 @@
 package uz.lexsim.app.ui
 
+import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import uz.lexsim.app.R
@@ -29,8 +30,8 @@ object Routes {
     fun lesson(course: String, id: String) = "lesson/$course/$id"
     fun topic(name: String) = "topic/$name"
     fun cases(id: String) = "cases/$id"
-    fun act(id: String) = "act/$id"
-    fun article(id: String) = "article/$id"
+    fun act(id: String) = "act/${Uri.encode(id)}"
+    fun article(id: String) = "article/${Uri.encode(id)}"
 }
 
 enum class Tab(val route: String, @param:StringRes val label: Int, @param:DrawableRes val icon: Int) {

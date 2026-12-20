@@ -4,87 +4,11 @@ import uz.lexsim.app.R
 import uz.lexsim.app.settings.UserMode
 
 /**
- * Статичное наполнение Этапа 1. На Этапах 3 и 4 его заменит база.
+ * Статичные уроки и ситуации. `articleIds` — номера статей из базы законов.
  *
- * Номера, даты и тексты статей сверены с lex.uz 19.12.2026. Ответы и разборы юрист не проверял.
+ * Разборы юрист не проверял.
  */
 object DemoData {
-
-    val acts = listOf(
-        Act(
-            id = "labor",
-            title = R.string.act_labor,
-            shortTitle = R.string.act_labor_short,
-            type = ActType.CODE,
-            number = R.string.act_labor_number,
-            date = "28.10.2022",
-            lexIdRu = 6257291,
-            lexIdUz = 6257288,
-            articles = listOf(
-                Article("labor-253", "253", R.string.article_labor_253_title, R.string.article_labor_253_text),
-                Article("labor-333", "333", R.string.article_labor_333_title, R.string.article_labor_333_text),
-            ),
-        ),
-        Act(
-            id = "civil",
-            title = R.string.act_civil,
-            shortTitle = R.string.act_civil_short,
-            type = ActType.CODE,
-            number = null,
-            date = "29.08.1996",
-            lexIdRu = 180550,
-            lexIdUz = 180552,
-            articles = listOf(
-                Article("civil-611", "611", R.string.article_civil_611_title, R.string.article_civil_611_text),
-            ),
-        ),
-        Act(
-            id = "family",
-            title = R.string.act_family,
-            shortTitle = R.string.act_family_short,
-            type = ActType.CODE,
-            number = null,
-            date = "30.04.1998",
-            lexIdRu = 104723,
-            lexIdUz = 104720,
-            articles = listOf(
-                Article("family-99", "99", R.string.article_family_99_title, R.string.article_family_99_text),
-            ),
-        ),
-        Act(
-            id = "consumer",
-            title = R.string.act_consumer,
-            shortTitle = R.string.act_consumer_short,
-            type = ActType.LAW,
-            number = R.string.act_consumer_number,
-            date = "26.04.1996",
-            lexIdRu = 14643,
-            lexIdUz = 4704,
-            articles = listOf(
-                Article("consumer-18", "18", R.string.article_consumer_18_title, R.string.article_consumer_18_text),
-            ),
-        ),
-        Act(
-            id = "employment",
-            title = R.string.act_employment,
-            shortTitle = R.string.act_employment_short,
-            type = ActType.LAW,
-            number = R.string.act_employment_number,
-            date = "20.10.2020",
-            lexIdRu = 5055690,
-            lexIdUz = 5055690,
-        ),
-        Act(
-            id = "pension",
-            title = R.string.act_pension,
-            shortTitle = R.string.act_pension_short,
-            type = ActType.LAW,
-            number = R.string.act_pension_number,
-            date = "03.09.1993",
-            lexIdRu = 112312,
-            lexIdUz = 112312,
-        ),
-    )
 
     val cases = listOf(
         LegalCase(
@@ -96,7 +20,7 @@ object DemoData {
                 CaseOption(R.string.case_work_b, R.string.case_work_b_result),
                 CaseOption(R.string.case_work_c, R.string.case_work_c_result),
             ),
-            articleIds = listOf("labor-253", "labor-333"),
+            articleIds = listOf("lex:-6257288:m253", "lex:-6257288:m333"),
         ),
         LegalCase(
             id = "housing",
@@ -107,7 +31,7 @@ object DemoData {
                 CaseOption(R.string.case_housing_a, R.string.case_housing_a_result, isLawful = true),
                 CaseOption(R.string.case_housing_c, R.string.case_housing_c_result),
             ),
-            articleIds = listOf("civil-611"),
+            articleIds = listOf("lex:-180552:m611"),
         ),
         LegalCase(
             id = "shopping",
@@ -118,7 +42,7 @@ object DemoData {
                 CaseOption(R.string.case_shopping_c, R.string.case_shopping_c_result),
                 CaseOption(R.string.case_shopping_a, R.string.case_shopping_a_result, isLawful = true),
             ),
-            articleIds = listOf("consumer-18"),
+            articleIds = listOf("lex:-4704:m18"),
         ),
     )
 
@@ -131,8 +55,8 @@ object DemoData {
             audience = UserMode.PRO,
             completedLessons = 1,
             lessons = listOf(
-                Lesson("pro-1", R.string.lesson_pro_1, 5, articleIds = listOf("labor-253")),
-                Lesson("pro-2", R.string.lesson_pro_2, 5, articleIds = listOf("labor-333")),
+                Lesson("pro-1", R.string.lesson_pro_1, 5, articleIds = listOf("lex:-6257288:m253")),
+                Lesson("pro-2", R.string.lesson_pro_2, 5, articleIds = listOf("lex:-6257288:m333")),
                 Lesson("pro-3", R.string.lesson_pro_3, 5, isPremium = true),
             ),
         ),
@@ -153,7 +77,7 @@ object DemoData {
                         R.string.lesson_work_1_p3,
                     ),
                     caseId = "work",
-                    articleIds = listOf("labor-253", "labor-333"),
+                    articleIds = listOf("lex:-6257288:m253", "lex:-6257288:m333"),
                 ),
                 Lesson("work-2", R.string.lesson_work_2, 4),
                 Lesson("work-3", R.string.lesson_work_3, 5),
@@ -175,7 +99,7 @@ object DemoData {
                     minutes = 3,
                     paragraphs = listOf(R.string.lesson_housing_2_p1, R.string.lesson_housing_2_p2),
                     caseId = "housing",
-                    articleIds = listOf("civil-611"),
+                    articleIds = listOf("lex:-180552:m611"),
                 ),
                 Lesson("housing-3", R.string.lesson_housing_3, 5, isPremium = true),
             ),
@@ -187,7 +111,7 @@ object DemoData {
             topic = Topic.FAMILY,
             audience = UserMode.CITIZEN,
             lessons = listOf(
-                Lesson("family-1", R.string.lesson_family_1, 4, articleIds = listOf("family-99")),
+                Lesson("family-1", R.string.lesson_family_1, 4, articleIds = listOf("lex:-104720:m99")),
                 Lesson("family-2", R.string.lesson_family_2, 5),
                 Lesson("family-3", R.string.lesson_family_3, 5, isPremium = true),
             ),
@@ -200,7 +124,7 @@ object DemoData {
             audience = UserMode.CITIZEN,
             completedLessons = 1,
             lessons = listOf(
-                Lesson("shopping-1", R.string.lesson_shopping_1, 3, caseId = "shopping", articleIds = listOf("consumer-18")),
+                Lesson("shopping-1", R.string.lesson_shopping_1, 3, caseId = "shopping", articleIds = listOf("lex:-4704:m18")),
                 Lesson("shopping-2", R.string.lesson_shopping_2, 4),
                 Lesson("shopping-3", R.string.lesson_shopping_3, 4, isPremium = true),
             ),
@@ -231,45 +155,6 @@ object DemoData {
         ),
     )
 
-    val conversations = listOf(
-        Conversation(
-            id = "salary",
-            topic = Topic.WORK,
-            title = R.string.chat_1_title,
-            question = R.string.chat_1_question,
-            right = R.string.chat_1_right,
-            steps = listOf(R.string.chat_1_step1, R.string.chat_1_step2, R.string.chat_1_step3),
-            where = R.string.chat_1_where,
-            articleIds = listOf("labor-253", "labor-333"),
-            askedAt = "13:57",
-            answeredAt = "13:58",
-        ),
-        Conversation(
-            id = "rent",
-            topic = Topic.HOUSING,
-            title = R.string.chat_2_title,
-            question = R.string.chat_2_question,
-            right = R.string.chat_2_right,
-            steps = listOf(R.string.chat_2_step1, R.string.chat_2_step2, R.string.chat_2_step3),
-            where = R.string.chat_2_where,
-            articleIds = listOf("civil-611"),
-            askedAt = "11:20",
-            answeredAt = "11:20",
-        ),
-        Conversation(
-            id = "shoes",
-            topic = Topic.SHOPPING,
-            title = R.string.chat_3_title,
-            question = R.string.chat_3_question,
-            right = R.string.chat_3_right,
-            steps = listOf(R.string.chat_3_step1, R.string.chat_3_step2, R.string.chat_3_step3),
-            where = R.string.chat_3_where,
-            articleIds = listOf("consumer-18"),
-            askedAt = "09:05",
-            answeredAt = "09:06",
-        ),
-    )
-
     val progress = ProgressSummary(
         lessons = 2,
         cases = 24,
@@ -280,19 +165,15 @@ object DemoData {
         casesWeekGoal = 10,
         weakTopics = listOf(Topic.HOUSING, Topic.FAMILY),
         risks = listOf(
-            ArticleRisk("civil-611", 45, RiskLevel.HIGH),
-            ArticleRisk("family-99", 25, RiskLevel.MEDIUM),
-            ArticleRisk("labor-253", 10, RiskLevel.LOW),
-            ArticleRisk("consumer-18", 5, RiskLevel.LOW),
+            ArticleRisk("lex:-180552:m611", 45, RiskLevel.HIGH),
+            ArticleRisk("lex:-104720:m99", 25, RiskLevel.MEDIUM),
+            ArticleRisk("lex:-6257288:m253", 10, RiskLevel.LOW),
+            ArticleRisk("lex:-4704:m18", 5, RiskLevel.LOW),
         ),
     )
 
-    fun act(id: String): Act = acts.first { it.id == id }
-    fun actOf(articleId: String): Act = acts.first { act -> act.articles.any { it.id == articleId } }
-    fun article(id: String): Article = acts.flatMap { it.articles }.first { it.id == id }
     fun case(id: String): LegalCase = cases.first { it.id == id }
     fun course(id: String): Course = courses.first { it.id == id }
-    fun conversation(id: String): Conversation = conversations.first { it.id == id }
 
     /** Курсы для режима: свои сверху, затем по выбранным темам. Граждане не видят курсы для юристов. */
     fun coursesFor(mode: UserMode, topics: Set<Topic>): List<Course> = courses

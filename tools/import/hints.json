@@ -1,0 +1,631 @@
+{
+ "keywords": {
+  "lex:-6257288:m333": "maosh oylik kechikish kechiktirish berilmadi berishmayapti toʻlamayapti",
+  "lex:-6257288:m253": "maosh oylik avans boʻnak qachon beriladi",
+  "lex:-6257288:m161": "ishdan boʻshatish haydash qisqartirish",
+  "lex:-6257288:m160": "oʻz xohishi bilan ishdan ketish ariza",
+  "lex:-6257288:m165": "ishdan boʻshatish ogohlantirish necha kun oldin",
+  "lex:-6257288:m174": "noqonuniy ishdan boʻshatish ishga tiklash",
+  "lex:-6257288:m217": "necha kun taʼtil otpuska",
+  "lex:-6257288:m262": "qoʻshimcha soat ortiqcha ish sverxurochka",
+  "lex:-6257288:m404": "dekret",
+  "lex:-6257288:m254": "ishdan boʻshaganda hisob-kitob pul",
+  "lex:-6257288:m130": "sinov muddati ispitatelniy",
+  "lex:-180552:m611": "ijara haqini oshirish narx koʻtarish kvartira",
+  "lex:-180552:m615": "uydan chiqarish haydash kvartira ijara",
+  "lex:-180552:m610": "kvartira remont taʼmir kim qiladi",
+  "lex:-180552:m604": "uy sotildi yangi mulkdor ega",
+  "lex:-180552:m732": "qarz pul berdim qaytarmayapti",
+  "lex:-180552:m733": "tilxat qarz yozma",
+  "lex:-104720:m27": "ajrashish mol-mulk taqsimlash uy mashina",
+  "lex:-104720:m38": "ajrashish razvod",
+  "lex:-104720:m40": "ajrashish sud",
+  "lex:-104720:m99": "aliment qancha necha foiz bitta ikkita bola",
+  "lex:-104720:m39": "homilador xotin ajrashish",
+  "lex:-4704:m13": "buzuq sifatsiz brak telefon mahsulot doʻkon",
+  "lex:-4704:m14": "buzuq almashtirish necha kun doʻkon",
+  "lex:-4704:m18": "kiyim oʻlchami toʻgʻri kelmadi qaytarish almashtirish doʻkon 10 kun",
+  "lex:-4704:m15": "garantiya remont tuzatish",
+  "lex:-112314:m7": "pensiya yoshi necha yoshda",
+  "lex:-112314:m8": "staj yetmasa kam staj",
+  "lex:-112314:m43": "pensiya rasmiylashtirish qayerga hujjat",
+  "lex:-112314:m59": "pensiya olinmagan oʻtgan oylar",
+  "lex:-5055690:m35": "samozanyat roʻyxatdan oʻtish",
+  "lex:-4674902:m138": "soliq tekshiruv bormay",
+  "lex:-4674902:m140": "soliq tekshiruv oldindan xabar"
+ },
+ "dictionary": {
+  "алимент": "aliment undirish",
+  "аренд": "ijara ijaraga",
+  "аванс": "boʻnak",
+  "безработ": "ishsiz ishsizlik",
+  "беремен": "homilador homiladorlik",
+  "бесплатн": "bepul",
+  "болезн": "kasallik vaqtincha mehnatga qobiliyatsizlik",
+  "больничн": "vaqtincha mehnatga qobiliyatsizlik",
+  "брак": "nikoh",
+  "бракован": "nuqsonli",
+  "бюджет": "budjet",
+  "вернуть": "qaytarish",
+  "верну": "qaytarish",
+  "взыск": "undirish",
+  "взятк": "pora korrupsiya",
+  "возврат": "qaytarish",
+  "возраст": "yosh yoshga",
+  "вред": "zarar",
+  "выбор": "saylov",
+  "выгон": "koʻchirish",
+  "выдел": "ajratish",
+  "высел": "koʻchirish koʻchirib chiqarish",
+  "выплат": "toʻlash toʻlov",
+  "выходн": "dam olish kuni",
+  "гарант": "kafolat",
+  "граждан": "fuqaro",
+  "груз": "yuk",
+  "снима": "ijaraga olish ijara shartnomasi",
+  "снял": "ijaraga olish",
+  "съем": "ijara",
+  "сдае": "ijaraga berish",
+  "плат": "haq toʻlash",
+  "хозяин квартир": "ijaraga beruvchi",
+  "продал": "sotish mulk huquqi boshqa shaxsga oʻtganda",
+  "бракованн": "nuqsonli",
+  "перестал": "nuqson",
+  "слома": "nuqson",
+  "дарен": "hadya",
+  "декрет": "homiladorlik tugʻish taʼtili",
+  "деньг": "pul",
+  "денег": "pul",
+  "дет": "bola bolalar",
+  "ребен": "bola",
+  "договор": "shartnoma",
+  "долг": "qarz qarzdor",
+  "дом": "uy",
+  "доставк": "yetkazib berish",
+  "доход": "daromad",
+  "жалоб": "shikoyat",
+  "жен": "xotin ayol",
+  "жиль": "uy-joy turar joy",
+  "жил": "uy-joy turar joy",
+  "завещан": "vasiyat",
+  "задаток": "zakalat",
+  "задатк": "zakalat",
+  "задерж": "kechiktirish ushlab turish",
+  "заем": "qarz",
+  "займ": "qarz",
+  "зарплат": "ish haqi",
+  "заработн": "ish haqi",
+  "защит": "himoya",
+  "земл": "yer uchastkasi",
+  "земель": "yer uchastkasi",
+  "имуществ": "mol-mulk mulk",
+  "инвалид": "nogironlik",
+  "иск": "daʼvo",
+  "испытательн": "dastlabki sinov",
+  "качеств": "sifat",
+  "квартир": "kvartira turar joy uy-joy",
+  "коммунал": "kommunal xizmatlar",
+  "компенсац": "kompensatsiya qoplash",
+  "кредит": "kredit",
+  "купи": "sotib olish",
+  "куплен": "sotib olingan",
+  "магазин": "sotuvchi savdo",
+  "матер": "ona",
+  "материн": "onalik",
+  "моральн": "maʼnaviy zarar",
+  "муж": "er",
+  "наказан": "jazo",
+  "налог": "soliq",
+  "наследств": "meros",
+  "насили": "zoʻravonlik",
+  "начальник": "rahbar ish beruvchi",
+  "недвижим": "koʻchmas mulk",
+  "недостат": "nuqson kamchilik",
+  "незаконн": "qonunga xilof",
+  "неустойк": "neustoyka",
+  "обжал": "shikoyat qilish",
+  "обмен": "almashtirish",
+  "обществен": "jamoat",
+  "обязан": "majburiyat",
+  "оплат": "haq toʻlash",
+  "опек": "vasiylik",
+  "отец": "ota",
+  "отказ": "rad etish",
+  "отпуск": "taʼtil mehnat taʼtili",
+  "переработ": "ish vaqtidan tashqari",
+  "пенси": "pensiya",
+  "перевод": "oʻtkazish",
+  "повы": "oshirish",
+  "подня": "oshirish",
+  "покуп": "sotib olish xarid",
+  "покупател": "xaridor isteʼmolchi",
+  "полици": "ichki ishlar",
+  "пособи": "nafaqa",
+  "потребител": "isteʼmolchi",
+  "прав": "huquq",
+  "предприним": "tadbirkor tadbirkorlik",
+  "предупре": "ogohlantirish",
+  "проверк": "tekshiruv tekshirish",
+  "провер": "tekshiruv",
+  "продав": "sotuvchi",
+  "продаж": "sotish",
+  "пропис": "roʻyxatdan oʻtkazish",
+  "просроч": "muddat oʻtgan",
+  "работ": "ish mehnat",
+  "работник": "xodim",
+  "работодател": "ish beruvchi",
+  "развод": "nikohdan ajratish",
+  "развест": "nikohdan ajratish",
+  "раздел": "boʻlish umumiy mol-mulk",
+  "размер": "miqdor",
+  "расторг": "bekor qilish",
+  "регистрац": "roʻyxatdan oʻtkazish",
+  "ремонт": "taʼmirlash",
+  "родител": "ota-ona",
+  "самозанят": "oʻzini oʻzi band qilgan",
+  "сверхуроч": "ish vaqtidan tashqari ish",
+  "семь": "oila",
+  "слом": "buzilgan nuqson",
+  "снос": "buzilish",
+  "собственн": "mulkdor mulk",
+  "сокращ": "xodimlar soni shtat oʻzgarganligi",
+  "сосед": "qoʻshni",
+  "срок": "muddat",
+  "стаж": "ish staji",
+  "супруг": "er-xotin",
+  "суд": "sud",
+  "тендер": "tender davlat xaridlari",
+  "товар": "tovar",
+  "труд": "mehnat",
+  "трудов": "mehnat",
+  "увол": "mehnat shartnomasini bekor qilish",
+  "уволь": "mehnat shartnomasini bekor qilish",
+  "удерж": "ushlab qolish",
+  "ущерб": "zarar zararni qoplash",
+  "услуг": "xizmat koʻrsatish",
+  "усынов": "farzandlikka olish",
+  "учеб": "oʻqish taʼlim",
+  "хозя": "mulkdor ijaraga beruvchi",
+  "цена": "narx",
+  "цены": "narx",
+  "цену": "narx",
+  "чек": "chek kassa",
+  "школ": "maktab taʼlim",
+  "штраф": "jarima",
+  "штрафу": "jarima",
+  "часов": "soat ish vaqti",
+  "часы": "soat ish vaqti",
+  "конституц": "konstitutsiya",
+  "полиц": "ichki ishlar",
+  "задержал": "ushlab turish",
+  "арест": "qamoqqa olish",
+  "личн": "shaxsiy",
+  "адвокат": "advokat",
+  "президент": "prezident",
+  "выезд": "chet elga",
+  "паспорт": "pasport",
+  "конфликт": "manfaatlar toʻqnashuvi",
+  "интерес": "manfaat",
+  "родствен": "qarindosh"
+ },
+ "rules": [
+  {
+   "pattern": "(не плат|не выплат|задерж|невыплат).{0,30}(зарплат|заработн|деньг|оклад)|(зарплат|заработн|оклад).{0,40}(не плат|не выплат|не да|задерж|невыплат)|(maosh|oylik|ish haq\\w*).{0,40}(kech|berm|tolam|tolan)|(kech|berm|tolam).{0,30}(maosh|oylik|ish haq)",
+   "uids": [
+    "lex:-6257288:m333",
+    "lex:-6257288:m253"
+   ]
+  },
+  {
+   "pattern": "(берем|декрет|homilador).{0,60}(увол|сокра|boshat|hayda|bekor)|(увол|сокра|boshat|hayda|bekor).{0,60}(берем|декрет|homilador)",
+   "uids": [
+    "lex:-6257288:m408",
+    "lex:-6257288:m163"
+   ]
+  },
+  {
+   "pattern": "(больнич|болел|болею|отпуск|kasal|tatil).{0,50}(увол|boshat|hayda)|(увол|boshat|hayda).{0,50}(больнич|болел|болею|в отпуске|kasal|tatil)",
+   "uids": [
+    "lex:-6257288:m163"
+   ]
+  },
+  {
+   "pattern": "без предупрежд\\w* .{0,20}увол|(увол|сокра).{0,50}(предупре|срок|заранее|за сколько)|предупре.{0,40}(увол|сокра)|(boshat|bekor qil|qisqar).{0,60}(ogohlant|muddat|necha kun|qancha)|ogohlantir.{0,40}(boshat|hayda)",
+   "uids": [
+    "lex:-6257288:m165",
+    "lex:-6257288:m161"
+   ]
+  },
+  {
+   "pattern": "незаконн.{0,20}увол|восстанов.{0,20}работ|увол.{0,40}(обжал|суд|оспор)|(noqonuniy|asossiz|nohaq).{0,20}(ishdan|boshat)|ishga tiklan",
+   "uids": [
+    "lex:-6257288:m174",
+    "lex:-6257288:m560"
+   ]
+  },
+  {
+   "pattern": "увол|сокращени|ishdan (boshat|hayda|ketkaz)|shtat\\w* qisqar",
+   "uids": [
+    "lex:-6257288:m161",
+    "lex:-6257288:m165"
+   ]
+  },
+  {
+   "pattern": "по собственн|сам.{0,10}уволить|хочу уволить|уйти с работы|(oz xohish|ozim|oz tashabbus).{0,30}(ishdan|bosha|ket)|ishdan (boshamoqchi|ketmoqchi)",
+   "uids": [
+    "lex:-6257288:m160"
+   ]
+  },
+  {
+   "pattern": "расч[её]т.{0,30}увольн|увольнени.{0,40}(выплат|расч|деньг)|(ishdan bosha|bekor qilin).{0,50}(hisob|pul|tolov)",
+   "uids": [
+    "lex:-6257288:m254",
+    "lex:-6257288:m172"
+   ]
+  },
+  {
+   "pattern": "сверхуроч|переработ|после работы.{0,20}оста|ish vaqtidan tashqari|ortiqcha ish",
+   "uids": [
+    "lex:-6257288:m262",
+    "lex:-6257288:m190"
+   ]
+  },
+  {
+   "pattern": "испытательн|sinov (muddat|davr)|dastlabki sinov",
+   "uids": [
+    "lex:-6257288:m130",
+    "lex:-6257288:m129"
+   ]
+  },
+  {
+   "pattern": "(сколько|длител|дней).{0,20}отпуск|отпуск.{0,40}(сколько|дней|длител|положен)|(necha kun|qancha).{0,20}tatil|tatil.{0,40}(necha|qancha|kun|davomiy)",
+   "uids": [
+    "lex:-6257288:m217",
+    "lex:-6257288:m214"
+   ]
+  },
+  {
+   "pattern": "декретн|отпуск по берем|homiladorlik.{0,15}tatil|tugish tatil|dekret",
+   "uids": [
+    "lex:-6257288:m404"
+   ]
+  },
+  {
+   "pattern": "(отказ|не бер|не взял|не прин).{0,30}(на работ|при[её]м)|ishga (olmad|olishm|qabul qilm)|ishga.{0,20}rad et",
+   "uids": [
+    "lex:-6257288:m119",
+    "lex:-6257288:m120"
+   ]
+  },
+  {
+   "pattern": "(удерж|вычет|вычит|штраф).{0,30}(зарплат|заработ)|(зарплат|заработ).{0,30}(удерж|вычет|вычит|штраф)|(ish haq|maosh|oylik).{0,30}(ushlab|jarima)",
+   "uids": [
+    "lex:-6257288:m270",
+    "lex:-6257288:m269"
+   ]
+  },
+  {
+   "pattern": "рабоч.{0,10}(недел|врем|часов)|сколько часов|ish vaqti|haftasiga necha soat",
+   "uids": [
+    "lex:-6257288:m182"
+   ]
+  },
+  {
+   "pattern": "(трудов|с работодател).{0,15}(спор|суд)|срок.{0,20}обращ.{0,10}суд|mehnat nizo",
+   "uids": [
+    "lex:-6257288:m560",
+    "lex:-6257288:m545"
+   ]
+  },
+  {
+   "pattern": "(подн|повы|увелич).{0,30}(аренд|квартплат|плат\\w* за (квартир|жиль))|аренд.{0,40}(подн|повы|увелич|дороже)|ijara.{0,40}(oshir|kotar|qimmat)|(oshir|kotar).{0,30}ijara",
+   "uids": [
+    "lex:-180552:m611"
+   ]
+  },
+  {
+   "pattern": "(хозя\\w*|арендодат\\w*|владел\\w*).{0,50}(подн|повы|увелич)\\w*.{0,20}(плат|цен|стоим)",
+   "uids": [
+    "lex:-180552:m611"
+   ]
+  },
+  {
+   "pattern": "(высел|выгон|выгна|освободить квартир|съехать|выставл).{0,60}|uydan (chiqar|hayda|kochir)|kochirib chiqar|kvartiradan (chiqar|hayda)",
+   "uids": [
+    "lex:-180552:m615",
+    "lex:-180552:m616",
+    "lex:-6445145:m47"
+   ]
+  },
+  {
+   "pattern": "(ремонт).{0,40}(аренд|квартир|сним|съ[её]м|хозя)|(аренд|сним|съ[её]м).{0,40}ремонт|(tamir).{0,40}(ijara|kvartira|uy)|ijara.{0,50}tamir",
+   "uids": [
+    "lex:-180552:m610"
+   ]
+  },
+  {
+   "pattern": "(расторг|прекрат|съехать|раньше срока).{0,30}аренд|аренд.{0,30}(расторг|прекрат|раньше срока)|ijara.{0,30}(bekor|muddatidan oldin|toxtat)",
+   "uids": [
+    "lex:-180552:m615"
+   ]
+  },
+  {
+   "pattern": "(продал|новый (хозя|собствен|владел)).{0,60}(аренд|квартир|жил|договор)|(снима|съ[её]мн|аренд).{0,40}(продал|продают)|(uy|kvartira).{0,30}(sotib yubor|sotildi|sotgan)|yangi (ega|mulkdor)",
+   "uids": [
+    "lex:-180552:m604"
+   ]
+  },
+  {
+   "pattern": "(снос|сносят|снести|изъят).{0,40}|uy.{0,30}(buzil|buzish|snos)|(buzilish|snos).{0,30}(uy|kompensatsiya)",
+   "uids": [
+    "lex:-106136:m27",
+    "lex:-6445145:m47"
+   ]
+  },
+  {
+   "pattern": "(договор|оформ).{0,20}аренд|аренд.{0,20}(договор|на какой срок)|ijara shartnoma",
+   "uids": [
+    "lex:-180552:m600",
+    "lex:-180552:m612"
+   ]
+  },
+  {
+   "pattern": "аренд|снима\\w+ (квартир|жиль|дом)|квартиросъ|ijara|kvartira",
+   "uids": [
+    "lex:-180552:m600",
+    "lex:-180552:m605",
+    "lex:-180552:m607"
+   ]
+  },
+  {
+   "pattern": "задаток|zakalat|залог за квартир",
+   "uids": [
+    "lex:-111189:m311",
+    "lex:-111189:m312"
+   ]
+  },
+  {
+   "pattern": "(размер|сколько|какой|процент).{0,40}алимент|алимент.{0,40}(размер|сколько|процент|на одного|на двух|дет)|aliment.{0,40}(miqdor|qancha|necha|foiz|bola)|(qancha|necha|miqdor).{0,20}aliment",
+   "uids": [
+    "lex:-104720:m99",
+    "lex:-104720:m96"
+   ]
+  },
+  {
+   "pattern": "алимент.{0,40}(долг|задолж|не плат)|(не плат|долг|задолж).{0,20}алимент|aliment.{0,40}(tolam|qarz|kech)",
+   "uids": [
+    "lex:-104720:m142",
+    "lex:-104720:m116",
+    "lex:-104720:m139"
+   ]
+  },
+  {
+   "pattern": "алимент|aliment",
+   "uids": [
+    "lex:-104720:m96",
+    "lex:-104720:m99",
+    "lex:-104720:m136"
+   ]
+  },
+  {
+   "pattern": "(развод|развес).{0,50}(берем|младен|новорожд|грудн)|(берем).{0,50}развод|(homilador).{0,60}ajra|ajra.{0,60}homilador",
+   "uids": [
+    "lex:-104720:m39"
+   ]
+  },
+  {
+   "pattern": "(разде|дел[иея]т|поделить|подел).{0,40}(имуществ|квартир|дом|машин)|(имуществ).{0,40}(развод|супруг|раздел)|(mol mulk|mulk|uy|mashina).{0,40}(bolin|bolish|taqsim|ajra)|(bolin|bolish).{0,30}mulk",
+   "uids": [
+    "lex:-104720:m27",
+    "lex:-104720:m23"
+   ]
+  },
+  {
+   "pattern": "(добрачн|до брака|подар|наследств).{0,50}(развод|имуществ|супруг|квартир|делит)|(nikohgacha|nikohdan oldin|meros|hadya|sovga).{0,50}(mulk|uy|ajra|bolin)",
+   "uids": [
+    "lex:-104720:m25"
+   ]
+  },
+  {
+   "pattern": "(как|хочу|подать|процедур|порядок).{0,20}развод|развест|расторг.{0,10}брак|ajrash|nikoh\\w* (bekor|ajrat)",
+   "uids": [
+    "lex:-104720:m38",
+    "lex:-104720:m40",
+    "lex:-104720:m42"
+   ]
+  },
+  {
+   "pattern": "(с кем|кому).{0,30}(оста|реб[её]н)|реб[её]н\\w*.{0,30}(останет|прожив)|bola.{0,30}(kim bilan|kimda|qol)",
+   "uids": [
+    "lex:-104720:m44"
+   ]
+  },
+  {
+   "pattern": "(брак|сломал|дефект|неисправ|не работа|слом|некачеств|испорч).{0,60}(товар|телефон|техник|вещ|магазин|продав|купи|холодильник|стиральн|ноутбук|телевиз)|(товар|телефон|техник|вещ|купи|холодильник|стиральн|ноутбук|телевиз).{0,60}(брак|сломал|дефект|неисправ|не работа|слом|некачеств|испорч)|(nuqson|buzuq|buzil|sifatsiz|ishlamay|ishlamad).{0,60}(tovar|telefon|mahsulot|dokon|muzlat|televizor|noutbuk|sotib)|(tovar|telefon|mahsulot|muzlat|televizor|noutbuk|sotib ol).{0,60}(nuqson|buzuq|buzil|sifatsiz|ishlamay|ishlamad)",
+   "uids": [
+    "lex:-4704:m13",
+    "lex:-4704:m14",
+    "lex:-4704:m16"
+   ]
+  },
+  {
+   "pattern": "(не подош|размер|передумал|цвет|не понрав).{0,60}|(товар|вещ|одежд|обув|куртк|плать).{0,40}(вернут|возврат|обмен)|(вернут|возврат|обмен).{0,40}(товар|вещ|одежд|обув|куртк|плать|магазин)|(tovar|kiyim|oyoq kiyim|kurtka).{0,50}(almashtir|qaytar)|(almashtir|qaytar).{0,40}(tovar|kiyim|dokon)|(togri kelm|yoqmad|olchami)",
+   "uids": [
+    "lex:-4704:m18"
+   ]
+  },
+  {
+   "pattern": "гаранти|бесплатн.{0,10}ремонт|kafolat",
+   "uids": [
+    "lex:-4704:m15",
+    "lex:-4704:m13"
+   ]
+  },
+  {
+   "pattern": "без чека|не да\\w* чек|чек.{0,20}(не да|потеря|отказ)|(chek|kvitansiya).{0,20}(berm|yoq)",
+   "uids": [
+    "lex:-4704:m10"
+   ]
+  },
+  {
+   "pattern": "(интернет|онлайн|сайт|доставк).{0,40}(магазин|куп|заказ|товар)|(internet|onlayn|sayt).{0,40}(dokon|xarid|buyurtma|tovar)",
+   "uids": [
+    "lex:-4704:m28^1"
+   ]
+  },
+  {
+   "pattern": "навяз|обязыва\\w* купить|дополнительн.{0,10}(услуг|страхов)|majburlab (sot|xizmat)|qoshimcha xizmat",
+   "uids": [
+    "lex:-4704:m21"
+   ]
+  },
+  {
+   "pattern": "(услуг|мастер|ремонт\\w* сделал|подрядчик|ателье).{0,60}(плохо|не в срок|некачеств|затян)|(xizmat|usta).{0,50}(sifatsiz|kech|yomon)",
+   "uids": [
+    "lex:-4704:m19"
+   ]
+  },
+  {
+   "pattern": "прав\\w* потребител|istemolchi",
+   "uids": [
+    "lex:-4704:m4",
+    "lex:-4704:m13"
+   ]
+  },
+  {
+   "pattern": "(возраст|со скольк|во сколько лет|когда).{0,40}пенси|пенси.{0,40}(возраст|со скольк|во сколько лет|когда)|(necha yosh|yosh\\w*).{0,40}pensiya|pensiya.{0,40}(necha yosh|yosh)",
+   "uids": [
+    "lex:-112314:m7"
+   ]
+  },
+  {
+   "pattern": "(не хват|мало|неполн|недостат).{0,20}(стаж)|стаж.{0,40}(не хват|мало|неполн|недостат)|staj.{0,40}(yetm|kam|toliq)",
+   "uids": [
+    "lex:-112314:m8",
+    "lex:-112314:m29"
+   ]
+  },
+  {
+   "pattern": "(оформ|подать|куда|как получ|назнач).{0,40}пенси|пенси.{0,40}(оформ|подать|куда|документ|назнач)|pensiya.{0,40}(rasmiylash|murojaat|qayer|hujjat|tayinla|olish uchun)",
+   "uids": [
+    "lex:-112314:m43",
+    "lex:-112314:m47"
+   ]
+  },
+  {
+   "pattern": "(отказ|обжал|не согла).{0,40}пенси|пенси.{0,40}(отказ|обжал|не согла)|pensiya.{0,40}(rad|shikoyat|norozi)",
+   "uids": [
+    "lex:-112314:m48"
+   ]
+  },
+  {
+   "pattern": "пенси.{0,40}(долг|не получал|за прошл|задерж|не выплат)|(не получал|задерж).{0,20}пенси|pensiya.{0,50}(olinm|olmad|otgan|kech)",
+   "uids": [
+    "lex:-112314:m59"
+   ]
+  },
+  {
+   "pattern": "(стаж).{0,40}(входит|учитыв|включ|считает|за границ)|(входит|учитыв|включ).{0,20}стаж|stajga.{0,20}(qosh|kir)|chet el.{0,30}staj",
+   "uids": [
+    "lex:-112314:m37",
+    "lex:-112314:m40"
+   ]
+  },
+  {
+   "pattern": "перерасч[её]т.{0,20}пенси|пенси.{0,30}(перерасч|пересчит)|pensiya.{0,30}qayta hisob",
+   "uids": [
+    "lex:-112314:m49"
+   ]
+  },
+  {
+   "pattern": "пенси|pensiya",
+   "uids": [
+    "lex:-112314:m7",
+    "lex:-112314:m43"
+   ]
+  },
+  {
+   "pattern": "безработ|пособи.{0,20}(по безраб|поиск)|биржа труда|ishsiz",
+   "uids": [
+    "lex:-5055690:m44",
+    "lex:-5055690:m51",
+    "lex:-5055690:m52"
+   ]
+  },
+  {
+   "pattern": "самозанят|ozini ozi band",
+   "uids": [
+    "lex:-5055690:m35",
+    "lex:-5055690:m36",
+    "lex:-5055690:m37"
+   ]
+  },
+  {
+   "pattern": "камеральн|kameral",
+   "uids": [
+    "lex:-4674902:m138"
+   ]
+  },
+  {
+   "pattern": "(налогов\\w*|налог).{0,30}(аудит|провер)|(провер|аудит).{0,30}налог|soliq.{0,25}(audit|tekshir)",
+   "uids": [
+    "lex:-4674902:m140",
+    "lex:-4674902:m137"
+   ]
+  },
+  {
+   "pattern": "налог\\w* (с|на) оборот|aylanmadan",
+   "uids": [
+    "lex:-4674902:m461",
+    "lex:-4674902:m462"
+   ]
+  },
+  {
+   "pattern": "(открыть|зарегистр|начать).{0,30}(ип\\b|бизнес|предприним|дело)|(стать|быть) предпринимател|(yakka tartib|tadbirkor|biznes).{0,40}(royxat|och|bosh)",
+   "uids": [
+    "lex:-111189:m24",
+    "lex:-6445145:m67"
+   ]
+  },
+  {
+   "pattern": "(незаконн).{0,20}провер|провер.{0,40}(бизнес|предприн|кафе|магазин)|(tadbirkor|biznes|dokon|kafe).{0,40}tekshir",
+   "uids": [
+    "lex:-97664:m241^2",
+    "lex:-97664:m241^10"
+   ]
+  },
+  {
+   "pattern": "(принужд|заставл|вымога).{0,40}(спонсор|благотвор|мероприят)|homiylik.{0,30}(majbur)|majbur.{0,30}homiylik",
+   "uids": [
+    "lex:-97664:m241^4"
+   ]
+  },
+  {
+   "pattern": "неустойк|пен[яю] по договор|neustoyka",
+   "uids": [
+    "lex:-111189:m260",
+    "lex:-111189:m326"
+   ]
+  },
+  {
+   "pattern": "(вернуть|не возвра|не отда).{0,20}долг|занял.{0,30}деньг|расписк|qarz.{0,40}(qaytar|berm|tilxat)",
+   "uids": [
+    "lex:-180552:m732",
+    "lex:-180552:m733",
+    "lex:-180552:m736"
+   ]
+  },
+  {
+   "pattern": "шум\\w*.{0,20}(сосед|ноч)|сосед.{0,30}шум|shovqin",
+   "uids": [
+    "lex:-97664:m192"
+   ]
+  },
+  {
+   "pattern": "срок исковой|исковая давность|davo muddati",
+   "uids": [
+    "lex:-111189:m150"
+   ]
+  }
+ ]
+}

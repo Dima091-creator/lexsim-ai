@@ -156,27 +156,6 @@
     <string name="source_article">Ст. %1$s</string>
     <string name="source_number_date">№ %1$s от %2$s</string>
     <string name="source_date">от %1$s</string>
-    <string name="chat_1_question">Мне не платят зарплату уже третью неделю. Что делать?</string>
-    <string name="chat_1_title">Задержали зарплату</string>
-    <string name="chat_1_right">Зарплату обязаны платить не реже одного раза в полмесяца. За каждый день задержки вам положена компенсация.</string>
-    <string name="chat_1_step1">Проверьте в договоре, в какой день должны платить.</string>
-    <string name="chat_1_step2">Напишите работодателю заявление: сумма, дни задержки, просьба выплатить с компенсацией.</string>
-    <string name="chat_1_step3">Оставьте себе копию с отметкой, что заявление приняли.</string>
-    <string name="chat_1_where">Если не ответили, обратитесь в государственную инспекцию труда или в суд.</string>
-    <string name="chat_2_question">Хозяин квартиры поднял плату посреди договора. Он имеет право?</string>
-    <string name="chat_2_title">Хозяин поднял плату</string>
-    <string name="chat_2_right">Одной стороне нельзя самой менять плату за жильё. Исключение: если так разрешает закон или ваш договор.</string>
-    <string name="chat_2_step1">Найдите в договоре пункт о плате и о её изменении.</string>
-    <string name="chat_2_step2">Если права менять плату там нет, ответьте хозяину письменно и сошлитесь на договор.</string>
-    <string name="chat_2_step3">Продолжайте платить прежнюю сумму вовремя и храните подтверждения.</string>
-    <string name="chat_2_where">Если договориться не вышло, спор решает суд.</string>
-    <string name="chat_3_question">Купил ботинки, дома оказались малы. Магазин не меняет.</string>
-    <string name="chat_3_title">Обувь не подошла</string>
-    <string name="chat_3_right">Исправную вещь, кроме продуктов, можно обменять в течение десяти дней со дня покупки. Если такой же вещи нет, вам вернут деньги.</string>
-    <string name="chat_3_step1">Не носите вещь, сохраните упаковку и чек.</string>
-    <string name="chat_3_step2">Придите в тот же магазин в течение десяти дней.</string>
-    <string name="chat_3_step3">При отказе попросите письменный ответ.</string>
-    <string name="chat_3_where">Не помогло? Обратитесь в государственный орган по защите прав потребителей или в суд. Есть товары, которые обмену не подлежат.</string>
 
     <!-- Законы -->
     <string name="laws_title">Законы (Lex.uz)</string>
@@ -189,36 +168,8 @@
     <string name="laws_empty">Ничего не нашлось. Попробуйте другое слово.</string>
     <string name="laws_pick">Выберите документ слева</string>
     <string name="act_articles">Статьи</string>
-    <string name="act_articles_empty">Статьи этого документа ещё не загружены в базу.</string>
     <string name="act_open_lex">Открыть на lex.uz</string>
     <string name="article_heading">Статья %1$s</string>
-    <string name="article_excerpt">Показана часть статьи. Полный текст — на lex.uz</string>
-    <string name="act_labor">Трудовой кодекс Республики Узбекистан</string>
-    <string name="act_labor_short">Трудовой кодекс РУз</string>
-    <string name="act_civil">Гражданский кодекс Республики Узбекистан, часть вторая</string>
-    <string name="act_civil_short">Гражданский кодекс РУз</string>
-    <string name="act_family">Семейный кодекс Республики Узбекистан</string>
-    <string name="act_family_short">Семейный кодекс РУз</string>
-    <string name="act_consumer">Закон «О защите прав потребителей»</string>
-    <string name="act_consumer_short">Закон о правах потребителей</string>
-    <string name="act_employment">Закон «О занятости населения»</string>
-    <string name="act_employment_short">Закон о занятости</string>
-    <string name="act_pension">Закон «О государственном пенсионном обеспечении граждан»</string>
-    <string name="act_pension_short">Закон о пенсиях</string>
-    <string name="act_labor_number">ЗРУ-798</string>
-    <string name="act_consumer_number">221-I</string>
-    <string name="act_employment_number">ЗРУ-642</string>
-    <string name="act_pension_number">938-XII</string>
-    <string name="article_labor_253_title">Сроки выплаты заработной платы</string>
-    <string name="article_labor_253_text">Сроки выплаты работникам заработной платы устанавливаются в коллективном договоре или локальном акте, а при их отсутствии — в трудовом договоре, и не могут быть реже одного раза в каждые полмесяца. Месячная заработная плата выплачивается работникам с разделением на две части (авансом и в размере остальной части) с перерывом, как правило, не более шестнадцати дней.</string>
-    <string name="article_labor_333_title">Ответственность работодателя за задержку выплат</string>
-    <string name="article_labor_333_text">При нарушении работодателем срока выплаты заработной платы, оплаты отпуска, выплат при прекращении трудового договора и (или) других выплат, причитающихся работнику, работодатель обязан выплатить их с уплатой процентов (денежной компенсации) исходя из действующей в это время ставки рефинансирования Центрального банка Республики Узбекистан за каждый день задержки, начиная со следующего дня после срока выплаты по день фактического расчета включительно.</string>
-    <string name="article_civil_611_title">Плата за жилое помещение</string>
-    <string name="article_civil_611_text">Одностороннее изменение размера платы за жилое помещение не допускается, за исключением случаев, предусмотренных законом или договором.</string>
-    <string name="article_family_99_title">Размер алиментов на несовершеннолетних детей</string>
-    <string name="article_family_99_text">Если нет соглашения между родителями о содержании несовершеннолетних детей, алименты на их содержание взыскиваются судом в размере: на одного ребенка — одной четверти, на двух детей одной трети, на трех и более детей — половины заработка и (или) иного дохода родителей в месяц.</string>
-    <string name="article_consumer_18_title">Обмен товара надлежащего качества</string>
-    <string name="article_consumer_18_text">Потребитель вправе в течение десяти дней со дня покупки обменять непродовольственный товар надлежащего качества на аналогичный у продавца, где он был приобретен, а в случае отсутствия такого товара в продаже — получить денежную компенсацию.</string>
 
     <!-- Ситуации -->
     <string name="cases_title_citizen">Жизненные ситуации</string>
@@ -338,4 +289,8 @@
     <string name="voice_no_network">Нет интернета. Напишите вопрос текстом.</string>
     <string name="voice_failed">Не получилось распознать речь. Попробуйте ещё раз или напишите вопрос.</string>
     <string name="voice_no_voice">На телефоне нет голоса для этого языка.</string>
+    <string name="chat_searching">Ищу ответ в законах…</string>
+    <string name="chat_only_articles">Сейчас не могу составить ответ: нет связи с сервером. Вот статьи закона, похожие на ваш вопрос.</string>
+    <string name="laws_found_articles">Подходящие статьи</string>
+    <string name="article_note">Текст закона показан на узбекском языке. Действующую редакцию проверяйте на lex.uz</string>
 </resources>

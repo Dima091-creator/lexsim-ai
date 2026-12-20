@@ -11,6 +11,9 @@ val localProperties = Properties().apply {
     if (file.exists()) file.inputStream().use(::load)
 }
 
+// Модели распознавания весят около 250 МБ. Полная сборка: -PofflineSpeech=true.
+val offlineSpeech = providers.gradleProperty("offlineSpeech").get().toBoolean()
+
 android {
     namespace = "uz.lexsim.app"
     compileSdk = 36
@@ -24,6 +27,7 @@ android {
         versionName = "0.1.0"
         val groqKey = localProperties.getProperty("GROQ_API_KEY").orEmpty().trim()
         buildConfigField("String", "GROQ_API_KEY", "\"$groqKey\"")
+        buildConfigField("boolean", "OFFLINE_SPEECH", "$offlineSpeech")
         ndk {
             // Остальные наборы команд нужны только эмуляторам и удвоили бы размер APK.
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
@@ -32,6 +36,12 @@ android {
 
     androidResources {
         localeFilters += listOf("ru", "uz")
+    }
+
+    packaging {
+        if (!offlineSpeech) {
+            jniLibs.excludes += listOf("sherpa", "onnxruntime", "vosk", "jnidispatch").map { "**/lib$it*.so" }
+        }
     }
 
     buildFeatures {
@@ -56,6 +66,7 @@ android {
             isIncludeAndroidResources = true
             all {
                 it.maxHeapSize = "2g"
+                it.systemProperty("eval", project.hasProperty("eval").toString())
                 it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
                 it.systemProperty("roborazzi.test.record", "true")
             }

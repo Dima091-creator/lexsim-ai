@@ -34,28 +34,6 @@ data class Course(
     val completedLessons: Int = 0,
 )
 
-enum class ActType { CODE, LAW }
-
-data class Act(
-    val id: String,
-    @param:StringRes val title: Int,
-    @param:StringRes val shortTitle: Int,
-    val type: ActType,
-    /** `null`, если номер ещё не сверен с lex.uz. */
-    @param:StringRes val number: Int?,
-    val date: String,
-    val lexIdRu: Int,
-    val lexIdUz: Int,
-    val articles: List<Article> = emptyList(),
-)
-
-data class Article(
-    val id: String,
-    val number: String,
-    @param:StringRes val title: Int,
-    @param:StringRes val text: Int,
-)
-
 data class CaseOption(
     @param:StringRes val text: Int,
     @param:StringRes val result: Int,
@@ -68,19 +46,6 @@ data class LegalCase(
     @param:StringRes val question: Int,
     val options: List<CaseOption>,
     val articleIds: List<String>,
-)
-
-data class Conversation(
-    val id: String,
-    val topic: Topic,
-    @param:StringRes val title: Int,
-    @param:StringRes val question: Int,
-    @param:StringRes val right: Int,
-    val steps: List<Int>,
-    @param:StringRes val where: Int,
-    val articleIds: List<String>,
-    val askedAt: String,
-    val answeredAt: String,
 )
 
 enum class RiskLevel { LOW, MEDIUM, HIGH }

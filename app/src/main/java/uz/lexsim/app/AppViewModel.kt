@@ -7,18 +7,38 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
-import uz.lexsim.app.data.DemoData
-
-data class SentQuestion(val text: String, val time: String)
+import androidx.lifecycle.viewModelScope
+import java.util.UUID
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import uz.lexsim.app.ai.AnswerKind
+import uz.lexsim.app.ai.LawAnswer
+import uz.lexsim.app.chat.Chat
+import uz.lexsim.app.chat.ChatHistory
+import uz.lexsim.app.chat.ChatStore
+import uz.lexsim.app.chat.Exchange
+import uz.lexsim.app.law.LawText
 
 enum class Rating { LIKE, DISLIKE }
 
 /** Состояние, которое должно пережить поворот экрана и смену языка. */
-class AppViewModel(private val saved: SavedStateHandle = SavedStateHandle()) : ViewModel() {
+class AppViewModel(
+    private val saved: SavedStateHandle = SavedStateHandle(),
+    private val store: ChatStore? = null,
+    /** Отвечает на вопрос с учётом предыдущего. Ходит в сеть и на диск. */
+    private val answer: (question: String, previous: String?) -> LawAnswer = { question, _ ->
+        LawAnswer(AnswerKind.NOT_FOUND, LawText.isRussian(question))
+    },
+) : ViewModel() {
+    /** Разговоры, новые сверху. */
+    val chats = mutableStateListOf<Chat>()
+
+    /** Номера вопросов, ответы на которые человек сохранил. */
+    val favorites = mutableStateListOf<String>()
+
     /** `null` означает новый пустой разговор. */
-    var conversationId: String? by mutableStateOf(DemoData.conversations.first().id)
+    var conversationId: String? by mutableStateOf(saved["chat"])
         private set
 
     /** Текст в поле чата: то, что набрано или надиктовано, но ещё не отправлено. */
@@ -28,21 +48,38 @@ class AppViewModel(private val saved: SavedStateHandle = SavedStateHandle()) : V
     /** Вопрос надиктован, значит и ответить надо голосом. */
     private var isDictated = false
 
+    /** Ответ на голосовой вопрос, который пора прочитать. */
+    var toSpeak: LawAnswer? by mutableStateOf(null)
+        private set
+
     /** Голосовой вопрос готов: пора показать чат, где бы человек ни находился. */
     var chatRequested by mutableStateOf(false)
         private set
 
+    /** По одной записи за раз, иначе старая история могла бы лечь поверх новой. */
+    private val saving = Dispatchers.IO.limitedParallelism(1)
+
     private var dictationStartsConversation = false
 
     val ratings = mutableStateMapOf<String, Rating>()
-    val favorites = mutableStateListOf<String>()
-    private val sent = mutableStateMapOf<String, List<SentQuestion>>()
+
+    init {
+        store?.load()?.let {
+            chats += it.chats
+            favorites += it.favorites
+        }
+        if (chats.none { it.id == conversationId }) conversationId = null
+    }
 
     fun openConversation(id: String?) {
         conversationId = id
+        saved["chat"] = id
     }
 
-    fun sentIn(id: String?): List<SentQuestion> = sent[id.orEmpty()].orEmpty()
+    fun exchangesIn(id: String?): List<Exchange> = chats.find { it.id == id }?.exchanges.orEmpty()
+
+    /** Мадина ещё ищет ответ в открытом разговоре. */
+    val isAnswering: Boolean get() = exchangesIn(conversationId).any { it.answer == null }
 
     fun edit(text: String) {
         draft = text
@@ -53,6 +90,7 @@ class AppViewModel(private val saved: SavedStateHandle = SavedStateHandle()) : V
     /** С главной голосовой вопрос начинает новый разговор, из чата продолжает открытый. */
     fun startDictation(newConversation: Boolean) {
         dictationStartsConversation = newConversation
+        toSpeak = null
     }
 
     /** Добавляет услышанное к уже набранному тексту, чтобы ничего не потерять. */
@@ -68,28 +106,50 @@ class AppViewModel(private val saved: SavedStateHandle = SavedStateHandle()) : V
         chatRequested = false
     }
 
-    /** Отправляет текст из поля. Возвращает `true`, если ответ надо прочитать вслух. */
-    fun sendDraft(): Boolean {
-        val aloud = isDictated
-        if (!send(draft)) return false
-        edit("")
-        return aloud
+    fun sendDraft() {
+        if (send(draft, isDictated)) edit("")
     }
 
-    /** Возвращает `false`, если вопрос пустой и отправлять нечего. */
-    fun send(text: String): Boolean {
+    /** Возвращает `false`, если отправлять нечего или предыдущий ответ ещё готовится. */
+    fun send(text: String, aloud: Boolean = false): Boolean {
         val question = text.trim()
-        if (question.isEmpty()) return false
-        val time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm"))
-        sent[conversationId.orEmpty()] = sentIn(conversationId) + SentQuestion(question, time)
+        if (question.isEmpty() || isAnswering) return false
+        val chat = conversationId ?: UUID.randomUUID().toString().also(::openConversation)
+        val previous = exchangesIn(chat).lastOrNull()?.question
+        val exchange = Exchange(UUID.randomUUID().toString(), question, System.currentTimeMillis())
+        replace(chat, exchangesIn(chat) + exchange)
+        viewModelScope.launch {
+            val reply = withContext(Dispatchers.IO) { answer(question, previous) }
+            replace(chat, exchangesIn(chat).map { if (it.id == exchange.id) it.copy(answer = reply) else it })
+            save()
+            if (aloud) toSpeak = reply
+        }
         return true
     }
 
-    fun rate(conversation: String, rating: Rating) {
-        if (ratings[conversation] == rating) ratings.remove(conversation) else ratings[conversation] = rating
+    fun spoken() {
+        toSpeak = null
     }
 
-    fun toggleFavorite(conversation: String) {
-        if (!favorites.remove(conversation)) favorites.add(conversation)
+    fun rate(exchange: String, rating: Rating) {
+        if (ratings[exchange] == rating) ratings.remove(exchange) else ratings[exchange] = rating
+    }
+
+    fun toggleFavorite(exchange: String) {
+        if (!favorites.remove(exchange)) favorites.add(0, exchange)
+        save()
+    }
+
+    /** Разговор, в котором был сохранённый вопрос. */
+    fun chatOf(exchange: String): Chat? = chats.find { chat -> chat.exchanges.any { it.id == exchange } }
+
+    private fun replace(id: String, exchanges: List<Exchange>) {
+        chats.removeAll { it.id == id }
+        chats.add(0, Chat(id, exchanges))
+    }
+
+    private fun save() {
+        val history = ChatHistory(chats.toList(), favorites.toList())
+        viewModelScope.launch(saving) { store?.save(history) }
     }
 }

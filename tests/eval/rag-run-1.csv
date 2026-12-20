@@ -1,0 +1,31 @@
+id;found_place;kind;cited;first_correct;any_correct;seconds;question
+1;1;ANSWER;lex:-6257288:m253|lex:-6257288:m333;true;true;3;Начальник второй месяц не отдаёт зарплату, что мне делать?
+2;1;ANSWER;lex:-6257288:m333|lex:-6257288:m253;true;true;2;Ish beruvchi ikki oydan beri maoshimni bermayapti, nima qilsam boʻladi?
+3;1;ANSWER;lex:-6257288:m165;true;true;34;Меня сокращают. За какой срок должны предупредить?
+4;1;ANSWER;lex:-6257288:m174;true;true;2;Meni sababsiz ishdan boʻshatishdi, qanday qilib qaytib ishga tiklanaman?
+5;1;ANSWER;lex:-6257288:m408|lex:-6257288:m163;true;true;34;Я беременна, могут ли меня уволить?
+6;1;ANSWER;lex:-6257288:m217;true;true;2;Yiliga necha kun mehnat taʼtili olishim kerak?
+7;1;ANSWER;lex:-6257288:m262|lex:-6257288:m281_2;true;true;17;Сколько доплачивают, если оставляют работать вечером сверх нормы?
+8;4;ANSWER;lex:-6257288:m160;true;true;33;Oʻz arizam bilan ishdan ketsam, necha kun oldin aytishim kerak?
+9;1;ANSWER;lex:-6257288:m130;true;true;2;Какой максимальный испытательный срок на новой работе?
+10;0;ANSWER;lex:-106136:m25;false;false;19;Хозяин квартиры посреди договора поднял плату, это законно?
+11;1;ANSWER;lex:-180552:m611|lex:-106136:m69;true;true;18;Uy egasi ijara haqini birdan ikki baravar oshirdi, haqqi bormi?
+12;1;ANSWER;lex:-180552:m615;true;true;18;Хозяин требует съехать завтра, хотя договор ещё действует
+13;1;ANSWER;lex:-180552:m610|lex:-180552:m547;true;true;2;Ijaradagi kvartirada kapital taʼmirni kim qilishi kerak?
+14;0;NOT_FOUND;;false;false;17;Квартиру, которую я снимаю, продали. Мой договор ещё действует?
+15;1;ANSWER;lex:-106136:m27;true;true;18;Uyimiz davlat ehtiyoji uchun buzilyapti, oʻrniga nima berishadi?
+16;1;ANSWER;lex:-104720:m99;true;true;17;Сколько алиментов платят на двоих детей?
+17;1;ANSWER;lex:-104720:m99;true;true;17;Bitta bola uchun aliment oylikning qancha qismi boʻladi?
+18;5;ANSWER;lex:-104720:m27;true;true;18;Как делят квартиру, купленную в браке, после развода?
+19;1;ANSWER;lex:-104720:m39|lex:-104720:m40;true;true;18;Xotinim homilador, ajrashishga ariza bersam boʻladimi?
+20;3;NOT_FOUND;;false;false;18;Otamdan meros qolgan uy ajrashganda boʻlinadimi?
+21;2;ANSWER;lex:-4704:m15|lex:-4704:m13;true;true;18;Купил телефон, через неделю он перестал включаться. Что требовать от магазина?
+22;1;ANSWER;lex:-180552:m433|lex:-4704:m14;false;false;17;Doʻkondan olgan poyabzalim oʻlchami toʻgʻri kelmadi, almashtirib berishadimi?
+23;1;ANSWER;lex:-4704:m14;true;true;17;За сколько дней магазин обязан заменить бракованный холодильник?
+24;1;ANSWER;lex:-4704:m10|lex:-4704:m27;true;true;17;Sotuvchi chek bermayapti, shunday qilishga haqqi bormi?
+25;1;ANSWER;lex:-112314:m7;true;true;17;В каком возрасте женщина выходит на пенсию?
+26;4;ANSWER;lex:-112314:m7|lex:-112314:m8;false;true;17;Ish stajim 12 yil, menga pensiya tayinlashadimi?
+27;1;ANSWER;lex:-112314:m43|lex:-112314:m47|lex:-112314:m43^1;true;true;17;Куда идти оформлять пенсию по возрасту?
+28;1;ANSWER;lex:-4674902:m138;true;true;33;Налоговая при камеральной проверке пришла ко мне в магазин, имеет право?
+29;1;ANSWER;lex:-4674902:m140;true;true;18;Soliq auditi haqida meni necha kun oldin ogohlantirishlari kerak?
+30;1;ANSWER;lex:-97664:m241^4;true;true;17;Hokimiyat doʻkonimni homiylikka majburlayapti, bu toʻgʻrimi?

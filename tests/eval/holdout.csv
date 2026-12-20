@@ -1,0 +1,11 @@
+id;topic;language;question;expected
+h1;WORK;ru;Мне отказали в приёме на работу, потому что у меня маленький ребёнок;lex:-6257288:m119|lex:-6257288:m120|lex:-6257288:m392|lex:-6445145:m42
+h2;WORK;uz;Rahbarim oyligimning yarmidan koʻpini jarima deb ushlab qoldi;lex:-6257288:m270|lex:-6257288:m269
+h3;WORK;uz;Kasal boʻlib yotganimda ishdan haydashdi;lex:-6257288:m163|lex:-6257288:m174
+h4;HOUSING;ru;Прорвало старые трубы в съёмной квартире, кто платит за капитальный ремонт?;lex:-180552:m610|lex:-180552:m605
+h5;HOUSING;uz;Uy egasi bizni sudsiz koʻchaga chiqarib yubormoqchi;lex:-180552:m615|lex:-180552:m616|lex:-6445145:m47
+h6;FAMILY;ru;Муж должен алименты за полгода и не платит, начисляется ли пеня?;lex:-104720:m142|lex:-104720:m139|lex:-104720:m116
+h7;FAMILY;uz;Sudda ajrashganda bola kim bilan qoladi?;lex:-104720:m44
+h8;SHOPPING;ru;Мастер затянул ремонт телефона, прошёл уже месяц, а обещали бесплатно по гарантии;lex:-4704:m15|lex:-4704:m19
+h9;PENSION;uz;Pensiya bermaymiz deb rad javobi keldi, qayerga shikoyat qilaman?;lex:-112314:m48
+h10;BUSINESS;ru;Хочу работать как самозанятая швея, как оформиться?;lex:-5055690:m35

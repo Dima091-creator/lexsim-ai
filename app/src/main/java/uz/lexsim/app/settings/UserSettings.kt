@@ -11,4 +11,6 @@ data class UserSettings(
     val mode: UserMode = UserMode.CITIZEN,
     val topics: Set<Topic> = emptySet(),
     val onboardingDone: Boolean = false,
+    /** Узбекскую речь распознаёт сервер, а не модель на телефоне. */
+    val cloudUzbek: Boolean = false,
 )

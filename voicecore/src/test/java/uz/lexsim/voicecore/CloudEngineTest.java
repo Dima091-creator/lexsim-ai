@@ -90,7 +90,7 @@ public class CloudEngineTest {
 
     private static CloudEngine.Transcriber cloud(boolean available, Answer answer) {
         return new CloudEngine.Transcriber() {
-            @Override public boolean available() {
+            @Override public boolean available(VoiceLanguage language) {
                 return available;
             }
 

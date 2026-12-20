@@ -17,6 +17,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // В лёгкой сборке моделей распознавания в APK нет: их место занимает сервер.
+    if (!providers.gradleProperty("offlineSpeech").get().toBoolean()) {
+        sourceSets["main"].assets.setSrcDirs(emptyList<String>())
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true

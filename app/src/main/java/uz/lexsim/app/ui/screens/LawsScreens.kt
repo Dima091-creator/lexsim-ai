@@ -5,15 +5,18 @@ import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -25,21 +28,25 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import uz.lexsim.app.R
-import uz.lexsim.app.data.Act
-import uz.lexsim.app.data.ActType
-import uz.lexsim.app.data.DemoData
-import uz.lexsim.app.settings.AppLanguage
+import uz.lexsim.app.law.Found
+import uz.lexsim.app.law.LawAct
+import uz.lexsim.app.law.LawArticle
+import uz.lexsim.app.ui.LocalLaws
 import uz.lexsim.app.ui.Routes
 import uz.lexsim.app.ui.components.DemoNote
 import uz.lexsim.app.ui.components.EmptyState
@@ -50,6 +57,7 @@ import uz.lexsim.app.ui.components.SecondaryButton
 import uz.lexsim.app.ui.components.SectionTitle
 import uz.lexsim.app.ui.components.TopBar
 import uz.lexsim.app.ui.components.actNumberAndDate
+import uz.lexsim.app.ui.isRussian
 import uz.lexsim.app.ui.isTwoPane
 import uz.lexsim.app.ui.theme.LexColors
 
@@ -57,17 +65,17 @@ import uz.lexsim.app.ui.theme.LexColors
 fun LawsScreen(open: (String) -> Unit) {
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     if (!isTwoPane()) {
-        ActList(selected = null, onOpen = { open(Routes.act(it)) })
+        ActList(selected = null, { open(Routes.act(it)) }) { open(Routes.article(it)) }
         return
     }
     Row(Modifier.fillMaxSize()) {
-        Box(Modifier.width(360.dp)) { ActList(selected) { selected = it } }
+        Box(Modifier.width(360.dp)) { ActList(selected, { selected = it }) { open(Routes.article(it)) } }
         Box(Modifier.weight(1f)) {
             val id = selected
             if (id == null) {
                 EmptyState(R.drawable.ic_book, stringResource(R.string.laws_pick), stringResource(R.string.laws_explain))
             } else {
-                ScreenColumn { ActContent(DemoData.act(id), showTitle = true) { open(Routes.article(it)) } }
+                ActContent(id, header = { ActTitle(it) }) { open(Routes.article(it)) }
             }
         }
     }
@@ -75,46 +83,64 @@ fun LawsScreen(open: (String) -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ActList(selected: String?, onOpen: (String) -> Unit) {
+private fun ActList(selected: String?, onOpen: (String) -> Unit, openArticle: (String) -> Unit) {
+    val laws = LocalLaws.current
+    val russian = isRussian()
     var query by rememberSaveable { mutableStateOf("") }
-    var type by rememberSaveable { mutableStateOf<ActType?>(null) }
-    val found = DemoData.acts.filter { (type == null || it.type == type) && matches(it, query) }
+    var codes by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    val acts = laws?.acts.orEmpty().filter { (codes == null || codes == it.isCode) && matches(it, query) }
+    val articles by produceState(emptyList<LawArticle>(), laws, query) {
+        value = emptyList()
+        if (laws == null || query.trim().length < 3) return@produceState
+        delay(300)
+        value = withContext(Dispatchers.IO) { laws.search(query, limit = 10).map(Found::article) }
+    }
     Column {
         TopBar(stringResource(R.string.laws_title))
-        ScreenColumn {
-            Text(
-                stringResource(R.string.laws_explain),
-                color = LexColors.InkSoft,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            SearchField(query) { query = it }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TypeChip(R.string.laws_filter_all, type == null) { type = null }
-                TypeChip(R.string.laws_filter_codes, type == ActType.CODE) { type = ActType.CODE }
-                TypeChip(R.string.laws_filter_laws, type == ActType.LAW) { type = ActType.LAW }
-            }
-            found.forEach { act ->
-                ListRow(
-                    title = stringResource(act.title),
-                    subtitle = actNumberAndDate(act),
-                    icon = if (act.type == ActType.CODE) R.drawable.ic_scale else R.drawable.ic_book,
-                    selected = act.id == selected,
-                    onClick = { onOpen(act.id) },
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            item {
+                Text(
+                    stringResource(R.string.laws_explain),
+                    color = LexColors.InkSoft,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
             }
-            if (found.isEmpty()) {
-                Text(stringResource(R.string.laws_empty), style = MaterialTheme.typography.bodyLarge)
+            item { SearchField(query) { query = it } }
+            item {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TypeChip(R.string.laws_filter_all, codes == null) { codes = null }
+                    TypeChip(R.string.laws_filter_codes, codes == true) { codes = true }
+                    TypeChip(R.string.laws_filter_laws, codes == false) { codes = false }
+                }
+            }
+            items(acts, key = LawAct::lex) { act ->
+                ListRow(
+                    title = act.title(russian),
+                    subtitle = actNumberAndDate(act),
+                    icon = if (act.isCode) R.drawable.ic_scale else R.drawable.ic_book,
+                    selected = act.lex == selected,
+                    onClick = { onOpen(act.lex) },
+                )
+            }
+            if (articles.isNotEmpty()) item { SectionTitle(stringResource(R.string.laws_found_articles)) }
+            items(articles, key = LawArticle::uid) { article ->
+                ListRow(
+                    title = stringResource(R.string.article_heading, article.number) + " · " + article.act.short(russian),
+                    subtitle = article.heading,
+                    onClick = { openArticle(article.uid) },
+                )
+            }
+            if (laws != null && acts.isEmpty() && articles.isEmpty()) {
+                item { Text(stringResource(R.string.laws_empty), style = MaterialTheme.typography.bodyLarge) }
             }
         }
     }
 }
 
-@Composable
-private fun matches(act: Act, query: String): Boolean {
-    val words = listOf(stringResource(act.title), act.number?.let { stringResource(it) }.orEmpty()) +
-        act.articles.flatMap { listOf(it.number, stringResource(it.title)) }
-    return matchesQuery(words, query)
-}
+private val LawAct.isCode: Boolean get() = kind != "Qonun"
+
+private fun matches(act: LawAct, query: String): Boolean =
+    matchesQuery(listOf(act.titleRu, act.titleUz, act.shortRu, act.shortUz, act.number, act.approvedBy), query)
 
 /** Ищет все слова запроса. Разные апострофы в узбекских словах считает одинаковыми. */
 internal fun matchesQuery(texts: List<String>, query: String): Boolean {
@@ -169,62 +195,72 @@ private fun TypeChip(label: Int, selected: Boolean, onClick: () -> Unit) {
 
 @Composable
 fun ActScreen(actId: String, onBack: () -> Unit, openArticle: (String) -> Unit) {
-    val act = DemoData.act(actId)
+    val act = LocalLaws.current?.act(actId)
     Column {
-        TopBar(stringResource(act.title), onBack)
-        ScreenColumn { ActContent(act, showTitle = false, openArticle) }
+        TopBar(act?.short(isRussian()).orEmpty(), onBack)
+        ActContent(actId, header = { ActTitle(it) }, openArticle)
     }
 }
 
 @Composable
-private fun ColumnScope.ActContent(act: Act, showTitle: Boolean, openArticle: (String) -> Unit) {
-    if (showTitle) Text(stringResource(act.title), style = MaterialTheme.typography.titleLarge)
-    Text(actNumberAndDate(act), color = LexColors.InkSoft, style = MaterialTheme.typography.bodyLarge)
-    LexUzButton(act)
-    SectionTitle(stringResource(R.string.act_articles))
-    act.articles.forEach { article ->
-        ListRow(
-            title = stringResource(R.string.article_heading, article.number),
-            subtitle = stringResource(article.title),
-            onClick = { openArticle(article.id) },
-        )
-    }
-    if (act.articles.isEmpty()) {
-        Text(
-            stringResource(R.string.act_articles_empty),
-            color = LexColors.InkSoft,
-            style = MaterialTheme.typography.bodyLarge,
-        )
+private fun ActTitle(act: LawAct) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(act.title(isRussian()), style = MaterialTheme.typography.titleLarge)
+        Text(actNumberAndDate(act), color = LexColors.InkSoft, style = MaterialTheme.typography.bodyLarge)
+        LexUzButton(act.url)
+        SectionTitle(stringResource(R.string.act_articles))
     }
 }
 
+/** В кодексе сотни статей, поэтому строки создаются только для видимой части списка. */
 @Composable
-fun ArticleScreen(articleId: String, onBack: () -> Unit) {
-    val act = DemoData.actOf(articleId)
-    val article = DemoData.article(articleId)
-    Column {
-        TopBar(stringResource(R.string.article_heading, article.number), onBack)
-        ScreenColumn {
-            Text(stringResource(article.title), style = MaterialTheme.typography.titleLarge)
-            Text(
-                stringResource(act.title) + " · " + actNumberAndDate(act),
-                color = LexColors.InkSoft,
-                style = MaterialTheme.typography.bodyMedium,
+private fun ActContent(actId: String, header: @Composable (LawAct) -> Unit, openArticle: (String) -> Unit) {
+    val laws = LocalLaws.current ?: return
+    val act = laws.act(actId) ?: return
+    val articles by produceState(emptyList<LawArticle>(), act) {
+        value = emptyList()
+        value = withContext(Dispatchers.IO) { laws.articlesOf(act) }
+    }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item { header(act) }
+        items(articles, key = LawArticle::uid) { article ->
+            ListRow(
+                title = stringResource(R.string.article_heading, article.number),
+                subtitle = article.heading.ifEmpty { article.body.take(90) + "…" },
+                onClick = { openArticle(article.uid) },
             )
-            LexCard(Modifier.fillMaxWidth()) {
-                Text(stringResource(article.text), style = MaterialTheme.typography.bodyLarge)
-            }
-            DemoNote(stringResource(R.string.article_excerpt))
-            LexUzButton(act)
         }
     }
 }
 
 @Composable
-private fun LexUzButton(act: Act) {
+fun ArticleScreen(uid: String, onBack: () -> Unit) {
+    val laws = LocalLaws.current
+    val article = remember(uid, laws) { laws?.article(uid) }
+    Column {
+        TopBar(article?.let { stringResource(R.string.article_heading, it.number) }.orEmpty(), onBack)
+        if (article == null) return@Column
+        ScreenColumn {
+            if (article.heading.isNotEmpty()) Text(article.heading, style = MaterialTheme.typography.titleLarge)
+            Text(
+                article.act.title(isRussian()) + " · " + actNumberAndDate(article.act),
+                color = LexColors.InkSoft,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            LexCard(Modifier.fillMaxWidth()) {
+                SelectionContainer {
+                    Text(article.body.replace("\n", "\n\n"), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            DemoNote(stringResource(R.string.article_note))
+            LexUzButton(article.url)
+        }
+    }
+}
+
+@Composable
+private fun LexUzButton(url: String) {
     val context = LocalContext.current
-    val uzbek = LocalConfiguration.current.locales[0].language == AppLanguage.UZ.tag
-    val url = if (uzbek) "https://lex.uz/uz/docs/${act.lexIdUz}" else "https://lex.uz/ru/docs/${act.lexIdRu}"
     SecondaryButton(
         stringResource(R.string.act_open_lex),
         onClick = {

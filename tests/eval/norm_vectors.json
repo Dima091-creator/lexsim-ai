@@ -1,0 +1,58 @@
+[
+ {
+  "text": "Oʻz xohishim bilan ishdan boʻshash",
+  "norm": "oz xohishim bilan ishdan boshash",
+  "stems": [
+   "oz",
+   "xohis",
+   "ishda",
+   "bosha"
+  ]
+ },
+ {
+  "text": "8¹-modda",
+  "norm": "8s1 modda",
+  "stems": [
+   "8s1"
+  ]
+ },
+ {
+  "text": "Ўзбек ҳуқуқи, ер участкаси",
+  "norm": "ozbek huquqi yer uchastkasi",
+  "stems": [
+   "ozbek",
+   "huquq",
+   "yer",
+   "uchas"
+  ]
+ },
+ {
+  "text": "Меня уволили без предупреждения, ещё и еду",
+  "norm": "menya uvolili bez preduprejdeniya yeshyo i yedu",
+  "stems": [
+   "menya",
+   "uvoli",
+   "bez",
+   "predu",
+   "yeshy",
+   "yedu"
+  ]
+ },
+ {
+  "text": "o‘g‘il 14^1",
+  "norm": "ogil 14 1",
+  "stems": [
+   "ogil",
+   "14"
+  ]
+ },
+ {
+  "text": "Нет ёлки; объект",
+  "norm": "net yolki obekt",
+  "stems": [
+   "net",
+   "yolki",
+   "obekt"
+  ]
+ }
+]

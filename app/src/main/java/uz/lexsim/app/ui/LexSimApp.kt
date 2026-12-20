@@ -62,6 +62,7 @@ import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
 import uz.lexsim.app.AppViewModel
 import uz.lexsim.app.R
+import uz.lexsim.app.chat.AnswerText
 import uz.lexsim.app.data.Topic
 import uz.lexsim.app.settings.UserSettings
 import uz.lexsim.app.ui.components.VoicePanel
@@ -151,12 +152,21 @@ private fun MainShell(
         }
     }
     val ask = rememberVoiceQuestion(viewModel, voice)
+    val laws = rememberLaws()
     LaunchedEffect(settings.language) { voice.use(settings.language) }
     LaunchedEffect(viewModel.chatRequested) {
         if (viewModel.chatRequested) {
             openTab(Tab.CHAT)
             viewModel.chatOpened()
         }
+    }
+    val context = LocalContext.current
+    val toSpeak = viewModel.toSpeak
+    LaunchedEffect(toSpeak, laws != null) {
+        if (toSpeak == null || laws == null) return@LaunchedEffect
+        // Пока человек говорит новый вопрос, перебивать его нельзя.
+        if (!voice.phase.isInput) voice.speak(AnswerText(context, toSpeak, laws).forListening(), russian = toSpeak.russian)
+        viewModel.spoken()
     }
     VoiceProblems(voice, snackbar)
 
@@ -177,7 +187,7 @@ private fun MainShell(
         Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
             if (useRail) SideMenu(currentTab, openTab)
             Box(Modifier.weight(1f)) {
-                CompositionLocalProvider(LocalNotice provides notice) {
+                CompositionLocalProvider(LocalNotice provides notice, LocalLaws provides laws) {
                     Screens(settings, updateSettings, viewModel, voice, ask, navController, openTab)
                 }
             }
@@ -332,7 +342,7 @@ private fun Screens(
         composable(Routes.DOCUMENTS) { DocumentsScreen(back) }
         composable(Routes.NOTIFICATIONS) { NotificationsScreen(back) }
         composable(Routes.HISTORY) {
-            HistoryScreen(back) { id ->
+            HistoryScreen(viewModel, back) { id ->
                 viewModel.openConversation(id)
                 back()
             }

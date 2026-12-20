@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import uz.lexsim.app.AppViewModel
 import uz.lexsim.app.R
-import uz.lexsim.app.data.DemoData
 import uz.lexsim.app.ui.LocalNotice
 import uz.lexsim.app.ui.components.EmptyState
 import uz.lexsim.app.ui.components.ListRow
@@ -25,12 +24,14 @@ fun FavoritesScreen(viewModel: AppViewModel, onBack: () -> Unit, onOpen: (String
                     stringResource(R.string.favorites_empty_text),
                 )
             }
-            viewModel.favorites.map(DemoData::conversation).forEach {
+            viewModel.favorites.forEach { id ->
+                val chat = viewModel.chatOf(id) ?: return@forEach
+                val exchange = chat.exchanges.first { it.id == id }
                 ListRow(
-                    title = stringResource(it.title),
-                    subtitle = stringResource(it.topic.label),
-                    icon = it.topic.icon,
-                    onClick = { onOpen(it.id) },
+                    title = exchange.question,
+                    subtitle = dateAndTime(exchange.askedAt),
+                    icon = R.drawable.ic_bookmark,
+                    onClick = { onOpen(chat.id) },
                 )
             }
         }

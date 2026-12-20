@@ -105,9 +105,9 @@ class VoiceController(private val core: VoiceCore) {
     /** Человек договорил: не ждать паузы, сразу распознавать. */
     fun finishListening() = core.finishListening()
 
-    /** Читает [text]. Если есть [recording] с теми же словами, звучит она. */
-    fun speak(text: String, recording: Recording? = null) {
-        begin(VoicePhase.LOADING)
+    /** Читает [text] на языке приложения или ответа. Если есть [recording] с теми же словами, звучит она. */
+    fun speak(text: String, recording: Recording? = null, russian: Boolean = language == VoiceLanguage.RU) {
+        begin(VoicePhase.LOADING, if (russian) VoiceLanguage.RU else VoiceLanguage.UZ)
         this.recording = recording
         val callback = object : VoiceCore.SpeakCallback {
             override fun onStarted() {
@@ -137,7 +137,7 @@ class VoiceController(private val core: VoiceCore) {
         problem = null
     }
 
-    private fun begin(next: VoicePhase) {
+    private fun begin(next: VoicePhase, language: VoiceLanguage = this.language) {
         core.stop()
         core.setLanguage(language)
         phase = next
