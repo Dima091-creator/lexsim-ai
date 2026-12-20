@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Только в отладочной сборке: замер распознавания на своих записях. -->
+        <activity
+            android:name=".lab.VoiceLabActivity"
+            android:exported="false"
+            android:label="Проверка распознавания">
+            <intent-filter>
+                <action android:name="uz.lexsim.app.VOICE_LAB" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

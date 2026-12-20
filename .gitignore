@@ -1,0 +1,33 @@
+# Ключи и локальные настройки
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+google-services.json
+
+# Сборка
+.gradle/
+.kotlin/
+build/
+captures/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Чужие материалы: только чтение, в историю не попадают
+reference/
+
+# Модели речи (247 МБ) скопированы из Sofi, см. docs/SOFI_CORE_MAP.md
+voicecore/src/main/assets/
+
+# Журналы и личные записи
+*.log
+results.csv
+*.wav
+release/
