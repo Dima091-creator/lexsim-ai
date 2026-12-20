@@ -124,12 +124,12 @@ class LawAssistant(private val base: LawBase, private val ai: AiGateway) {
         )
         val known = articles.map(LawArticle::uid).toSet()
         val sources = reply.strings("sources").filter { it in known }.distinct()
-        val right = reply.optString("right").trim()
+        val right = withoutReferences(reply.optString("right"))
         if (!reply.optBoolean("found") || sources.isEmpty() || right.isEmpty()) {
             return LawAnswer(AnswerKind.NOT_FOUND, russian)
         }
         return LawAnswer(
-            AnswerKind.ANSWER, russian, right, reply.strings("steps").take(5), reply.optString("where").trim(), sources,
+            AnswerKind.ANSWER, russian, right, reply.strings("steps").map(::withoutReferences).filter(String::isNotEmpty).take(5), reply.optString("where").trim(), sources,
             reply.optString(AiGateway.MODEL),
         )
     }
@@ -144,6 +144,21 @@ class LawAssistant(private val base: LawBase, private val ai: AiGateway) {
         private const val MAIN_EXCERPT = 4_500
         private const val EXCERPT = 2_600
         private const val GAP = "[...]"
+
+        private val REFERENCE = Regex(
+            "(?:(?:согласно|по|в соответствии со?|на основании) )?(?:част[ьи]\\p{L}* \\d+ )?(?:стать\\p{L}+|ст\\.) ?\\d+[¹²³\\d]*(?: [\\p{L}-]+(?:ого|его|ому))? ?(?:кодекс\\p{L}*|закон\\p{L}*)?(?: республики узбекистан| руз)?,? *" +
+                "|(?:o.zbekiston respublikasi(?:ning)? )?(?:[\\p{L}ʻʼ‘’'‑-]+ )?(?:(?:kodeks|qonun)\\p{L}* )?(?:ushbu )?\\d+[¹²³]*[-‑–]modda\\p{L}*(?: (?:ko.ra|muvofiq|asosan|binoan))?,? *",
+            RegexOption.IGNORE_CASE,
+        )
+
+        /**
+         * Номер статьи в тексте модель может приписать не тому кодексу. Точный источник показывает карточка,
+         * поэтому ссылки из текста убираются.
+         */
+        internal fun withoutReferences(text: String): String =
+            text.trim().split(Regex("(?<=[.!?]) ")).joinToString(" ") { sentence ->
+                REFERENCE.replace(sentence, "").trim().replaceFirstChar(Char::uppercaseChar)
+            }.trim()
 
         /** Длинную статью сокращает до начала и абзацев со словами вопроса. Пропуски отмечены [GAP]. */
         internal fun excerpt(body: String, terms: Set<String>, limit: Int): String {
@@ -185,11 +200,11 @@ class LawAssistant(private val base: LawBase, private val ai: AiGateway) {
             [...] marks text omitted from a long article. If the answer may depend on the omitted part, say that the full article must be checked.
             If an article gives different rules for different situations, choose the rule for the situation in the question and do not mix them.
             found: true only if at least one article directly answers the question. Otherwise false, with empty other fields.
-            right: 1 to 3 short sentences answering the question first, then stating the right, with the exact deadlines and amounts from the articles. Mention conditions or exceptions from the article that could change the answer.
-            steps: 2 to 4 short practical steps that follow from the articles. Do not number them.
+            right: 1 to 3 short sentences answering the question first, then stating the right, with the exact deadlines and amounts from the articles. Mention only exceptions that could change the answer to this very question. Leave out rules about other situations, even if the article has them.
+            steps: 2 to 4 short practical steps that follow from the articles. Do not number them. Mention an agency, a certificate or a document only if the articles mention it. Good neutral steps: check the contract, write to the other side and keep a copy, go to court if the dispute is not settled.
             where: which body to go to, only if an article names it (for example the court or the employer). Otherwise an empty string.
             sources: ids of the articles you really used, the most important first.
-            Do not write article numbers or ids in the text: the app shows them separately. Do not promise an outcome of a dispute.
+            Never write article numbers, ids or names of codes and laws in the text: the app shows them separately. Do not promise an outcome of a dispute.
         """.trimIndent()
 
         private fun text() = JSONObject().put("type", "string")

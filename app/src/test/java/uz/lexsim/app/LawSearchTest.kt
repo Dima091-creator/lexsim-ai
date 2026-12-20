@@ -9,6 +9,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import uz.lexsim.app.ai.LawAssistant
 import uz.lexsim.app.law.LawBase
 import uz.lexsim.app.law.LawText
 
@@ -57,6 +58,16 @@ class LawSearchTest {
         File("build/eval/local-search.csv").writeText(report)
         val top6 = rows.count { it.second >= 0 }
         assertTrue(report, top6 >= rows.size * 0.85)
+    }
+
+    @Test
+    fun articleNumbersAreRemovedFromTheAnswerText() {
+        assertEquals(
+            "Oshirish qonuniy emas. Ijara haqini tomonlar belgilaydi.",
+            LawAssistant.withoutReferences("Oshirish qonuniy emas. Uy‑joy kodeksining 611-moddasiga ko‘ra ijara haqini tomonlar belgilaydi."),
+        )
+        assertEquals("Суд взыщет одну треть.", LawAssistant.withoutReferences("Согласно статье 99 Семейного кодекса, суд взыщет одну треть."))
+        assertEquals("Размер — 26,5 % от минимума.", LawAssistant.withoutReferences("Размер — 26,5 % от минимума."))
     }
 }
 
