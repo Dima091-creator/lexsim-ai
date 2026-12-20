@@ -14,6 +14,7 @@ import java.util.UUID
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import uz.lexsim.app.law.LawText
 import uz.lexsim.voicecore.VoiceConfig
 import uz.lexsim.voicecore.VoiceLanguage
 
@@ -45,9 +46,10 @@ class GroqGateway(
         )
         field("model", if (language == VoiceLanguage.UZ) SPEECH_MODEL_UZ else SPEECH_MODEL)
         field("language", language.tag)
-        field("response_format", "json")
+        field("response_format", "verbose_json")
         field("temperature", "0")
-        field("prompt", VoiceConfig.speechHint(language))
+        val hint = VoiceConfig.speechHint(language)
+        if (hint.isNotEmpty()) field("prompt", hint)
         body.write(
             ("--$boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"question.wav\"\r\n" +
                 "Content-Type: audio/wav\r\n\r\n").toByteArray(),
@@ -58,7 +60,23 @@ class GroqGateway(
         val answer = post("/audio/transcriptions", "multipart/form-data; boundary=$boundary", SPEECH_TIMEOUT_MS) {
             body.writeTo(it)
         }
-        return answer.optString("text").trim()
+        val text = answer.optString("text").trim()
+        return if (isSilence(answer) || isEcho(text, hint) || INVENTED.containsMatchIn(text)) "" else text
+    }
+
+    /** На тишине и шуме модель придумывает слова, но сама помечает, что речи не было. */
+    private fun isSilence(answer: JSONObject): Boolean {
+        val segments = answer.optJSONArray("segments") ?: return false
+        return segments.length() > 0 && (0 until segments.length()).all {
+            segments.getJSONObject(it).optDouble("no_speech_prob", 0.0) > 0.6
+        }
+    }
+
+    /** На неразборчивой записи модель повторяет слова подсказки. */
+    private fun isEcho(text: String, hint: String): Boolean {
+        val known = LawText.norm(hint).split(' ').toSet()
+        val words = LawText.norm(text).split(' ').filter(String::isNotEmpty)
+        return hint.isNotEmpty() && words.size >= 3 && words.all { it in known }
     }
 
     /** Если у большой модели кончился лимит или она молчит, отвечает малая. */
@@ -125,6 +143,12 @@ class GroqGateway(
     }
 
     companion object {
+        /** Концовки роликов, на которых модель училась: она пишет их вместо тишины. */
+        private val INVENTED = Regex(
+            "(?:\u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0435\u043D\u0438\u0435 \u0441\u043B\u0435\u0434\u0443\u0435\u0442|\u0441\u0443\u0431\u0442\u0438\u0442\u0440\u044B|\u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u043E\u0432|\u0441\u043F\u0430\u0441\u0438\u0431\u043E \u0437\u0430 (\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440|\u0432\u043D\u0438\u043C\u0430\u043D\u0438\u0435)|davomi bor|eʼtiboringiz uchun rahmat)",
+            RegexOption.IGNORE_CASE,
+        )
+
         fun create(context: Context, key: String): GroqGateway {
             val network = context.getSystemService(ConnectivityManager::class.java)
             return GroqGateway(key, online = {

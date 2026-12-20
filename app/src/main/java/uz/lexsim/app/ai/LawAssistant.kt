@@ -146,8 +146,8 @@ class LawAssistant(private val base: LawBase, private val ai: AiGateway) {
         private const val GAP = "[...]"
 
         private val REFERENCE = Regex(
-            "(?:(?:согласно|по|в соответствии со?|на основании) )?(?:част[ьи]\\p{L}* \\d+ )?(?:стать\\p{L}+|ст\\.) ?\\d+[¹²³\\d]*(?: [\\p{L}-]+(?:ого|его|ому))? ?(?:кодекс\\p{L}*|закон\\p{L}*)?(?: республики узбекистан| руз)?,? *" +
-                "|(?:o.zbekiston respublikasi(?:ning)? )?(?:[\\p{L}ʻʼ‘’'‑-]+ )?(?:(?:kodeks|qonun)\\p{L}* )?(?:ushbu )?\\d+[¹²³]*[-‑–]modda\\p{L}*(?: (?:ko.ra|muvofiq|asosan|binoan))?,? *",
+            "(?:(?:\u0441\u043E\u0433\u043B\u0430\u0441\u043D\u043E|\u043F\u043E|\u0432 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0438 \u0441\u043E?|\u043D\u0430 \u043E\u0441\u043D\u043E\u0432\u0430\u043D\u0438\u0438) )?(?:\u0447\u0430\u0441\u0442[\u044C\u0438]\\p{L}* \\d+ )?(?:\u0441\u0442\u0430\u0442\u044C\\p{L}+|\u0441\u0442\\.) ?\\d+[¹²³\\d]*(?: [\\p{L}-]+(?:\u043E\u0433\u043E|\u0435\u0433\u043E|\u043E\u043C\u0443))? ?(?:\u043A\u043E\u0434\u0435\u043A\u0441\\p{L}*|\u0437\u0430\u043A\u043E\u043D\\p{L}*)?(?: \u0440\u0435\u0441\u043F\u0443\u0431\u043B\u0438\u043A\u0438 \u0443\u0437\u0431\u0435\u043A\u0438\u0441\u0442\u0430\u043D| \u0440\u0443\u0437)?,? *" +
+                "|(?:o.zbekiston respublikasi(?:ning)? )?(?:[\\p{L}ʻʼ‘’'‑-]+ )?(?:(?:kodeks|qonun)\\p{L}* )?(?:ushbu )?\\d+[¹²³]*[-‑–]modda\\p{L}*(?: (?:ko.ra|muvofiq|asosan|binoan|bo.yicha|asosida))?,? *",
             RegexOption.IGNORE_CASE,
         )
 

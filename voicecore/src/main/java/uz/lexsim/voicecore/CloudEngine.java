@@ -67,6 +67,8 @@ public final class CloudEngine implements RecognitionEngine {
         private int length;
         private boolean finishing;
         private boolean fellBack;
+        /** Сервер ответил, но слов не услышал: винить сеть нельзя. */
+        private boolean heardNothing;
         private boolean closed;
         private RecognitionError backupError;
 
@@ -109,7 +111,10 @@ public final class CloudEngine implements RecognitionEngine {
             Future<String> answer = workers.submit(() -> cloud.transcribe(question, language));
             try {
                 String text = answer.get(timeoutMs, TimeUnit.MILLISECONDS);
-                if (text == null) return "";
+                if (text == null || text.isBlank()) {
+                    heardNothing = true;
+                    return "";
+                }
                 return (language == VoiceLanguage.UZ ? UzbekText.normalize(text) : text).trim();
             } catch (TimeoutException slow) {
                 answer.cancel(true);
@@ -169,7 +174,7 @@ public final class CloudEngine implements RecognitionEngine {
                 }
                 closed = true;
             }
-            listener.onError(error);
+            listener.onError(heardNothing && error == RecognitionError.NO_NETWORK ? RecognitionError.NO_SPEECH : error);
         }
     }
 }

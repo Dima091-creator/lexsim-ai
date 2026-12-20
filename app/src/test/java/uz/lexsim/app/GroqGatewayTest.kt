@@ -72,7 +72,20 @@ class GroqGatewayTest {
         answer = { 200 to "{\"text\":\" ish haqi \"}" }
         assertEquals("ish haqi", gateway.transcribe(ShortArray(1600), VoiceLanguage.UZ))
         assertTrue("name=\"language\"\r\n\r\nuz\r\n" in bodies.single())
-        assertTrue("whisper-large-v3-turbo" in bodies.single())
+        assertTrue("whisper-large-v3\r\n" in bodies.single())
+        gateway.transcribe(ShortArray(1600), VoiceLanguage.RU)
+        assertTrue("whisper-large-v3-turbo" in bodies.last())
+        assertFalse("name=\"prompt\"" in bodies.last())
+    }
+
+    @Test
+    fun inventedWordsAreNotAQuestion() {
+        answer = { 200 to "{\"text\":\"Davom etadi\",\"segments\":[{\"no_speech_prob\":0.9}]}" }
+        assertEquals("", gateway.transcribe(ShortArray(1600), VoiceLanguage.RU))
+        answer = { 200 to "{\"text\":\"Продолжение следует...\"}" }
+        assertEquals("", gateway.transcribe(ShortArray(1600), VoiceLanguage.RU))
+        answer = { 200 to "{\"text\":\"Uyda, ishda, bozorda.\"}" }
+        assertEquals("", gateway.transcribe(ShortArray(1600), VoiceLanguage.UZ))
     }
 
     @Test

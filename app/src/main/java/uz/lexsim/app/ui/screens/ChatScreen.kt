@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -405,7 +406,12 @@ private fun InputBar(viewModel: AppViewModel, voice: VoiceController, onAsk: () 
     val notice = LocalNotice.current
     val soon = stringResource(R.string.notice_soon)
     val description = stringResource(R.string.chat_input_description)
-    val send = { viewModel.sendDraft() }
+    val focus = LocalFocusManager.current
+    val send = {
+        viewModel.sendDraft()
+        // Открытая клавиатура закрыла бы ответ.
+        focus.clearFocus()
+    }
     val microphoneFree = !voice.phase.isInput
     Surface(Modifier.fillMaxWidth(), color = LexColors.Surface) {
         Box(contentAlignment = Alignment.Center) {

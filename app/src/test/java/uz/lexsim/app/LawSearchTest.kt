@@ -66,6 +66,7 @@ class LawSearchTest {
             "Oshirish qonuniy emas. Ijara haqini tomonlar belgilaydi.",
             LawAssistant.withoutReferences("Oshirish qonuniy emas. Uy‑joy kodeksining 611-moddasiga ko‘ra ijara haqini tomonlar belgilaydi."),
         )
+        assertEquals("Ijara haqi oshmaydi.", LawAssistant.withoutReferences("611-modda bo‘yicha ijara haqi oshmaydi."))
         assertEquals("Суд взыщет одну треть.", LawAssistant.withoutReferences("Согласно статье 99 Семейного кодекса, суд взыщет одну треть."))
         assertEquals("Размер — 26,5 % от минимума.", LawAssistant.withoutReferences("Размер — 26,5 % от минимума."))
     }

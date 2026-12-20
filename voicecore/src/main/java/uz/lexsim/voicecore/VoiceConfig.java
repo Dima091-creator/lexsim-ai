@@ -31,13 +31,15 @@ public final class VoiceConfig {
             "mehnat shartnomasi",
             "ishdan bo'shatish");
 
-    /** Подсказка серверному распознаванию: задаёт алфавит и знакомит с частыми словами. */
+    /**
+     * Подсказка серверному распознаванию: задаёт алфавит и знакомит с частыми словами.
+     * По-русски её нет: качество и так хорошее, а на тихой записи модель повторяет подсказку вместо вопроса.
+     */
     public static String speechHint(VoiceLanguage language) {
         return switch (language) {
             case UZ -> "Assalomu alaykum. Menga aytib bering, nima qilsam boʻladi? Uyda, ishda, bozorda, doʻkonda, "
                 + "qoʻshnim, bolalarim, pul, oylik, kecha, bugun. " + String.join(", ", HOTWORDS_UZ) + ".";
-            case RU -> "Вопрос о правах: зарплата, увольнение, аренда, алименты, пенсия.";
-            case EN -> "";
+            case RU, EN -> "";
         };
     }
 
