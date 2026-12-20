@@ -28,7 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import uz.lexsim.app.R
 import uz.lexsim.app.data.ArticleRisk
-import uz.lexsim.app.data.DemoData
+import uz.lexsim.app.data.LocalProgress
 import uz.lexsim.app.data.RiskLevel
 import uz.lexsim.app.settings.UserMode
 import uz.lexsim.app.ui.LocalLaws
@@ -44,32 +44,32 @@ import uz.lexsim.app.ui.theme.LexColors
 
 @Composable
 fun ProgressScreen(mode: UserMode, onBack: () -> Unit, open: (String) -> Unit) {
-    val progress = DemoData.progress
+    val progress = LocalProgress.current.summary
     Column {
         TopBar(
             stringResource(if (mode == UserMode.PRO) R.string.analytics_title else R.string.progress_title),
             onBack,
         )
         ScreenColumn {
-            DemoNote(stringResource(R.string.demo_numbers_note))
+            if (progress.week.sum() == 0 && progress.lessons + progress.cases == 0) DemoNote(stringResource(R.string.progress_empty))
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
                 Stat("${progress.lessons}", R.string.progress_lessons, Modifier.weight(1f))
                 Stat("${progress.cases}", R.string.progress_cases, Modifier.weight(1f))
             }
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
                 Stat(
-                    stringResource(R.string.percent, progress.accuracyPercent),
+                    progress.accuracyPercent?.let { stringResource(R.string.percent, it) } ?: "—",
                     R.string.progress_accuracy,
                     Modifier.weight(1f),
                 )
                 Stat("${progress.streakDays}", R.string.progress_streak, Modifier.weight(1f))
             }
             WeekChart(progress.week)
-            SectionTitle(stringResource(R.string.progress_weak))
+            if (progress.weakTopics.isNotEmpty()) SectionTitle(stringResource(R.string.progress_weak))
             progress.weakTopics.forEach {
                 ListRow(stringResource(it.label), { open(Routes.topic(it.name)) }, icon = it.icon)
             }
-            if (mode == UserMode.PRO) RiskMap(progress.risks) { open(Routes.article(it)) }
+            if (mode == UserMode.PRO && progress.risks.isNotEmpty()) RiskMap(progress.risks) { open(Routes.article(it)) }
         }
     }
 }

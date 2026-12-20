@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -22,6 +23,8 @@ import uz.lexsim.app.R
 import uz.lexsim.app.data.Course
 import uz.lexsim.app.data.DemoData
 import uz.lexsim.app.data.Lesson
+import uz.lexsim.app.data.LocalProgress
+import uz.lexsim.app.data.ProgressSummary
 import uz.lexsim.app.data.Topic
 import uz.lexsim.app.settings.UserMode
 import uz.lexsim.app.settings.UserSettings
@@ -43,6 +46,7 @@ import uz.lexsim.app.voice.VoiceController
 @Composable
 fun LearnScreen(settings: UserSettings, open: (String) -> Unit) {
     val courses = DemoData.coursesFor(settings.mode, settings.topics)
+    val progress = LocalProgress.current.summary
     val (mine, others) = courses.partition { it.topic in settings.topics || it.audience == settings.mode && settings.topics.isEmpty() }
     Column {
         TopBar(stringResource(R.string.learn_title))
@@ -53,8 +57,8 @@ fun LearnScreen(settings: UserSettings, open: (String) -> Unit) {
                 style = MaterialTheme.typography.bodyLarge,
             )
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
-                StatCard("${DemoData.progress.streakDays}", stringResource(R.string.learn_streak), R.drawable.ic_flame, Modifier.weight(1f))
-                StatCard("${DemoData.progress.lessons}", stringResource(R.string.learn_done), R.drawable.ic_learn, Modifier.weight(1f))
+                StatCard("${progress.streakDays}", stringResource(R.string.learn_streak), R.drawable.ic_flame, Modifier.weight(1f))
+                StatCard("${progress.lessons}", stringResource(R.string.learn_done), R.drawable.ic_learn, Modifier.weight(1f))
             }
             if (settings.topics.isNotEmpty()) SectionTitle(stringResource(R.string.learn_your_topics))
             mine.forEach { CourseCard(it) { open(Routes.course(it.id)) } }
@@ -63,8 +67,7 @@ fun LearnScreen(settings: UserSettings, open: (String) -> Unit) {
                 others.forEach { CourseCard(it) { open(Routes.course(it.id)) } }
             }
             SectionTitle(stringResource(R.string.learn_badges))
-            Badges()
-            DemoNote(stringResource(R.string.demo_numbers_note))
+            Badges(progress)
         }
     }
 }
@@ -87,10 +90,14 @@ private fun StatCard(value: String, label: String, icon: Int, modifier: Modifier
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Badges() {
+private fun Badges(progress: ProgressSummary) {
     FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
-        listOf(R.string.badge_first_lesson, R.string.badge_three_days, R.string.badge_first_case).forEach { badge ->
-            LexCard(padding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
+        listOf(
+            R.string.badge_first_lesson to (progress.lessons > 0),
+            R.string.badge_three_days to (progress.streakDays >= 3),
+            R.string.badge_first_case to (progress.cases > 0),
+        ).forEach { (badge, earned) ->
+            LexCard(Modifier.alpha(if (earned) 1f else 0.45f), padding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(painterResource(R.drawable.ic_award), null, Modifier.size(20.dp), tint = LexColors.Primary)
                     Text(stringResource(badge), style = MaterialTheme.typography.titleSmall)
@@ -102,6 +109,7 @@ private fun Badges() {
 
 @Composable
 private fun CourseCard(course: Course, onClick: () -> Unit) {
+    val done = completedIn(course)
     LexCard(Modifier.fillMaxWidth(), onClick = onClick, padding = PaddingValues(14.dp)) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             IconTile(course.topic.icon)
@@ -115,9 +123,9 @@ private fun CourseCard(course: Course, onClick: () -> Unit) {
             }
         }
         Row(Modifier.padding(top = 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-            ProgressLine(course.completedLessons, course.lessons.size, Modifier.weight(1f))
+            ProgressLine(done, course.lessons.size, Modifier.weight(1f))
             Text(
-                stringResource(R.string.progress_of, course.completedLessons, course.lessons.size),
+                stringResource(R.string.progress_of, done, course.lessons.size),
                 color = LexColors.InkSoft,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -136,7 +144,7 @@ fun CourseScreen(courseId: String, onBack: () -> Unit, open: (String) -> Unit) {
                 color = LexColors.InkSoft,
                 style = MaterialTheme.typography.bodyLarge,
             )
-            ProgressLine(course.completedLessons, course.lessons.size)
+            ProgressLine(completedIn(course), course.lessons.size)
             course.lessons.forEachIndexed { index, lesson -> LessonRow(course, index, lesson, open) }
         }
     }
@@ -145,10 +153,14 @@ fun CourseScreen(courseId: String, onBack: () -> Unit, open: (String) -> Unit) {
 @Composable
 private fun LessonRow(course: Course, index: Int, lesson: Lesson, open: (String) -> Unit) {
     val minutes = stringResource(R.string.minutes, lesson.minutes)
+    val progress = LocalProgress.current
+    val done = progress.isDone(lesson.id)
+    val isNext = course.lessons.firstOrNull { !progress.isDone(it.id) } == lesson
     val state = when {
         lesson.isPremium -> stringResource(R.string.lesson_locked)
-        index < course.completedLessons -> stringResource(R.string.lesson_completed)
-        index == course.completedLessons -> stringResource(R.string.lesson_current)
+        done -> stringResource(R.string.lesson_completed)
+        !lesson.isReady -> stringResource(R.string.lesson_soon)
+        isNext -> stringResource(R.string.lesson_current)
         else -> null
     }
     ListRow(
@@ -156,7 +168,7 @@ private fun LessonRow(course: Course, index: Int, lesson: Lesson, open: (String)
         subtitle = listOfNotNull(minutes, state).joinToString(" · "),
         icon = when {
             lesson.isPremium -> R.drawable.ic_lock
-            index < course.completedLessons -> R.drawable.ic_check
+            done -> R.drawable.ic_check
             else -> R.drawable.ic_play
         },
         onClick = {
@@ -174,15 +186,16 @@ fun LessonScreen(
     openArticle: (String) -> Unit,
 ) {
     val lesson = DemoData.course(courseId).lessons.first { it.id == lessonId }
+    val progress = LocalProgress.current
     val paragraphs = lesson.paragraphs.map { stringResource(it) }
     Column {
         TopBar(stringResource(lesson.title), onBack)
         ScreenColumn {
-            if (paragraphs.isEmpty()) {
+            if (!lesson.isReady) {
                 LexCard(Modifier.fillMaxWidth(), color = LexColors.PrimarySoft) {
                     Text(stringResource(R.string.lesson_text_soon), style = MaterialTheme.typography.bodyLarge)
                 }
-            } else {
+            } else if (paragraphs.isNotEmpty()) {
                 SecondaryButton(
                     stringResource(R.string.voice_listen),
                     { voice.speak(paragraphs.joinToString("\n")) },
@@ -199,9 +212,23 @@ fun LessonScreen(
                 SectionTitle(stringResource(R.string.lesson_situation))
                 CaseCard(DemoData.case(lesson.caseId), openArticle)
             }
+            if (lesson.isReady) {
+                val done = progress.isDone(lesson.id)
+                PrimaryButton(
+                    stringResource(if (done) R.string.lesson_completed else R.string.lesson_finish),
+                    { progress.lessonDone(lesson.id) },
+                    enabled = !done,
+                )
+            }
             DemoNote()
         }
     }
+}
+
+@Composable
+fun completedIn(course: Course): Int {
+    val progress = LocalProgress.current
+    return course.lessons.count { progress.isDone(it.id) }
 }
 
 @Composable

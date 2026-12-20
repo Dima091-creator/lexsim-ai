@@ -1,5 +1,6 @@
 package uz.lexsim.app
 
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -10,6 +11,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import uz.lexsim.app.data.DemoData
+import uz.lexsim.app.data.ProgressSummary
+import uz.lexsim.app.data.StudyEvent
 import uz.lexsim.app.data.Topic
 import uz.lexsim.app.law.LawBase
 import uz.lexsim.app.settings.UserMode
@@ -22,8 +25,7 @@ class DemoDataTest {
     @Test
     fun everyReferenceLeadsSomewhere() {
         val lessons = DemoData.courses.flatMap { it.lessons }
-        val articles = lessons.flatMap { it.articleIds } + DemoData.cases.flatMap { it.articleIds } +
-            DemoData.progress.risks.map { it.articleId }
+        val articles = lessons.flatMap { it.articleIds } + DemoData.cases.flatMap { it.articleIds }
         val laws = LawBase.open(RuntimeEnvironment.getApplication())
         articles.forEach { assertNotNull(it, laws.article(it)) }
         lessons.mapNotNull { it.caseId }.forEach { DemoData.case(it) }
@@ -60,5 +62,20 @@ class DemoDataTest {
         assertTrue(matchesQuery(law, "to\u2018g\u2018risida 18"))
         assertTrue(matchesQuery(law, ""))
         assertFalse(matchesQuery(law, "aliment"))
+    }
+
+    @Test
+    fun progressCountsRealStudy() {
+        val monday = LocalDate.of(2026, 12, 14)
+        val events = listOf(
+            StudyEvent(monday.minusDays(1), isCase = false, "work-1"),
+            StudyEvent(monday, isCase = true, "family", correct = false),
+            StudyEvent(monday.plusDays(1), isCase = true, "pension"),
+        )
+        val summary = ProgressSummary.of(events, monday.plusDays(2))
+        assertEquals(3, summary.streakDays)
+        assertEquals(listOf(1, 1, 0, 0, 0, 0, 0), summary.week)
+        assertEquals(50, summary.accuracyPercent)
+        assertEquals(listOf(Topic.FAMILY), summary.weakTopics)
     }
 }

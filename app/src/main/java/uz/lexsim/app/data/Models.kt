@@ -22,7 +22,10 @@ data class Lesson(
     val paragraphs: List<Int> = emptyList(),
     val caseId: String? = null,
     val articleIds: List<String> = emptyList(),
-)
+) {
+    /** Есть что почитать или решить. Остальные уроки помечены «Скоро». */
+    val isReady: Boolean get() = paragraphs.isNotEmpty() || caseId != null || articleIds.isNotEmpty()
+}
 
 data class Course(
     val id: String,
@@ -31,7 +34,6 @@ data class Course(
     val topic: Topic,
     val audience: UserMode,
     val lessons: List<Lesson>,
-    val completedLessons: Int = 0,
 )
 
 data class CaseOption(
@@ -51,15 +53,3 @@ data class LegalCase(
 enum class RiskLevel { LOW, MEDIUM, HIGH }
 
 data class ArticleRisk(val articleId: String, val mistakesPercent: Int, val level: RiskLevel)
-
-data class ProgressSummary(
-    val lessons: Int,
-    val cases: Int,
-    val accuracyPercent: Int,
-    val streakDays: Int,
-    val week: List<Int>,
-    val casesThisWeek: Int,
-    val casesWeekGoal: Int,
-    val weakTopics: List<Topic>,
-    val risks: List<ArticleRisk>,
-)

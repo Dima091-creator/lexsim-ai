@@ -35,6 +35,8 @@ import uz.lexsim.app.R
 import uz.lexsim.app.data.CaseOption
 import uz.lexsim.app.data.DemoData
 import uz.lexsim.app.data.LegalCase
+import uz.lexsim.app.data.LocalProgress
+import uz.lexsim.app.data.ProgressSummary
 import uz.lexsim.app.settings.UserMode
 import uz.lexsim.app.ui.components.DemoNote
 import uz.lexsim.app.ui.components.LexCard
@@ -52,7 +54,7 @@ import uz.lexsim.app.ui.theme.LexColors
 fun CasesScreen(caseId: String, mode: UserMode, onBack: () -> Unit, openArticle: (String) -> Unit) {
     var index by rememberSaveable { mutableIntStateOf(DemoData.cases.indexOfFirst { it.id == caseId }.coerceAtLeast(0)) }
     val case = DemoData.cases[index]
-    val progress = DemoData.progress
+    val progress = LocalProgress.current.summary
     Column {
         TopBar(
             stringResource(if (mode == UserMode.PRO) R.string.cases_title_pro else R.string.cases_title_citizen),
@@ -65,12 +67,12 @@ fun CasesScreen(caseId: String, mode: UserMode, onBack: () -> Unit, openArticle:
                     Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), Arrangement.SpaceBetween) {
                         Text(stringResource(R.string.cases_week), style = MaterialTheme.typography.titleSmall)
                         Text(
-                            stringResource(R.string.progress_of, progress.casesThisWeek, progress.casesWeekGoal),
+                            stringResource(R.string.progress_of, progress.casesThisWeek, ProgressSummary.WEEK_GOAL),
                             color = LexColors.InkSoft,
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
-                    ProgressLine(progress.casesThisWeek, progress.casesWeekGoal)
+                    ProgressLine(progress.casesThisWeek, ProgressSummary.WEEK_GOAL)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Tag(stringResource(R.string.cases_number, index + 1))
@@ -88,6 +90,7 @@ fun CasesScreen(caseId: String, mode: UserMode, onBack: () -> Unit, openArticle:
 fun CaseCard(case: LegalCase, openArticle: (String) -> Unit, onNext: (() -> Unit)? = null) {
     var choice by rememberSaveable(case.id) { mutableIntStateOf(-1) }
     var checked by rememberSaveable(case.id) { mutableStateOf(false) }
+    val progress = LocalProgress.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         LexCard(Modifier.fillMaxWidth()) {
             Text(stringResource(case.question), style = MaterialTheme.typography.titleMedium)
@@ -98,7 +101,10 @@ fun CaseCard(case: LegalCase, openArticle: (String) -> Unit, onNext: (() -> Unit
             }
         }
         if (!checked) {
-            PrimaryButton(stringResource(R.string.cases_check), { checked = true }, enabled = choice >= 0)
+            PrimaryButton(stringResource(R.string.cases_check), {
+                checked = true
+                progress.caseSolved(case.id, case.options[choice].isLawful)
+            }, enabled = choice >= 0)
         } else {
             SectionTitle(stringResource(R.string.cases_review))
             case.options.forEachIndexed { index, option -> Review(index, option, index == choice) }

@@ -9,18 +9,18 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.exclude
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.TextAutoSize
@@ -61,8 +61,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
 import uz.lexsim.app.AppViewModel
+import uz.lexsim.app.LexSimApplication
 import uz.lexsim.app.R
 import uz.lexsim.app.chat.AnswerText
+import uz.lexsim.app.data.LocalProgress
 import uz.lexsim.app.data.Topic
 import uz.lexsim.app.settings.UserSettings
 import uz.lexsim.app.ui.components.VoicePanel
@@ -153,6 +155,7 @@ private fun MainShell(
     }
     val ask = rememberVoiceQuestion(viewModel, voice)
     val laws = rememberLaws()
+    val progress = (LocalContext.current.applicationContext as LexSimApplication).progress
     LaunchedEffect(settings.language) { voice.use(settings.language) }
     LaunchedEffect(viewModel.chatRequested) {
         if (viewModel.chatRequested) {
@@ -187,7 +190,7 @@ private fun MainShell(
         Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
             if (useRail) SideMenu(currentTab, openTab)
             Box(Modifier.weight(1f)) {
-                CompositionLocalProvider(LocalNotice provides notice, LocalLaws provides laws) {
+                CompositionLocalProvider(LocalNotice provides notice, LocalLaws provides laws, LocalProgress provides progress) {
                     Screens(settings, updateSettings, viewModel, voice, ask, navController, openTab)
                 }
             }

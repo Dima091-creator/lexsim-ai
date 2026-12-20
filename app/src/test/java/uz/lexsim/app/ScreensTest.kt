@@ -260,7 +260,8 @@ class ScreensTest {
 
         compose.onNodeWithContentDescription(text(R.string.chat_send)).performClick()
         waitForAnswer()
-        assertEquals(text(R.string.chat_no_answer), core.spoken)
+        // Вопрос латиницей, поэтому и ответ звучит по-узбекски, хотя приложение на русском.
+        assertEquals(VoiceLanguage.UZ, core.spokenLanguage)
         compose.runOnIdle { core.speaking!!.onStarted() }
         compose.onNodeWithText(text(R.string.voice_reading)).assertIsDisplayed()
         compose.runOnIdle { core.speaking!!.onVoiceStopReady() }

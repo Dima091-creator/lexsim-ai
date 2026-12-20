@@ -6,6 +6,7 @@ import uz.lexsim.app.ai.AiGateway
 import uz.lexsim.app.ai.GroqGateway
 import uz.lexsim.app.ai.LawAssistant
 import uz.lexsim.app.chat.ChatStore
+import uz.lexsim.app.data.ProgressStore
 import uz.lexsim.app.law.LawBase
 import uz.lexsim.app.settings.SettingsStore
 import uz.lexsim.app.voice.VoiceController
@@ -22,6 +23,7 @@ class LexSimApplication : Application() {
     /** Первое обращение копирует базу из APK, поэтому не для главного потока. */
     val lawBase: LawBase by lazy { LawBase.open(this) }
     val assistant: LawAssistant by lazy { LawAssistant(lawBase, ai) }
+    val progress: ProgressStore by lazy { ProgressStore(File(filesDir, "progress.json")) }
     val chatStore: ChatStore by lazy { ChatStore(File(filesDir, "chats.json")) }
 
     private val cloudSpeech = object : CloudEngine.Transcriber {

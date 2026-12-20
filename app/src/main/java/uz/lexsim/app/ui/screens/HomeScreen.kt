@@ -41,8 +41,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.time.LocalDate
 import uz.lexsim.app.R
 import uz.lexsim.app.data.DemoData
+import uz.lexsim.app.data.LocalProgress
 import uz.lexsim.app.data.Topic
 import uz.lexsim.app.settings.AppLanguage
 import uz.lexsim.app.settings.UserMode
@@ -254,8 +256,13 @@ private fun Content(settings: UserSettings, open: (String) -> Unit, openTab: (Ta
 @Composable
 private fun ContinueLesson(settings: UserSettings, open: (String) -> Unit) {
     val courses = DemoData.coursesFor(settings.mode, settings.topics)
-    val course = courses.find { it.completedLessons > 0 } ?: courses.first()
-    val lesson = course.lessons[course.completedLessons]
+    val progress = LocalProgress.current
+    val next = courses.map { course -> course to course.lessons.find { it.isReady && !it.isPremium && !progress.isDone(it.id) } }
+        .filter { it.second != null }
+    // Начатый курс важнее нового.
+    val (course, lesson) = next.find { (course, _) -> course.lessons.any { progress.isDone(it.id) } } ?: next.firstOrNull() ?: return
+    if (lesson == null) return
+    val done = completedIn(course)
     LexCard(
         Modifier.fillMaxWidth(),
         onClick = { open(Routes.lesson(course.id, lesson.id)) },
@@ -273,9 +280,9 @@ private fun ContinueLesson(settings: UserSettings, open: (String) -> Unit) {
             }
         }
         Row(Modifier.padding(top = 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-            ProgressLine(course.completedLessons, course.lessons.size, Modifier.weight(1f))
+            ProgressLine(done, course.lessons.size, Modifier.weight(1f))
             Text(
-                stringResource(R.string.progress_of, course.completedLessons, course.lessons.size),
+                stringResource(R.string.progress_of, done, course.lessons.size),
                 color = LexColors.InkSoft,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -318,7 +325,7 @@ private fun Tiles(tiles: List<TileData>) {
 
 @Composable
 private fun SituationOfTheDay(open: (String) -> Unit) {
-    val case = DemoData.case("shopping")
+    val case = DemoData.cases[(LocalDate.now().toEpochDay() % DemoData.cases.size).toInt()]
     SectionTitle(stringResource(R.string.home_situation))
     LexCard(Modifier.fillMaxWidth(), onClick = { open(Routes.cases(case.id)) }) {
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
