@@ -359,4 +359,14 @@
     <string name="progress_empty">Vaziyatni yeching yoki darsni oʻting, natijalaringiz shu yerda chiqadi.</string>
     <string name="lesson_finish">Darsni tugatdim</string>
     <string name="lesson_soon">Tez orada</string>
+    <string name="lesson_family_1_p1">Ota-ona bolalar taʼminoti haqida kelisha olmasa, aliment miqdorini sud belgilaydi. Bir bolaga — ish haqi va boshqa daromadning toʻrtdan biri, ikki bolaga — uchdan biri, uch va undan ortiq bolaga — yarmi.</string>
+    <string name="lesson_family_1_p2">Sud tomonlarning moddiy va oilaviy ahvolini hisobga olib, bu miqdorni kamaytirishi yoki oshirishi mumkin. Ammo har bir bolaga toʻgʻri keladigan summa mehnatga haq toʻlash eng kam miqdorining 26,5 foizidan kam boʻlmasligi kerak.</string>
+    <string name="lesson_shopping_1_p1">Tovar nuqsonsiz, lekin toʻgʻri kelmadimi? Nooziq-ovqat tovarini sotib olgan joyingizda xuddi shunday tovarga almashtirish mumkin. Buning uchun xarid kunidan boshlab oʻn kun bor.</string>
+    <string name="lesson_shopping_1_p2">Mos tovar sotuvda boʻlmasa, pulini olish mumkin. Buyumni kiymang, qutisi va chekini saqlang: doʻkon bilan kelishish oson boʻladi.</string>
+    <string name="lesson_shopping_2_p1">Tovar nuqsonli boʻlsa, sotuvchi emas, siz tanlaysiz: almashtirish, bepul taʼmirlash, narxni kamaytirish yoki shartnomani bekor qilib, zararni qoplatish. Istisno — xarid paytida sizga aytilgan nuqson.</string>
+    <string name="lesson_shopping_2_p2">Talabni kafolat muddati ichida, u belgilanmagan boʻlsa, odatda olti oy ichida qoʻyish mumkin. Tovarni yetti kunda almashtirib berishlari kerak. Sifatini qoʻshimcha tekshirish zarur boʻlsa — yigirma kunda.</string>
+    <string name="lesson_pension_1_p1">Erkaklar 60 yoshda va kamida 25 yil ish staji bilan, ayollar 55 yoshda va kamida 20 yil ish staji bilan yoshga doir pensiya olish huquqiga ega boʻladi.</string>
+    <string name="lesson_pension_1_p2">Staj yetmasa-yu, qonun shu holat uchun hisobga oladigan ishdan kamida 7 yil boʻlsa, pensiya stajga mutanosib miqdorda tayinlanadi. Ayrim kasblar uchun imtiyozli shartlar bor.</string>
+    <string name="lesson_business_2_p1">Avval bu qanday tekshiruv ekanini soʻrang. Kameral tekshiruvni soliq organi oʻzidagi hisobot va hujjatlar asosida oʻtkazadi.</string>
+    <string name="lesson_business_2_p2">Kameral tekshiruvda hududingizga kirish, binolarni koʻzdan kechirish, hujjatlarni talab qilish va olib qoʻyish taqiqlanadi. Istisno — QQSni qaytarish uchun oʻtkaziladigan tekshiruv.</string>
 </resources>

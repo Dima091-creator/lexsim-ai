@@ -208,7 +208,7 @@ object DemoData {
             topic = Topic.FAMILY,
             audience = UserMode.CITIZEN,
             lessons = listOf(
-                Lesson("family-1", R.string.lesson_family_1, 4, caseId = "family", articleIds = listOf("lex:-104720:m99")),
+                Lesson("family-1", R.string.lesson_family_1, 4, paragraphs = listOf(R.string.lesson_family_1_p1, R.string.lesson_family_1_p2), caseId = "family", articleIds = listOf("lex:-104720:m99")),
                 Lesson("family-2", R.string.lesson_family_2, 5),
                 Lesson("family-3", R.string.lesson_family_3, 5, isPremium = true),
             ),
@@ -220,8 +220,8 @@ object DemoData {
             topic = Topic.SHOPPING,
             audience = UserMode.CITIZEN,
             lessons = listOf(
-                Lesson("shopping-1", R.string.lesson_shopping_1, 3, caseId = "shopping", articleIds = listOf("lex:-4704:m18")),
-                Lesson("shopping-2", R.string.lesson_shopping_2, 4, caseId = "shopping2", articleIds = listOf("lex:-4704:m13")),
+                Lesson("shopping-1", R.string.lesson_shopping_1, 3, paragraphs = listOf(R.string.lesson_shopping_1_p1, R.string.lesson_shopping_1_p2), caseId = "shopping", articleIds = listOf("lex:-4704:m18")),
+                Lesson("shopping-2", R.string.lesson_shopping_2, 4, paragraphs = listOf(R.string.lesson_shopping_2_p1, R.string.lesson_shopping_2_p2), caseId = "shopping2", articleIds = listOf("lex:-4704:m13")),
                 Lesson("shopping-3", R.string.lesson_shopping_3, 4, isPremium = true),
             ),
         ),
@@ -232,7 +232,7 @@ object DemoData {
             topic = Topic.PENSION,
             audience = UserMode.CITIZEN,
             lessons = listOf(
-                Lesson("pension-1", R.string.lesson_pension_1, 4, caseId = "pension", articleIds = listOf("lex:-112314:m7")),
+                Lesson("pension-1", R.string.lesson_pension_1, 4, paragraphs = listOf(R.string.lesson_pension_1_p1, R.string.lesson_pension_1_p2), caseId = "pension", articleIds = listOf("lex:-112314:m7")),
                 Lesson("pension-2", R.string.lesson_pension_2, 3),
                 Lesson("pension-3", R.string.lesson_pension_3, 4, isPremium = true),
             ),
@@ -245,7 +245,7 @@ object DemoData {
             audience = UserMode.CITIZEN,
             lessons = listOf(
                 Lesson("business-1", R.string.lesson_business_1, 4),
-                Lesson("business-2", R.string.lesson_business_2, 5, caseId = "business", articleIds = listOf("lex:-4674902:m138")),
+                Lesson("business-2", R.string.lesson_business_2, 5, paragraphs = listOf(R.string.lesson_business_2_p1, R.string.lesson_business_2_p2), caseId = "business", articleIds = listOf("lex:-4674902:m138")),
                 Lesson("business-3", R.string.lesson_business_3, 5, isPremium = true),
             ),
         ),
