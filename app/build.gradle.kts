@@ -26,6 +26,12 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         val groqKey = localProperties.getProperty("GROQ_API_KEY").orEmpty().trim()
+        val backupKey = localProperties.getProperty("GROQ_CHAT_BACKUP_KEY").orEmpty().trim()
+        val demoKey = localProperties.getProperty("GROQ_DEMO_CHAT_KEY").orEmpty().trim()
+        buildConfigField("String", "GROQ_DEMO_CHAT_KEY", "\"$demoKey\"")
+        buildConfigField("String", "GROQ_CHAT_BACKUP_KEY", "\"$backupKey\"")
+        val speechKey = localProperties.getProperty("GROQ_SPEECH_API_KEY").orEmpty().trim().ifBlank { groqKey }
+        buildConfigField("String", "GROQ_SPEECH_API_KEY", "\"$speechKey\"")
         buildConfigField("String", "GROQ_API_KEY", "\"$groqKey\"")
         buildConfigField("boolean", "OFFLINE_SPEECH", "$offlineSpeech")
         ndk {
@@ -35,12 +41,14 @@ android {
     }
 
     androidResources {
+        noCompress += "onnx"
         localeFilters += listOf("ru", "uz")
     }
 
     packaging {
+        jniLibs.excludes += "**/x86/libonnxruntime.so" // Only ARM ABIs are shipped.
         if (!offlineSpeech) {
-            jniLibs.excludes += listOf("sherpa", "onnxruntime", "vosk", "jnidispatch").map { "**/lib$it*.so" }
+            jniLibs.excludes += listOf("sherpa", "vosk", "jnidispatch").map { "**/lib$it*.so" }
         }
     }
 

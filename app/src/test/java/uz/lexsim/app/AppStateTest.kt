@@ -18,6 +18,7 @@ import uz.lexsim.app.chat.ChatHistory
 import uz.lexsim.app.chat.ChatStore
 import uz.lexsim.app.chat.Exchange
 import uz.lexsim.app.settings.AppLanguage
+import uz.lexsim.app.settings.DemoMethod
 import uz.lexsim.app.settings.SettingsStore
 import uz.lexsim.app.settings.UserMode
 import uz.lexsim.app.settings.UserSettings
@@ -28,7 +29,7 @@ class AppStateTest {
 
     @Test
     fun settingsSurviveRestart() {
-        val saved = UserSettings(AppLanguage.UZ, UserMode.PRO, setOf(Topic.WORK, Topic.FAMILY), onboardingDone = true)
+        val saved = UserSettings(AppLanguage.UZ, UserMode.PRO, setOf(Topic.WORK, Topic.FAMILY), onboardingDone = true, demoMethod = DemoMethod.GOOGLE)
         SettingsStore(app).update { saved }
         assertEquals(saved, SettingsStore(app).settings.value)
     }

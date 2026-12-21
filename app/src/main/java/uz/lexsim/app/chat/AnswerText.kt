@@ -16,7 +16,8 @@ class AnswerText(context: Context, private val answer: LawAnswer, private val la
         Configuration().apply { setLocale(Locale.forLanguageTag(language.tag)) },
     )
 
-    /** Главное по ответу, без служебных пометок: их слышать не нужно. */
+    fun adviceNotice(): String = strings.getString(R.string.chat_advice_notice)
+
     fun forListening(): String = (main(numbered = false) + sources { act, article -> "$act, $article." }).joinToString("\n")
 
     fun forSharing(question: String): String = (
@@ -26,8 +27,12 @@ class AnswerText(context: Context, private val answer: LawAnswer, private val la
         ).joinToString("\n")
 
     private fun main(numbered: Boolean): List<String> = when (answer.kind) {
+        AnswerKind.LOCAL -> listOf(strings.getString(R.string.chat_local_summary), answer.right)
+        AnswerKind.ADVICE -> listOf(adviceNotice(), answer.right)
         AnswerKind.NOT_FOUND -> listOf(strings.getString(R.string.chat_no_answer))
         AnswerKind.ARTICLES -> listOf(strings.getString(R.string.chat_only_articles))
+        AnswerKind.RATE_LIMITED -> listOf(strings.getString(R.string.chat_rate_limited))
+        AnswerKind.UNAVAILABLE -> listOf(strings.getString(R.string.chat_unavailable))
         AnswerKind.ANSWER -> listOf(answer.right) +
             answer.steps.mapIndexed { index, step -> if (numbered) "${index + 1}. $step" else step } +
             listOf(answer.where).filter(String::isNotEmpty)

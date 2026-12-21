@@ -82,7 +82,9 @@ import uz.lexsim.app.ui.screens.LearnScreen
 import uz.lexsim.app.ui.screens.LessonScreen
 import uz.lexsim.app.ui.screens.NotificationsScreen
 import uz.lexsim.app.ui.screens.OnboardingScreen
+import uz.lexsim.app.ui.screens.LoginScreen
 import uz.lexsim.app.ui.screens.ProfileScreen
+import uz.lexsim.app.ui.screens.SettingsScreen
 import uz.lexsim.app.ui.screens.ProgressScreen
 import uz.lexsim.app.ui.screens.SubscriptionScreen
 import uz.lexsim.app.ui.screens.TopicScreen
@@ -115,7 +117,9 @@ fun LexSimApp(
 ) {
     LexSimTheme {
         Surface(color = LexColors.Background) {
-            if (settings.onboardingDone) {
+            if (settings.demoMethod == null) {
+                LoginScreen(settings.language, updateSettings)
+            } else if (settings.onboardingDone) {
                 MainShell(settings, updateSettings, viewModel, voice, navController)
             } else {
                 OnboardingScreen(settings, updateSettings)
@@ -304,7 +308,14 @@ private fun Screens(
         composable(Routes.LEARN) { LearnScreen(settings, open) }
         composable(Routes.CHAT) { ChatScreen(settings.mode, viewModel, voice, { ask(false) }, open, openArticle) }
         composable(Routes.LAWS) { LawsScreen(open) }
-        composable(Routes.PROFILE) { ProfileScreen(settings, updateSettings, open) }
+        composable(Routes.PROFILE) {
+            ProfileScreen(settings, open) {
+                voice.stop()
+                nav.popBackStack(Routes.HOME, inclusive = false)
+                updateSettings { it.copy(demoMethod = null) }
+            }
+        }
+        composable(Routes.SETTINGS) { SettingsScreen(settings, updateSettings, back) }
 
         composable(Routes.COURSE) { CourseScreen(it.arguments?.getString("course").orEmpty(), back, open) }
         composable(Routes.LESSON) {

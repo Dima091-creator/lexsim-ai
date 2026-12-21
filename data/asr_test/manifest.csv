@@ -1,0 +1,36 @@
+﻿file;lang;text;question;article;uids
+lit/lit_01.wav;uz;Oylikni uch hafta kechiktirishdi. Buning uchun menga kompensatsiya toʻlanadimi?;1;Трудовой кодекс, ст. 333;lex:-6257288:m333
+lit/lit_02.wav;uz;Bir hafta oldin ishdan ketdim, hisob-kitob pulimni hali berishmadi. Qachon toʻlashlari kerak edi?;2;"Трудовой кодекс, ст. 254; Трудовой кодекс, ст. 172";lex:-6257288:m254 lex:-6257288:m172
+lit/lit_03.wav;uz;Ish beruvchi oylikni bir oyda necha marta berishi kerak?;3;Трудовой кодекс, ст. 253;lex:-6257288:m253
+lit/lit_04.wav;uz;Kasalxonada yotganimda meni ishdan boʻshatishibdi. Shunday qilish mumkinmi?;4;Трудовой кодекс, ст. 163;lex:-6257288:m163
+lit/lit_05.wav;uz;Ishdan boʻshatilganim ustidan sudga qancha muddatda murojaat qilishim mumkin?;5;Трудовой кодекс, ст. 560;lex:-6257288:m560
+lit/lit_06.wav;uz;Shtat qisqarishi bilan ishdan ketyapman. Menga qancha ishdan boʻshatish nafaqasi beriladi?;6;Трудовой кодекс, ст. 173;lex:-6257288:m173
+lit/lit_07.wav;uz;Ikkita farzandimiz bor. FHDYO orqali ajrashsak boʻladimi yoki faqat sud orqalimi?;7;"Семейный кодекс, ст. 38; Семейный кодекс, ст. 40; Семейный кодекс, ст. 42";lex:-104720:m38 lex:-104720:m40 lex:-104720:m42
+lit/lit_08.wav;uz;Ajrashsak, oʻgʻlimiz kim bilan qoladi?;8;Семейный кодекс, ст. 44;lex:-104720:m44
+lit/lit_09.wav;uz;Mashinani nikohda olganmiz, lekin erimning nomida. Ajrashganda yarmi menga tegadimi?;9;"Семейный кодекс, ст. 23; Семейный кодекс, ст. 27; Семейный кодекс, ст. 28";lex:-104720:m23 lex:-104720:m27 lex:-104720:m28
+lit/lit_10.wav;uz;Uchta bolaga aliment uchun oylikning qancha qismi ushlab qolinadi?;10;Семейный кодекс, ст. 99;lex:-104720:m99
+lit/lit_11.wav;uz;Sobiq erim yarim yildan beri aliment bermayapti. Unga qanday jazo bor?;11;"Семейный кодекс, ст. 142; Семейный кодекс, ст. 116; Семейный кодекс, ст. 139";lex:-104720:m142 lex:-104720:m116 lex:-104720:m139
+lit/lit_12.wav;uz;Shartnoma bilan ijarada turaman. Uy egasi meni muddatidan oldin chiqarib yubora oladimi?;12;Гражданский кодекс (часть 2), ст. 615;lex:-180552:m615
+lit/lit_13.wav;uz;Ijaradagi uyda quvur oqyapti. Taʼmirga kim toʻlaydi, menmi yoki uy egasimi?;13;Гражданский кодекс (часть 2), ст. 610;lex:-180552:m610
+lit/lit_14.wav;uz;Uy egasi ijara shartnomasini yozma tuzishni istamayapti, ogʻzaki kelishaylik deyapti. Shunday boʻladimi?;14;Гражданский кодекс (часть 2), ст. 603;lex:-180552:m603
+lit/lit_15.wav;uz;Kurtka oldim, uyda kiysam kichik ekan. Doʻkon uni almashtirib berishi shartmi?;15;О защите прав потребителей, ст. 18;lex:-4704:m18
+lit/lit_16.wav;uz;Yangi telefonim ikki kunda buzilib qoldi. Pulimni qaytarib olsam boʻladimi?;16;"О защите прав потребителей, ст. 13; О защите прав потребителей, ст. 14; О защите прав потребителей, ст. 17";lex:-4704:m13 lex:-4704:m14 lex:-4704:m17
+lit/lit_17.wav;uz;Men 59 yoshdagi erkakman. Pensiyaga qachon chiqaman?;17;О государственном пенсионном обеспечении, ст. 7;lex:-112314:m7
+lit/lit_18.wav;uz;Atigi 10 yil ishlaganman. Menga pensiya berishadimi?;18;"О государственном пенсионном обеспечении, ст. 8; О государственном пенсионном обеспечении, ст. 29";lex:-112314:m8 lex:-112314:m29
+lit/lit_19.wav;uz;Kamera tezlikni 30 kilometrga oshirganimni olibdi. Qancha jarima toʻlayman?;19;Кодекс об административной ответственности, ст. 128^3;lex:-97664:m128^3
+lit/lit_20.wav;uz;YHXB jarimasini darrov toʻlasam, chegirma boʻladimi?;20;Кодекс об административной ответственности, ст. 332^1;lex:-97664:m332^1
+xorazm/xorazm_01.wav;uz;;;;
+xorazm/xorazm_02.wav;uz;;;;
+xorazm/xorazm_03.wav;uz;;;;
+xorazm/xorazm_04.wav;uz;;;;
+xorazm/xorazm_05.wav;uz;;;;
+xorazm/xorazm_06.wav;uz;;;;
+xorazm/xorazm_07.wav;uz;;;;
+xorazm/xorazm_08.wav;uz;;;;
+xorazm/xorazm_09.wav;uz;;;;
+xorazm/xorazm_10.wav;uz;;;;
+ru/ru_01.wav;ru;Зарплату задержали на три недели. Положена ли мне за это компенсация?;1;Трудовой кодекс, ст. 333;lex:-6257288:m333
+ru/ru_02.wav;ru;С кем останется сын, если мы разведёмся?;8;Семейный кодекс, ст. 44;lex:-104720:m44
+ru/ru_03.wav;ru;Снимаю квартиру по договору. Может ли хозяин выгнать меня раньше срока?;12;Гражданский кодекс (часть 2), ст. 615;lex:-180552:m615
+ru/ru_04.wav;ru;В съёмной квартире потекли трубы. Кто должен платить за ремонт, я или хозяин?;13;Гражданский кодекс (часть 2), ст. 610;lex:-180552:m610
+ru/ru_05.wav;ru;Новый телефон сломался через два дня. Могу я вернуть деньги?;16;"О защите прав потребителей, ст. 13; О защите прав потребителей, ст. 14; О защите прав потребителей, ст. 17";lex:-4704:m13 lex:-4704:m14 lex:-4704:m17

@@ -99,7 +99,7 @@ fun VoicePanel(voice: VoiceController, modifier: Modifier = Modifier) {
                 Box(Modifier.fillMaxWidth().height(waveHeight), Alignment.Center) {
                     Wave(voice, Modifier.fillMaxWidth().height(waveHeight))
                     RoundButton(
-                        icon = if (listening) R.drawable.ic_mic else R.drawable.ic_stop,
+                        icon = if (listening) R.drawable.ic_check else R.drawable.ic_stop,
                         description = stringResource(if (listening) R.string.voice_finish else R.string.voice_stop),
                         onClick = { if (listening) voice.finishListening() else voice.stop() },
                     )

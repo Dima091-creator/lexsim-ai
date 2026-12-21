@@ -117,7 +117,7 @@ private fun ActList(selected: String?, onOpen: (String) -> Unit, openArticle: (S
                 ListRow(
                     title = act.title(russian),
                     subtitle = actNumberAndDate(act),
-                    icon = if (act.isCode) R.drawable.ic_scale else R.drawable.ic_book,
+                    icon = if (act.isCode) R.drawable.ic_book else R.drawable.ic_document,
                     selected = act.lex == selected,
                     onClick = { onOpen(act.lex) },
                 )
@@ -270,6 +270,6 @@ private fun LexUzButton(url: String) {
                 // На устройстве нет браузера: открывать нечем.
             }
         },
-        icon = R.drawable.ic_globe,
+        icon = R.drawable.ic_external,
     )
 }

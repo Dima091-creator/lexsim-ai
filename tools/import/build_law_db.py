@@ -6,7 +6,7 @@
 1. Берёт базу LexSim: 2.4 (LexSim-UZ-2.3.sqlite), если файл есть, иначе стартовую 2.2.
 2. Оставляет действующие акты и статьи, прячет законы о поправках и ратификации.
 3. Убирает из текста статей пометки о поправках, исправляет номера кодексов.
-4. Добавляет три закона, сохранённые с lex.uz (папка reference/lexuz-2026-12-20).
+4. Добавляет законы, сохранённые с lex.uz (папка reference/lexuz-2026-12-20).
 5. Строит поисковый индекс по основам слов.
 """
 import html
@@ -173,6 +173,7 @@ def main():
         CREATE VIRTUAL TABLE search USING fts4(content="", head, body, words);
         CREATE TABLE hints(pattern TEXT NOT NULL, uids TEXT NOT NULL);
         CREATE TABLE dictionary(ru TEXT NOT NULL, uz TEXT NOT NULL);
+        CREATE TABLE summaries(uid TEXT PRIMARY KEY REFERENCES articles(uid), uz TEXT NOT NULL, ru TEXT NOT NULL);
     """)
     notes = repealed = number = 0
     for place, act in enumerate(acts, 1):
@@ -197,6 +198,10 @@ def main():
                 number, " ".join(stems(heading)), " ".join(stems(body)),
                 " ".join(stems(" ".join([keywords.get(article["uid"], ""), article["chapter"], short])))))
     known = {uid for (uid,) in target.execute("SELECT uid FROM articles")}
+    for uid, summary in config.get("summaries", {}).items():
+        if uid not in known:
+            raise SystemExit(f"Нет источника для краткого ответа: {uid}")
+        target.execute("INSERT INTO summaries VALUES(?,?,?)", (uid, summary["uz"], summary["ru"]))
     for rule in hints["rules"]:
         missing = [uid for uid in rule["uids"] if uid not in known]
         if missing:

@@ -1,0 +1,22 @@
+[
+ {"topic":"Зарплата","ru":"Начальник вычел из моей зарплаты штраф за опоздание. Он имеет на это право?","uz":"Ishga kechikkanim uchun boshligʻim oyligimdan jarima ushlab qoldi. Bunga haqqi bormi?","expected":["lex:-6257288:m312","lex:-6257288:m269","lex:-6257288:m270"]},
+ {"topic":"Зарплата","ru":"Заставили выйти на работу в праздник. Как это должны оплатить?","uz":"Bayram kuni ishga chiqarishdi. Buning uchun qancha haq toʻlashlari kerak?","expected":["lex:-6257288:m263"]},
+ {"topic":"Отпуск","ru":"Работаю четыре месяца. Могу ли я уже пойти в отпуск?","uz":"Ishlayotganimga toʻrt oy boʻldi. Taʼtilga chiqsam boʻladimi?","expected":["lex:-6257288:m227"]},
+ {"topic":"Увольнение","ru":"Хочу уйти с работы. Обязан ли я отрабатывать две недели?","uz":"Ishdan ketmoqchiman. Yana ikki hafta ishlab berishim shartmi?","expected":["lex:-6257288:m160"]},
+ {"topic":"Увольнение","ru":"Меня уволили на испытательном сроке и ничего не объяснили. Это законно?","uz":"Sinov muddatida hech narsa tushuntirmay ishdan boʻshatishdi. Bu qonuniymi?","expected":["lex:-6257288:m132"]},
+ {"topic":"Приём на работу","ru":"Меня не взяли на работу, потому что у меня маленький ребёнок. Так можно?","uz":"Kichkina bolam borligi uchun meni ishga olishmadi. Shunday qilish mumkinmi?","expected":["lex:-6257288:m392","lex:-6257288:m119"]},
+ {"topic":"Развод","ru":"Муж не хочет разводиться. Разведут ли нас без его согласия?","uz":"Erim ajrashishga rozi emas. Uning roziligisiz ham ajratishadimi?","expected":["lex:-104720:m40","lex:-104720:m41"]},
+ {"topic":"Развод","ru":"Дом достался мне от бабушки. Сможет ли муж забрать половину при разводе?","uz":"Uy menga buvimdan qolgan. Ajrashsak, erim yarmini ola oladimi?","expected":["lex:-104720:m25"]},
+ {"topic":"Семья","ru":"Хотим заранее договориться, кому что достанется, если разойдёмся. Как это оформить?","uz":"Ajralib ketsak kimga nima qolishini oldindan kelishib qoʻymoqchimiz. Buni qanday rasmiylashtiramiz?","expected":["lex:-104720:m29","lex:-104720:m30","lex:-104720:m31"]},
+ {"topic":"Алименты","ru":"У отца ребёнка нет официальной работы. Как тогда считают алименты?","uz":"Bolaning otasi rasmiy ishlamaydi. Unda aliment qanday hisoblanadi?","expected":["lex:-104720:m102"]},
+ {"topic":"Алименты","ru":"До какого возраста ребёнка нужно платить алименты?","uz":"Aliment bola necha yoshga toʻlguncha toʻlanadi?","expected":["lex:-104720:m147","lex:-104720:m96"]},
+ {"topic":"Аренда","ru":"Я снимаю квартиру. Можно ли мне сдать одну комнату другому человеку?","uz":"Kvartirada ijarada turaman. Bitta xonasini boshqa odamga ijaraga bersam boʻladimi?","expected":["lex:-180552:m613"]},
+ {"topic":"Аренда","ru":"В договоре аренды квартиры не написали срок. Сколько он действует?","uz":"Kvartira ijarasi shartnomasida muddat yozilmagan. U qancha vaqt amal qiladi?","expected":["lex:-180552:m612"]},
+ {"topic":"Покупки","ru":"Стиральная машина на гарантии сломалась. За сколько дней её обязаны починить?","uz":"Kafolatdagi kir yuvish mashinam buzildi. Uni necha kunda tuzatib berishlari shart?","expected":["lex:-4704:m15"]},
+ {"topic":"Покупки","ru":"Заплатил за мебель, а магазин уже месяц её не привозит. Что я могу требовать?","uz":"Mebel uchun pul toʻladim, doʻkon bir oydan beri olib kelmayapti. Nima talab qilishim mumkin?","expected":["lex:-4704:m12^1"]},
+ {"topic":"Пенсия","ru":"Засчитают ли мне в стаж годы, когда я сидела дома с ребёнком?","uz":"Uyda bola qaragan yillarim ish stajimga qoʻshiladimi?","expected":["lex:-112314:m37"]},
+ {"topic":"Пенсия","ru":"Мне неправильно назначили пенсию. Куда пожаловаться?","uz":"Menga pensiyani notoʻgʻri tayinlashdi. Qayerga shikoyat qilaman?","expected":["lex:-112314:m48"]},
+ {"topic":"Штраф ГАИ","ru":"Остановили за то, что говорил по телефону за рулём. Какое наказание?","uz":"Mashina haydayotib telefonda gaplashganim uchun toʻxtatishdi. Qanday jazo bor?","expected":["lex:-97664:m128^1"]},
+ {"topic":"Штраф ГАИ","ru":"Не согласен со штрафом ГАИ. Сколько дней есть, чтобы его обжаловать?","uz":"YHXB jarimasiga rozi emasman. Necha kun ichida shikoyat qilsam boʻladi?","expected":["lex:-97664:m316"]},
+ {"topic":"Долг","ru":"Дал соседу в долг без расписки, он не отдаёт. Нужна ли была бумага?","uz":"Qoʻshnimga tilxatsiz qarz berdim, qaytarmayapti. Qogʻoz yozishimiz shartmidi?","expected":["lex:-180552:m733"]}
+]

@@ -1,0 +1,106 @@
+{
+  "_": "Главные законы для граждан: [образец в начале названия без апострофов, название по-русски]. Номер и статус берутся из списка действующих законов lex.uz.",
+  "_new_editions": "Законы в новой редакции: lex.uz называет их законами об изменениях, но внутри весь закон. [группа, название, по-русски].",
+  "laws": {
+    "Потребители": [
+      ["istemolchilarning huquqlarini himoya qilish", "О защите прав потребителей"],
+      ["istemol krediti|istemolchi krediti", "О потребительском кредите"],
+      ["reklama togrisida", "О рекламе"],
+      ["elektron tijorat", "Об электронной коммерции"],
+      ["mahsulotlarning umumiy xavfsizligi", "Об общей безопасности продукции"],
+      ["oziq ovqat mahsulot\\w* (sifati va )?xavfsizligi", "О качестве и безопасности пищевой продукции"]
+    ],
+    "Пенсии": [
+      ["fuqarolarning davlat pensiya taminoti", "О государственном пенсионном обеспечении граждан"],
+      ["fuqarolarning jamgarib boriladigan pensiya", "О накопительном пенсионном обеспечении"]
+    ],
+    "Труд и занятость": [
+      ["aholi bandligi", "О занятости населения"],
+      ["mehnatni muhofaza qilish", "Об охране труда"],
+      ["kasaba uyushmalari", "О профессиональных союзах"],
+      ["xususiy bandlik agentliklari", "О частных агентствах занятости"],
+      ["ish beruvchining fuqarolik javobgarligini majburiy sugurta", "Об обязательном страховании ответственности работодателя"],
+      ["ishlab chiqarishdagi baxtsiz hodisalar", "О страховании от несчастных случаев на производстве"],
+      ["davlat fuqarolik xizmati", "О государственной гражданской службе"]
+    ],
+    "Обращения и права граждан": [
+      ["jismoniy va yuridik shaxslarning murojaatlari", "Об обращениях физических и юридических лиц"],
+      ["mamuriy tartib taomillar", "Об административных процедурах"],
+      ["davlat xizmatlari", "О государственных услугах"],
+      ["shaxsga doir malumotlar", "О персональных данных"],
+      ["axborot (erkinligi|olish)", "О свободе информации"],
+      ["ozbekiston respublikasining fuqaroligi|fuqarolik togrisida", "О гражданстве"],
+      ["ozbekiston respublikasida chet el fuqarolarining", "О положении иностранцев и лиц без гражданства"],
+      [".*inson huquqlari boyicha vakil", "Об Омбудсмане"]
+    ],
+    "Ребёнок и семья": [
+      ["bola huquqlarining kafolatlari", "О гарантиях прав ребёнка"],
+      ["bolalarni .*zoravonlik", "О защите детей от насилия"],
+      ["vasiylik va homiylik", "Об опеке и попечительстве"],
+      ["voyaga yetmaganlar ortasida nazoratsizlik", "О профилактике безнадзорности несовершеннолетних"],
+      ["xotin qizlarni tazyiq", "О защите женщин от притеснения и насилия"],
+      ["xotin qizlar va erkaklar uchun teng", "О равных правах женщин и мужчин"],
+      ["yoshlarga oid davlat siyosati", "О государственной молодёжной политике"]
+    ],
+    "Образование": [
+      ["talim togrisida", "Об образовании"],
+      ["maktabgacha talim", "О дошкольном образовании"],
+      ["oliy talim", "О высшем образовании"]
+    ],
+    "Здоровье": [
+      ["fuqarolar\\w* sogligini saqlash", "Об охране здоровья граждан"],
+      ["fuqarolarning reproduktiv", "Об охране репродуктивного здоровья"],
+      ["dori vositalari", "О лекарственных средствах"],
+      ["psixiatriya yordami", "О психиатрической помощи"],
+      [".*immunitet(i)? tanqisligi virusi", "О противодействии ВИЧ"],
+      ["aholini sil kasalligidan", "О защите от туберкулёза"],
+      ["aholining sanitariya epidemiologik", "О санитарно-эпидемиологическом благополучии"],
+      ["qon va uning tarkibiy", "О донорстве крови"],
+      [".*transplantatsiya", "О трансплантации"],
+      [".*tibbiy sugurta", "О медицинском страховании"]
+    ],
+    "Соцзащита и инвалидность": [
+      ["nogironligi bolgan shaxslarning huquqlari", "О правах лиц с инвалидностью"],
+      ["(aholini )?ijtimoiy (himoya|xizmat|sugurta|ish)", "О социальной защите и социальных услугах"],
+      ["keksalar", "О социальных услугах для престарелых"],
+      ["jamoat fondlari|homiylik togrisida", "О благотворительности"]
+    ],
+    "Адвокаты, нотариат, ЗАГС, суд": [
+      ["advokatura togrisida", "Об адвокатуре"],
+      ["advokatlik faoliyatining kafolatlari", "О гарантиях адвокатской деятельности"],
+      ["davlat hisobidan yuridik yordam", "О юридической помощи за счёт государства"],
+      ["notariat togrisida", "О нотариате"],
+      ["fuqarolik holati dalolatnomalari", "Об актах гражданского состояния"],
+      ["davlat boji", "О государственной пошлине"],
+      ["mediatsiya", "О медиации"],
+      ["hakamlik sudlari", "О третейских судах"],
+      ["sud hujjatlari va boshqa organlar hujjatlarini ijro etish", "Об исполнении судебных актов"],
+      ["sudlar togrisida", "О судах"]
+    ],
+    "Жильё, аренда, ипотека": [
+      ["ipoteka togrisida", "Об ипотеке"],
+      ["ijara togrisida", "Об аренде"],
+      ["garov togrisida", "О залоге"],
+      ["kop kvartirali uylarni boshqarish", "Об управлении многоквартирными домами"],
+      ["davlat uy joy fondini xususiylashtirish", "О приватизации государственного жилья"],
+      [".*kochmas mulk\\w*.*royxat", "О регистрации прав на недвижимость"],
+      ["rieltorlik", "О риелторской деятельности"],
+      ["yer uchastkalarini .*jamoat ehtiyojlari uchun", "Об изъятии земли для общественных нужд"],
+      [".*ulush\\w* (asosida|kiritish).*quri", "О долевом строительстве"],
+      ["xususiy mulkni himoya qilish", "О защите частной собственности"]
+    ],
+    "Дорога": [
+      ["yol harakati", "О дорожном движении"],
+      ["transport vositalari egalarining fuqarolik javobgarligini", "Об обязательном страховании автовладельцев"]
+    ]
+  },
+  "keep_ids": [-3088008, -5382974, -6952742, -6561894],
+  "new_editions": {
+    "-3336169": ["Обращения и права граждан", "Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida", "Об обращениях физических и юридических лиц"],
+    "-3031427": ["Труд и занятость", "Mehnatni muhofaza qilish toʻgʻrisida", "Об охране труда"],
+    "-2856464": ["Здоровье", "Dori vositalari va farmatsevtika faoliyati toʻgʻrisida", "О лекарственных средствах"],
+    "-59914": ["Жильё, аренда, ипотека", "Garov toʻgʻrisida", "О залоге"]
+  },
+  "not_a_law_text": "amalga kiritish|ozgartirish|qoshimcha(lar)? kirit|ratifikatsiya|kuchini yoqotgan",
+  "plenum_skip": "jinoyat|jinoiy|jazo|iqtisodiy|iqtisodiyot|xojalik|hukmi|sudlangan|amnistiya|qurol|bezorilik|harbiy|poraxor|firibgar|odam savdo|odam oldir|ogrilik|badanga|nomusga|kontraband|giyohvand|mudofaa|olib qoch|valyuta qimmat|chegarasini kesib|tartibsizlik|yarashuv|lizing|qamoq|tergov|ruhiy kasal|tadbirkorlik faoliyati|soliqlar va boshqa|atrof muhit|ozgartirish|qoshimcha"
+}

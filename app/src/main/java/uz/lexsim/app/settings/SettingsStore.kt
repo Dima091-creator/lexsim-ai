@@ -22,6 +22,7 @@ class SettingsStore(context: Context) {
             putString(MODE, next.mode.name)
             putStringSet(TOPICS, next.topics.map { it.name }.toSet())
             putBoolean(ONBOARDING_DONE, next.onboardingDone)
+            putString(DEMO_METHOD, next.demoMethod?.name)
             putBoolean(CLOUD_UZBEK, next.cloudUzbek)
         }
         state.value = next
@@ -35,6 +36,7 @@ class SettingsStore(context: Context) {
             .mapNotNull { name -> Topic.entries.find { it.name == name } }
             .toSet(),
         onboardingDone = prefs.getBoolean(ONBOARDING_DONE, false),
+        demoMethod = DemoMethod.entries.find { it.name == prefs.getString(DEMO_METHOD, null) },
         cloudUzbek = prefs.getBoolean(CLOUD_UZBEK, false),
     )
 
@@ -46,6 +48,7 @@ class SettingsStore(context: Context) {
         const val MODE = "mode"
         const val TOPICS = "topics"
         const val ONBOARDING_DONE = "onboarding_done"
+        const val DEMO_METHOD = "demo_method"
         const val CLOUD_UZBEK = "cloud_uzbek"
     }
 }

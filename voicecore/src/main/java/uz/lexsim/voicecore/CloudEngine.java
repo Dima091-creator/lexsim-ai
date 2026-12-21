@@ -102,7 +102,7 @@ public final class CloudEngine implements RecognitionEngine {
                 if (text.isEmpty()) fallBack();
                 else if (close()) {
                     backup.cancel();
-                    listener.onFinal(new RecognitionResult(text, language));
+                    listener.onFinal(new RecognitionResult(text, language, true));
                 }
             });
         }

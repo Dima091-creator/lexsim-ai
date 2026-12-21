@@ -25,10 +25,19 @@ reference/
 
 # Модели речи (247 МБ) скопированы из Sofi, см. docs/SOFI_CORE_MAP.md
 voicecore/src/main/assets/
+voicecore/src/debug/assets/uzvoice/model.onnx
 
 # Журналы и личные записи
 *.log
 results.csv
 *.wav
-release/
+/release/
 __pycache__/
+
+# База законодательства: кэш страниц и SQLite
+/data/lexdb/
+
+# Проверка распознавания: записи голоса, результаты и окружение Python. Список записей хранится
+/data/asr_test/*
+!/data/asr_test/manifest.csv
+/tools/asr/.venv/

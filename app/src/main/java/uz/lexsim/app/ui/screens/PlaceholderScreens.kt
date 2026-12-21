@@ -30,7 +30,7 @@ fun FavoritesScreen(viewModel: AppViewModel, onBack: () -> Unit, onOpen: (String
                 ListRow(
                     title = exchange.question,
                     subtitle = dateAndTime(exchange.askedAt),
-                    icon = R.drawable.ic_bookmark,
+                    icon = R.drawable.ic_bookmark_filled,
                     onClick = { onOpen(chat.id) },
                 )
             }
@@ -46,7 +46,7 @@ fun DocumentsScreen(onBack: () -> Unit) {
         TopBar(stringResource(R.string.documents_title), onBack)
         ScreenColumn {
             EmptyState(
-                R.drawable.ic_document,
+                R.drawable.ic_analysis,
                 stringResource(R.string.documents_empty_title),
                 stringResource(R.string.documents_empty_text),
             ) { PrimaryButton(stringResource(R.string.documents_button), { notice(soon) }) }

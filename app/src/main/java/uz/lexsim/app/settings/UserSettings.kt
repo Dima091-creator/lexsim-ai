@@ -6,6 +6,8 @@ enum class AppLanguage(val tag: String) { RU("ru"), UZ("uz") }
 
 enum class UserMode { CITIZEN, PRO }
 
+enum class DemoMethod { ONE_ID, MY_ID, GOOGLE, PHONE }
+
 data class UserSettings(
     val language: AppLanguage,
     val mode: UserMode = UserMode.CITIZEN,
@@ -13,4 +15,5 @@ data class UserSettings(
     val onboardingDone: Boolean = false,
     /** Узбекскую речь распознаёт сервер, а не модель на телефоне. */
     val cloudUzbek: Boolean = false,
+    val demoMethod: DemoMethod? = null,
 )

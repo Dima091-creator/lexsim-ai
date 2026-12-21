@@ -11,6 +11,8 @@ import java.net.URL
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.TimeUnit
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -34,9 +36,17 @@ class GroqGateway(
     private val key: String,
     private val online: () -> Boolean,
     private val baseUrl: String = "https://api.groq.com/openai/v1",
+    backupKey: String = "",
 ) : AiGateway {
 
-    override val available: Boolean get() = key.isNotBlank() && online()
+    private val chatKeys = listOf(key, backupKey).filter(String::isNotBlank).distinct()
+    @Volatile private var preferred = 0
+    override val available: Boolean get() = chatKeys.isNotEmpty() && online()
+
+    private val retryAt = ConcurrentHashMap<String, Long>()
+
+    private fun paused(model: String): Boolean =
+        retryAt[model]?.let { System.nanoTime() - it < 0 } == true
 
     override fun transcribe(pcm: ShortArray, language: VoiceLanguage): String {
         val boundary = "lexsim-${UUID.randomUUID()}"
@@ -79,19 +89,42 @@ class GroqGateway(
         return hint.isNotEmpty() && words.size >= 3 && words.all { it in known }
     }
 
-    /** Если у большой модели кончился лимит или она молчит, отвечает малая. */
+    /** У ключей организации общая квота модели. При 429 переключаем и ключ, и модель. */
     override fun chat(request: ChatRequest): JSONObject {
-        if (request.light) return complete(LIGHT_MODEL, request)
-        return try {
-            complete(MAIN_MODEL, request)
-        } catch (failure: IOException) {
-            // С неверным ключом вторая модель откажет точно так же.
-            if (failure is AiRefused && failure.status in listOf(401, 403)) throw failure
-            complete(LIGHT_MODEL, request)
+        if (chatKeys.isEmpty()) throw IOException("No chat key")
+        val first = preferred
+        val second = (first + 1) % chatKeys.size
+        if (request.light && paused(MAIN_MODEL)) throw AiRefused(429)
+        val models = if (request.light) listOf(LIGHT_MODEL) else listOf(MAIN_MODEL, LIGHT_MODEL)
+        val rejected = mutableSetOf<Int>()
+        var last: IOException = AiRefused(429)
+        var attempts = 0
+        for (model in models) {
+            if (paused(model)) continue
+            // Если основная модель исчерпала квоту, малую запрашиваем с другим ключом.
+            val order = if (model == LIGHT_MODEL && !request.light) listOf(second, first) else listOf(first, second)
+            for (index in order.distinct()) {
+                if (index in rejected) continue
+                attempts++
+                try {
+                    val reply = complete(model, request, chatKeys[index])
+                    if (first in rejected) preferred = index
+                    return reply
+                } catch (failure: IOException) {
+                    if (request.bestEffort) throw failure
+                    last = failure
+                    val status = (failure as? AiRefused)?.status
+                    if (status == 401 || status == 403) rejected += index
+                    if (attempts >= 3 || (attempts >= 2 && failure is java.io.InterruptedIOException)) throw failure
+                    if (status == 429) break
+                }
+            }
         }
+        throw last
     }
 
-    private fun complete(model: String, request: ChatRequest): JSONObject {
+    private fun complete(model: String, request: ChatRequest, token: String): JSONObject {
+        if (paused(model)) throw AiRefused(429)
         val body = JSONObject()
             .put("model", model)
             .put("temperature", 0.2)
@@ -110,29 +143,42 @@ class GroqGateway(
                     JSONObject().put("name", "answer").put("strict", true).put("schema", request.schema),
                 ),
             )
-        val answer = post("/chat/completions", "application/json", CHAT_TIMEOUT_MS) {
-            it.write(body.toString().toByteArray())
+        val payload = body.toString().toByteArray()
+        val timeout = if (request.bestEffort) 4_000 else CHAT_TIMEOUT_MS
+        val answer = post("/chat/completions", "application/json", timeout, model, token) {
+            it.write(payload)
         }
         return try {
-            JSONObject(answer.getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content"))
-                .put(AiGateway.MODEL, model)
+            val reply = JSONObject(answer.getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content"))
+            val required = request.schema.optJSONArray("required")
+            if (required != null && (0 until required.length()).any { reply.isNull(required.getString(it)) }) {
+                throw IOException("Incomplete chat response")
+            }
+            reply.put(AiGateway.MODEL, model)
         } catch (broken: JSONException) {
             throw IOException("Unexpected answer of $model", broken)
         }
     }
 
-    private fun post(path: String, type: String, timeout: Int, write: (OutputStream) -> Unit): JSONObject {
-        if (key.isBlank()) throw IOException("No key")
+    private fun post(
+        path: String, type: String, timeout: Int, chatModel: String? = null,
+        token: String = key, write: (OutputStream) -> Unit,
+    ): JSONObject {
+        if (token.isBlank()) throw IOException("No key")
         val connection = URL(baseUrl + path).openConnection() as HttpURLConnection
         try {
             connection.requestMethod = "POST"
             connection.doOutput = true
             connection.connectTimeout = CONNECT_TIMEOUT_MS
             connection.readTimeout = timeout
-            connection.setRequestProperty("Authorization", "Bearer $key")
+            connection.setRequestProperty("Authorization", "Bearer $token")
             connection.setRequestProperty("Content-Type", type)
             connection.outputStream.use(write)
             val status = connection.responseCode
+            if (status == 429 && chatModel != null) {
+                val seconds = connection.getHeaderFieldInt("Retry-After", 0)
+                if (seconds > 0) retryAt[chatModel] = System.nanoTime() + TimeUnit.SECONDS.toNanos(seconds.toLong())
+            }
             if (status !in 200..299) throw AiRefused(status)
             return JSONObject(connection.inputStream.use { it.readBytes() }.decodeToString())
         } catch (broken: JSONException) {
@@ -149,9 +195,9 @@ class GroqGateway(
             RegexOption.IGNORE_CASE,
         )
 
-        fun create(context: Context, key: String): GroqGateway {
+        fun create(context: Context, key: String, backupKey: String = ""): GroqGateway {
             val network = context.getSystemService(ConnectivityManager::class.java)
-            return GroqGateway(key, online = {
+            return GroqGateway(key, backupKey = backupKey, online = {
                 network.getNetworkCapabilities(network.activeNetwork)
                     ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
             })

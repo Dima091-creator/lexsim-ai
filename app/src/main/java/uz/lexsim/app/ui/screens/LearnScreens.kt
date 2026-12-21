@@ -58,7 +58,7 @@ fun LearnScreen(settings: UserSettings, open: (String) -> Unit) {
             )
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
                 StatCard("${progress.streakDays}", stringResource(R.string.learn_streak), R.drawable.ic_flame, Modifier.weight(1f))
-                StatCard("${progress.lessons}", stringResource(R.string.learn_done), R.drawable.ic_learn, Modifier.weight(1f))
+                StatCard("${progress.lessons}", stringResource(R.string.learn_done), R.drawable.ic_check, Modifier.weight(1f))
             }
             if (settings.topics.isNotEmpty()) SectionTitle(stringResource(R.string.learn_your_topics))
             mine.forEach { CourseCard(it) { open(Routes.course(it.id)) } }
@@ -169,7 +169,7 @@ private fun LessonRow(course: Course, index: Int, lesson: Lesson, open: (String)
         icon = when {
             lesson.isPremium -> R.drawable.ic_lock
             done -> R.drawable.ic_check
-            else -> R.drawable.ic_play
+            else -> R.drawable.ic_lesson
         },
         onClick = {
             open(if (lesson.isPremium) Routes.SUBSCRIPTION else Routes.lesson(course.id, lesson.id))
@@ -253,7 +253,7 @@ fun TopicScreen(topic: Topic, onBack: () -> Unit, open: (String) -> Unit, onAsk:
             cases.forEach { case ->
                 ListRow(
                     title = stringResource(case.question),
-                    icon = topic.icon,
+                    icon = R.drawable.ic_cases,
                     onClick = { open(Routes.cases(case.id)) },
                 )
             }

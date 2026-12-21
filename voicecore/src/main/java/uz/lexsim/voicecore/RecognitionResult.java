@@ -4,9 +4,15 @@ package uz.lexsim.voicecore;
 public final class RecognitionResult {
     public final String text;
     public final VoiceLanguage language;
+    public final boolean fromCloud;
 
     public RecognitionResult(String text, VoiceLanguage language) {
+        this(text, language, false);
+    }
+
+    public RecognitionResult(String text, VoiceLanguage language, boolean fromCloud) {
         this.text = text;
         this.language = language;
+        this.fromCloud = fromCloud;
     }
 }

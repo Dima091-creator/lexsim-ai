@@ -62,6 +62,11 @@ class LawBase(private val db: SQLiteDatabase) {
 
     fun article(uid: String): LawArticle? = articles("uid=?", arrayOf(uid)).firstOrNull()
 
+    fun summary(uid: String, russian: Boolean): String? =
+        db.query("SELECT uz,ru FROM summaries WHERE uid=?", arrayOf(uid)) {
+            getString(if (russian) 1 else 0)
+        }.firstOrNull()
+
     /** Все статьи акта по порядку, вместе с текстом. */
     fun articlesOf(act: LawAct): List<LawArticle> = articles("act=?", arrayOf(act.id.toString()))
 

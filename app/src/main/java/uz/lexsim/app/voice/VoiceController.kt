@@ -74,7 +74,7 @@ class VoiceController(private val core: VoiceCore) {
 
     fun permissionDenied() = fail(R.string.voice_no_permission)
 
-    fun listen(onText: (String) -> Unit) {
+    fun listen(onText: (String, Boolean) -> Unit) {
         begin(VoicePhase.STARTING)
         core.listen(object : VoiceCore.ListenCallback {
             override fun onListening() {
@@ -95,7 +95,7 @@ class VoiceController(private val core: VoiceCore) {
 
             override fun onResult(result: RecognitionResult) {
                 phase = VoicePhase.IDLE
-                onText(result.text)
+                onText(result.text, result.fromCloud && result.language == VoiceLanguage.UZ)
             }
 
             override fun onError(error: RecognitionError) = fail(error.message)

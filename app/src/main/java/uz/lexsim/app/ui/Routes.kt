@@ -10,6 +10,7 @@ object Routes {
     const val LEARN = "learn"
     const val CHAT = "chat"
     const val LAWS = "laws"
+    const val SETTINGS = "settings"
     const val PROFILE = "profile"
 
     const val COURSE = "course/{course}"

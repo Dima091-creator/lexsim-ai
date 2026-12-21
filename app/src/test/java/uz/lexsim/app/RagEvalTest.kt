@@ -23,6 +23,17 @@ import uz.lexsim.app.law.LawBase
 @Config(sdk = [35], application = android.app.Application::class)
 class RagEvalTest {
     @Test
+    fun liveDemo() {
+        assumeTrue(System.getProperty("eval") == "true")
+        assumeTrue(BuildConfig.GROQ_DEMO_CHAT_KEY.isNotBlank())
+        val base = LawBase.open(RuntimeEnvironment.getApplication())
+        val gateway = GroqGateway(BuildConfig.GROQ_DEMO_CHAT_KEY, { true })
+        val reply = LawAssistant(base, gateway).answer("Uy egasi ijara haqini birdan ikki baravar oshirdi, haqqi bormi?")
+        check(reply.kind == uz.lexsim.app.ai.AnswerKind.ANSWER && reply.model.isNotBlank()) { reply.kind.name }
+        check("lex:-180552:m611" in reply.sources)
+    }
+
+    @Test
     fun evaluate() {
         assumeTrue(System.getProperty("eval") == "true")
         val key = Properties().apply { File("../local.properties").inputStream().use(::load) }.getProperty("GROQ_API_KEY")

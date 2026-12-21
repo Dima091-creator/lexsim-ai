@@ -1,5 +1,6 @@
 {
  "keywords": {
+  "lex:-5013007:m47": "student talaba talabalar huquqlari oliy taʼlim universitet stipendiya akademik taʼtil",
   "lex:-6257288:m333": "maosh oylik kechikish kechiktirish berilmadi berishmayapti toʻlamayapti",
   "lex:-6257288:m253": "maosh oylik avans boʻnak qachon beriladi",
   "lex:-6257288:m161": "ishdan boʻshatish haydash qisqartirish",
@@ -35,6 +36,9 @@
   "lex:-4674902:m140": "soliq tekshiruv oldindan xabar"
  },
  "dictionary": {
+  "студент": "talaba taʼlim oluvchi",
+  "образован": "taʼlim",
+  "стипенд": "stipendiya",
   "алимент": "aliment undirish",
   "аренд": "ijara ijaraga",
   "аванс": "boʻnak",
@@ -209,6 +213,12 @@
   "родствен": "qarindosh"
  },
  "rules": [
+  {
+   "pattern": "(student|talaba|студент).{0,55}(huquq|прав[ао])|(huquq|прав[ао]).{0,55}(student|talaba|студент)",
+   "uids": [
+    "lex:-5013007:m47"
+   ]
+  },
   {
    "pattern": "(не плат|не выплат|задерж|невыплат).{0,30}(зарплат|заработн|деньг|оклад)|(зарплат|заработн|оклад).{0,40}(не плат|не выплат|не да|задерж|невыплат)|(maosh|oylik|ish haq\\w*).{0,40}(kech|berm|tolam|tolan)|(kech|berm|tolam).{0,30}(maosh|oylik|ish haq)",
    "uids": [

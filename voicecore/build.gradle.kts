@@ -31,6 +31,7 @@ android {
 }
 
 dependencies {
+    debugImplementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
     implementation(libs.sherpa.onnx)
     implementation(libs.vosk.android) { exclude(group = "net.java.dev.jna") }
     implementation(libs.jna) { artifact { type = "aar" } }

@@ -1,0 +1,17 @@
+{
+  "acts": {"-6257288": ["mehnat"], "-104720": ["oila"], "-106136": ["uy-joy"], "-4674902": ["soliq"], "-3517337": ["sud"]},
+  "words": {
+    "mehnat": ["mehnat shartnoma", "ish haqi", "ish beruvchi", "xodim", "трудов", "заработн", "работодател", "работник"],
+    "oila": ["nikoh", "aliment", "er-xotin", "farzandlikka", "брак", "алимент", "супруг", "усыновлен", "опек"],
+    "uy-joy": ["uy-joy", "turar joy", "kommunal", "жил", "коммунальн"],
+    "istemolchi": ["isteʼmolchi", "потребител"],
+    "pensiya": ["pensiya", "пенси"],
+    "soliq": ["soliq", "налог"],
+    "ijtimoiy-himoya": ["ijtimoiy himoya", "nafaqa", "nogironlig", "социальн", "пособи", "инвалидн"],
+    "talim": ["taʼlim", "oʻquvchi", "образован", "обучен"],
+    "salomatlik": ["sogʻliqni saqlash", "tibbiy", "здоровь", "медицинск"],
+    "transport": ["transport", "yoʻl harakati", "haydovchi", "транспорт", "дорожн", "водител"],
+    "hujjatlar": ["pasport", "guvohnoma", "roʻyxatga olish", "паспорт", "свидетельств"],
+    "sud": ["daʼvo", "sud qarori", "sudga murojaat", "apellyatsiya", "иск", "апелляц", "судебн"]
+  }
+}

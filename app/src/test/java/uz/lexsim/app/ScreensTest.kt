@@ -20,6 +20,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -39,6 +40,7 @@ import org.robolectric.util.ReflectionHelpers
 import org.robolectric.util.ReflectionHelpers.ClassParameter
 import uz.lexsim.app.data.Topic
 import uz.lexsim.app.settings.AppLanguage
+import uz.lexsim.app.settings.DemoMethod
 import uz.lexsim.app.settings.UserMode
 import uz.lexsim.app.settings.UserSettings
 import uz.lexsim.app.ui.LexSimApp
@@ -68,7 +70,7 @@ class ScreensTest {
     private val core = FakeVoiceCore()
     private val voice = VoiceController(core)
     private lateinit var nav: NavHostController
-    private var settings by mutableStateOf(UserSettings(AppLanguage.RU, onboardingDone = true))
+    private var settings by mutableStateOf(UserSettings(AppLanguage.RU, onboardingDone = true, demoMethod = DemoMethod.ONE_ID))
 
     /** Без анимаций волна на снимках зависит только от громкости. */
     @Before
@@ -82,8 +84,8 @@ class ScreensTest {
 
     private fun text(id: Int, vararg args: Any): String = RuntimeEnvironment.getApplication().getString(id, *args)
 
-    private fun start(initial: UserSettings = settings) {
-        settings = initial
+    private fun start(initial: UserSettings = settings, signedIn: Boolean = true) {
+        settings = initial.copy(demoMethod = if (signedIn) DemoMethod.ONE_ID else null)
         compose.setContent {
             nav = rememberNavController()
             LexSimApp(settings, { change -> settings = change(settings) }, viewModel, voice, nav)
@@ -125,6 +127,7 @@ class ScreensTest {
             "documents" to Routes.DOCUMENTS,
             "notifications" to Routes.NOTIFICATIONS,
             "profile" to Routes.PROFILE,
+            "settings" to Routes.SETTINGS,
         ).forEach { (name, route) ->
             go(route)
             shot("$prefix-$name")
@@ -207,6 +210,41 @@ class ScreensTest {
 
     @Test
     @Config(qualifiers = "ru-$PHONE")
+    fun demoLoginAndSettings() {
+        start(signedIn = false)
+        shot("demo-login")
+        for (provider in listOf("OneID", "MyID", "Google")) {
+            compose.onNodeWithText(provider).performClick()
+            go(Routes.PROFILE)
+            compose.onNodeWithText(provider).assertExists()
+            if (provider == "OneID") {
+                shot("demo-profile")
+                compose.onNodeWithText(text(R.string.settings_title)).performClick()
+                compose.onNodeWithText(text(R.string.mode_pro_title)).performScrollTo().performClick()
+                assertEquals(UserMode.PRO, settings.mode)
+                shot("demo-settings")
+                compose.runOnIdle { nav.popBackStack() }
+            }
+            compose.onNodeWithText(text(R.string.demo_logout)).performClick()
+            compose.waitForIdle()
+            assertNull(settings.demoMethod)
+        }
+        compose.onNodeWithText(text(R.string.login_phone)).performScrollTo().performClick()
+        val submit = compose.onNodeWithText(text(R.string.login_submit))
+        submit.assertIsNotEnabled()
+        compose.onNodeWithText(text(R.string.login_number)).performTextInput("000000000")
+        compose.onNodeWithText(text(R.string.login_code)).performTextInput("1111")
+        submit.performScrollTo().performClick()
+        compose.onNodeWithText(text(R.string.login_error)).assertExists()
+        compose.onNodeWithText(text(R.string.login_code)).performTextReplacement("1234")
+        submit.performClick()
+        compose.waitForIdle()
+        assertEquals(DemoMethod.PHONE, settings.demoMethod)
+        assertEquals(Routes.HOME, nav.currentDestination?.route)
+    }
+
+    @Test
+    @Config(qualifiers = "ru-$PHONE")
     fun onboardingSavesChoice() {
         start(UserSettings(AppLanguage.RU))
         shot("onboarding-1")
@@ -217,7 +255,7 @@ class ScreensTest {
         compose.onNodeWithText(text(R.string.topic_family)).performScrollTo().performClick()
         shot("onboarding-3")
         compose.onNodeWithText(text(R.string.action_start)).performClick()
-        assertEquals(UserSettings(AppLanguage.RU, UserMode.PRO, setOf(Topic.FAMILY), true), settings)
+        assertEquals(UserSettings(AppLanguage.RU, UserMode.PRO, setOf(Topic.FAMILY), true, demoMethod = DemoMethod.ONE_ID), settings)
         compose.onNodeWithText(text(R.string.home_greeting_title)).assertExists()
     }
 

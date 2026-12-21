@@ -25,13 +25,15 @@ import uz.lexsim.voicecore.VoiceLanguage
 @Config(sdk = [35])
 class GroqGatewayTest {
     private val bodies = mutableListOf<String>()
+    private val auth = mutableListOf<String>()
     private var answer: (body: String) -> Pair<Int, String> = { 200 to "{}" }
     private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
         createContext("/") { exchange ->
-            assertEquals("Bearer test-key", exchange.requestHeaders.getFirst("Authorization"))
+            auth += exchange.requestHeaders.getFirst("Authorization")
             val body = exchange.requestBody.readBytes().toString(Charsets.ISO_8859_1)
             bodies += body
             val (status, text) = answer(body)
+            if (status == 429) exchange.responseHeaders.add("Retry-After", "60")
             val bytes = text.toByteArray()
             exchange.sendResponseHeaders(status, bytes.size.toLong())
             exchange.responseBody.use { it.write(bytes) }
@@ -48,10 +50,98 @@ class GroqGatewayTest {
         JSONObject().put("choices", org.json.JSONArray().put(JSONObject().put("message", JSONObject().put("content", content)))).toString()
 
     @Test
+    fun speechCorrectionNeverRetriesOnAnotherKeyOrModel() {
+        val client = GroqGateway("first", { true }, "http://127.0.0.1:${server.address.port}", "second")
+        answer = { 503 to "{}" }
+        val input = "Ish xaqimni berishmayapti"
+        assertEquals(input, uz.lexsim.app.ai.UzbekTranscript.correct(client, input))
+        assertTrue("gpt-oss-20b" in bodies.single())
+    }
+
+    @Test
     fun limitOfTheMainModelSwitchesToTheLightOne() {
         answer = { body -> if ("gpt-oss-120b" in body) 429 to "{}" else 200 to completion("{\"ok\":true}") }
         assertTrue(gateway.chat(request).getBoolean("ok"))
         assertEquals(2, bodies.size)
+    }
+
+    @Test
+    fun retryAfterReservesLightModelForAnswersAndStopsWhenBothAreLimited() {
+        answer = { body -> if ("gpt-oss-120b" in body) 429 to "{}" else 200 to completion("{}") }
+        gateway.chat(request)
+        val rewrite = ChatRequest("system", "user", JSONObject(), 100, light = true)
+        assertEquals(429, assertThrows(AiRefused::class.java) { gateway.chat(rewrite) }.status)
+        gateway.chat(request)
+        assertEquals(3, bodies.size)
+        assertTrue("gpt-oss-20b" in bodies.last())
+        answer = { 429 to "{}" }
+        repeat(2) {
+            assertEquals(429, assertThrows(AiRefused::class.java) { gateway.chat(request) }.status)
+        }
+        assertEquals(4, bodies.size)
+    }
+
+    @Test
+    fun backupStaysActiveForChatOnlyAfterUnauthorized() {
+        val client = GroqGateway("test-key", { true }, "http://127.0.0.1:${server.address.port}", "backup")
+        answer = { if (auth.size == 1) 401 to "{}" else 200 to completion("{}") }
+        repeat(2) { client.chat(request) }
+        assertEquals(bodies[0], bodies[1])
+        answer = { 200 to "{}" }
+        client.transcribe(ShortArray(1600), VoiceLanguage.RU)
+        assertEquals(listOf("Bearer test-key", "Bearer backup", "Bearer backup", "Bearer test-key"), auth)
+    }
+
+    @Test
+    fun quotaSwitchesBothModelAndKey() {
+        val client = GroqGateway("test-key", { true }, "http://127.0.0.1:${server.address.port}", "backup")
+        answer = { if ("120b" in it) 429 to "{}" else 200 to completion("{}") }
+        client.chat(request)
+        assertEquals(listOf("Bearer test-key", "Bearer backup"), auth)
+        assertTrue("20b" in bodies.last())
+    }
+
+    @Test
+    fun transientFailureOrMalformedReplyRetriesSameQuestionOnBackup() {
+        val client = GroqGateway("test-key", { true }, "http://127.0.0.1:${server.address.port}", "backup")
+        val schema = JSONObject().put("required", org.json.JSONArray().put("ok"))
+        val chat = ChatRequest("system", "question", schema, 100)
+        for (bad in listOf(503 to "{}", 408 to "{}", 200 to "bad", 200 to completion("{}"))) {
+            answer = { if (auth.last() == "Bearer test-key") bad else 200 to completion("{\"ok\":true}") }
+            assertTrue(client.chat(chat).getBoolean("ok"))
+            assertEquals(listOf("Bearer test-key", "Bearer backup"), auth.takeLast(2))
+            assertEquals(bodies.last(), bodies[bodies.lastIndex - 1])
+        }
+    }
+
+    @Test
+    fun backupCanFailBackToPrimaryAndRetriesAreBounded() {
+        val client = GroqGateway("test-key", { true }, "http://127.0.0.1:${server.address.port}", "backup")
+        answer = { if (auth.size % 2 == 1) 401 to "{}" else 200 to completion("{}") }
+        repeat(2) { client.chat(request) }
+        assertEquals(listOf("Bearer test-key", "Bearer backup", "Bearer backup", "Bearer test-key"), auth)
+        answer = { 503 to "{}" }
+        assertThrows(AiRefused::class.java) { client.chat(request) }
+        assertEquals(7, auth.size)
+    }
+
+    @Test
+    fun bothQuotasPauseWithoutRepeatedRequests() {
+        val client = GroqGateway("test-key", { true }, "http://127.0.0.1:${server.address.port}", "backup")
+        answer = { 429 to "{}" }
+        repeat(2) { assertEquals(429, assertThrows(AiRefused::class.java) { client.chat(request) }.status) }
+        assertEquals(listOf("Bearer test-key", "Bearer backup"), auth)
+    }
+
+    @Test
+    fun independentReserveStillWorksDuringPrimaryCooldown() {
+        val url = "http://127.0.0.1:${server.address.port}"
+        val client = uz.lexsim.app.ai.ChatFailover(
+            GroqGateway("demo", { true }, url), GroqGateway("regular", { true }, url),
+        )
+        answer = { if (auth.last() == "Bearer demo") 429 to "{}" else 200 to completion("{\"ok\":true}") }
+        repeat(2) { assertTrue(client.chat(request).getBoolean("ok")) }
+        assertEquals(listOf("Bearer demo", "Bearer demo", "Bearer regular", "Bearer regular"), auth)
     }
 
     @Test

@@ -26,6 +26,7 @@ enum class Rating { LIKE, DISLIKE }
 class AppViewModel(
     private val saved: SavedStateHandle = SavedStateHandle(),
     private val store: ChatStore? = null,
+    private val correctSpeech: (String) -> String = { it },
     /** Отвечает на вопрос с учётом предыдущего. Ходит в сеть и на диск. */
     private val answer: (question: String, previous: String?) -> LawAnswer = { question, _ ->
         LawAnswer(AnswerKind.NOT_FOUND, LawText.isRussian(question))
@@ -47,6 +48,22 @@ class AppViewModel(
 
     /** Вопрос надиктован, значит и ответить надо голосом. */
     private var isDictated = false
+    private var revision = 0L
+    private var originalDraft by mutableStateOf<String?>(saved["originalDraft"])
+    val canUndoCorrection get() = originalDraft != null
+    var checkingSpeech by mutableStateOf(false)
+        private set
+
+    fun undoCorrection() {
+        originalDraft?.let(::edit)
+    }
+
+    private fun invalidateCorrection() {
+        revision++
+        checkingSpeech = false
+        originalDraft = null
+        saved.remove<String>("originalDraft")
+    }
 
     /** Ответ на голосовой вопрос, который пора прочитать. */
     var toSpeak: LawAnswer? by mutableStateOf(null)
@@ -72,6 +89,7 @@ class AppViewModel(
     }
 
     fun openConversation(id: String?) {
+        if (conversationId != id) invalidateCorrection()
         conversationId = id
         saved["chat"] = id
     }
@@ -82,6 +100,7 @@ class AppViewModel(
     val isAnswering: Boolean get() = exchangesIn(conversationId).any { it.answer == null }
 
     fun edit(text: String) {
+        invalidateCorrection()
         draft = text
         saved["draft"] = text
         if (text.isBlank()) isDictated = false
@@ -89,17 +108,33 @@ class AppViewModel(
 
     /** С главной голосовой вопрос начинает новый разговор, из чата продолжает открытый. */
     fun startDictation(newConversation: Boolean) {
+        invalidateCorrection()
         dictationStartsConversation = newConversation
         toSpeak = null
     }
 
     /** Добавляет услышанное к уже набранному тексту, чтобы ничего не потерять. */
-    fun dictate(text: String) {
+    fun dictate(text: String, cloudUzbek: Boolean = false) {
         if (dictationStartsConversation) openConversation(null)
         val before = draft.trimEnd()
-        edit(if (before.isEmpty()) text.replaceFirstChar(Char::uppercaseChar) else "$before $text")
+        fun appendSpeech(part: String) = if (before.isEmpty()) part.replaceFirstChar(Char::uppercaseChar) else "$before $part"
+        edit(appendSpeech(text))
         isDictated = true
         chatRequested = true
+        if (!cloudUzbek) return
+        val expected = revision
+        checkingSpeech = true
+        viewModelScope.launch {
+            val corrected = withContext(Dispatchers.IO) { correctSpeech(text) }
+            if (revision != expected) return@launch
+            checkingSpeech = false
+            val replacement = appendSpeech(corrected)
+            if (corrected.isBlank() || replacement == draft) return@launch
+            val original = draft
+            edit(replacement)
+            originalDraft = original
+            saved["originalDraft"] = original
+        }
     }
 
     fun chatOpened() {
@@ -118,13 +153,28 @@ class AppViewModel(
         val previous = exchangesIn(chat).lastOrNull()?.question
         val exchange = Exchange(UUID.randomUUID().toString(), question, System.currentTimeMillis())
         replace(chat, exchangesIn(chat) + exchange)
+        requestAnswer(chat, exchange, previous, aloud)
+        return true
+    }
+
+    fun retry(id: String) {
+        val chat = conversationId ?: return
+        if (isAnswering) return
+        val history = exchangesIn(chat)
+        val index = history.indexOfFirst { it.id == id }
+        val exchange = history.getOrNull(index) ?: return
+        val pending = exchange.copy(answer = null)
+        replace(chat, history.map { if (it.id == id) pending else it })
+        requestAnswer(chat, pending, history.getOrNull(index - 1)?.question, false)
+    }
+
+    private fun requestAnswer(chat: String, exchange: Exchange, previous: String?, aloud: Boolean) {
         viewModelScope.launch {
-            val reply = withContext(Dispatchers.IO) { answer(question, previous) }
+            val reply = withContext(Dispatchers.IO) { answer(exchange.question, previous) }
             replace(chat, exchangesIn(chat).map { if (it.id == exchange.id) it.copy(answer = reply) else it })
             save()
             if (aloud) toSpeak = reply
         }
-        return true
     }
 
     fun spoken() {

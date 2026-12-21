@@ -1,0 +1,7 @@
+sherpa-onnx
+vosk
+jiwer==4.0.0
+soundfile==0.13.1
+numpy
+requests
+sounddevice==0.5.3

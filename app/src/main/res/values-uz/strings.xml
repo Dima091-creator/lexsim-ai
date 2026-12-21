@@ -36,7 +36,19 @@
     <string name="mode_pro_text">Aniq taʼriflar, moddalar va keyslar tahlili</string>
     <string name="onboarding_topics_title">Sizga qaysi mavzular yaqin?</string>
     <string name="onboarding_topics_text">Ikki yoki uchta mavzuni tanlang. Ularning darslarini birinchi koʻrsatamiz.</string>
-    <string name="onboarding_change_later">Bularning barchasini profilda oʻzgartirish mumkin</string>
+    <string name="settings_title">Sozlamalar</string>
+    <string name="demo_account">Demo hisob</string>
+    <string name="demo_logout">Chiqish</string>
+    <string name="login_title">LexSim AI ga kirish</string>
+    <string name="login_choose">Kirish usulini tanlang</string>
+    <string name="login_phone">Telefon raqami orqali</string>
+    <string name="login_note">Barcha usullar qurilmadagi bitta demo hisobni ochadi. Tashqi xizmatlarga ulanish yoʻq.</string>
+    <string name="login_number">Telefon raqami</string>
+    <string name="login_code">Demo kod</string>
+    <string name="login_hint">1234 ni kiriting. SMS yuborilmaydi.</string>
+    <string name="login_submit">Kirish</string>
+    <string name="login_error">Kodni tekshirib, qayta urinib koʻring</string>
+    <string name="onboarding_change_later">Tanlovni profildagi «Sozlamalar» boʻlimida oʻzgartirish mumkin</string>
 
     <!-- Темы -->
     <string name="topic_work">Ish</string>
@@ -132,15 +144,19 @@
     <!-- Чат -->
     <string name="chat_greeting">Assalomu alaykum! Nima boʻlganini aytib bering yoki huquqlaringiz haqida soʻrang.</string>
     <string name="chat_input_hint">Savolingizni yozing…</string>
+    <string name="chat_check_speech">Matnni tekshiryapman…</string>
+    <string name="chat_undo_speech">AI matnni tuzatdi · Bekor qilish</string>
     <string name="chat_input_description">Savol yoziladigan maydon</string>
     <string name="chat_send">Yuborish</string>
+    <string name="chat_retry">Qayta urinish</string>
+    <string name="chat_local_summary">Qonunlar bazasidan qisqa javob</string>
     <string name="chat_attach">Hujjat biriktirish</string>
     <string name="chat_mic">Ovoz bilan aytish</string>
     <string name="chat_history">Suhbatlar tarixi</string>
     <string name="chat_new">Yangi suhbat</string>
     <string name="chat_disclaimer">Sunʼiy intellekt javobi maʼlumot uchun beriladi va yurist maslahati oʻrnini bosmaydi</string>
+    <string name="chat_advice_notice">Qonunlar bazasidan aniq javob topa olmadim. Faqat umumiy maslahat bera olaman.</string>
     <string name="chat_no_answer">Mening bazamda aniq javob yoʻq, yuristga murojaat qiling.</string>
-    <string name="chat_read">Oʻqildi</string>
     <string name="chat_right">Sizning huquqingiz</string>
     <string name="chat_steps">Nima qilish kerak</string>
     <string name="chat_where">Qayerga murojaat qilish kerak</string>
@@ -275,7 +291,7 @@
     <string name="voice_madina">Madina gapiryapti</string>
     <string name="voice_madina_hint">Yozib olingan ovoz</string>
     <string name="voice_reading">Matn oʻqilyapti</string>
-    <string name="voice_reading_hint">Telefonning tizim ovozi</string>
+    <string name="voice_reading_hint">Matn qurilmada ovozga aylantiriladi</string>
     <string name="voice_stop_hint">Toʻxtatish uchun tugmani bosing</string>
     <string name="voice_cancel">Bekor qilish</string>
     <string name="voice_done">Tayyor</string>
@@ -289,7 +305,9 @@
     <string name="voice_failed">Nutqni aniqlab boʻlmadi. Qayta urinib koʻring yoki savolingizni yozing.</string>
     <string name="voice_no_voice">Telefonda bu til uchun ovoz yoʻq.</string>
     <string name="chat_searching">Javobni qonunlardan qidiryapman…</string>
-    <string name="chat_only_articles">Hozir javob tuza olmayman: server bilan aloqa yoʻq. Savolingizga oʻxshash qonun moddalari:</string>
+    <string name="chat_only_articles">Hozir sunʼiy intellektdan javob ololmadim. Qurilmadagi qonunlar bazasidan quyidagi moddalar topildi.</string>
+    <string name="chat_rate_limited">Groq soʻrovlarni vaqtincha chekladi. Savolingizni keyinroq yana berib koʻring.</string>
+    <string name="chat_unavailable">Hozir sunʼiy intellektdan javob ololmadim. Birozdan keyin yana urinib koʻring.</string>
     <string name="laws_found_articles">Mos moddalar</string>
     <string name="article_note">Amaldagi tahrirni lex.uz saytida tekshiring</string>
 

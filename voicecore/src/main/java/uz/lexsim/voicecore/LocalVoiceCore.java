@@ -43,7 +43,7 @@ public final class LocalVoiceCore implements VoiceCore {
         app = context.getApplicationContext();
         audio = app.getSystemService(AudioManager.class);
         system = new SystemRecognition(app);
-        speech = new SystemSpeech(app);
+        speech = SpeechFactory.create(app);
         router.use(VoiceLanguage.RU, offlineModels ? new RussianEngine(app) : new NoModelEngine());
         router.use(VoiceLanguage.UZ, offlineModels ? new UzbekEngine(app) : new NoModelEngine());
     }

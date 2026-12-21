@@ -18,6 +18,7 @@ def at(act, *numbers):
 
 
 RULES = [
+    (r"(student|talaba|студент).{0,55}(huquq|прав[ао])|(huquq|прав[ао]).{0,55}(student|talaba|студент)", at("lex:-5013007:", 47)),
     # Работа
     (r"(не плат|не выплат|задерж|невыплат).{0,30}(зарплат|заработн|деньг|оклад)|(зарплат|заработн|оклад).{0,40}(не плат|не выплат|не да|задерж|невыплат)|(maosh|oylik|ish haq\w*).{0,40}(kech|berm|tolam|tolan)|(kech|berm|tolam).{0,30}(maosh|oylik|ish haq)",
      at(LABOUR, 333, 253)),
@@ -91,6 +92,7 @@ RULES = [
 ]
 
 DICTIONARY = """
+студент=talaba taʼlim oluvchi|образован=taʼlim|стипенд=stipendiya
 алимент=aliment undirish|аренд=ijara ijaraga|аванс=boʻnak|безработ=ishsiz ishsizlik|беремен=homilador homiladorlik|бесплатн=bepul
 болезн=kasallik vaqtincha mehnatga qobiliyatsizlik|больничн=vaqtincha mehnatga qobiliyatsizlik|брак=nikoh|бракован=nuqsonli|бюджет=budjet
 вернуть=qaytarish|верну=qaytarish|взыск=undirish|взятк=pora korrupsiya|возврат=qaytarish|возраст=yosh yoshga|вред=zarar|выбор=saylov
@@ -109,6 +111,7 @@ DICTIONARY = """
 """
 
 KEYWORDS = {
+    "lex:-5013007:m47": "student talaba talabalar huquqlari oliy taʼlim universitet stipendiya akademik taʼtil",
     LABOUR + "m333": "maosh oylik kechikish kechiktirish berilmadi berishmayapti toʻlamayapti",
     LABOUR + "m253": "maosh oylik avans boʻnak qachon beriladi", LABOUR + "m161": "ishdan boʻshatish haydash qisqartirish",
     LABOUR + "m160": "oʻz xohishi bilan ishdan ketish ariza", LABOUR + "m165": "ishdan boʻshatish ogohlantirish necha kun oldin",

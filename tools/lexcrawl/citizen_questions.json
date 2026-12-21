@@ -1,0 +1,22 @@
+[
+ {"topic":"Зарплата","ru":"Зарплату задержали на три недели. Положена ли мне за это компенсация?","uz":"Oylikni uch hafta kechiktirishdi. Buning uchun menga kompensatsiya toʻlanadimi?","expected":["lex:-6257288:m333"]},
+ {"topic":"Зарплата","ru":"Я уволился неделю назад, а расчёт так и не отдали. Когда должны были заплатить?","uz":"Bir hafta oldin ishdan ketdim, hisob-kitob pulimni hali berishmadi. Qachon toʻlashlari kerak edi?","expected":["lex:-6257288:m254","lex:-6257288:m172"]},
+ {"topic":"Зарплата","ru":"Сколько раз в месяц работодатель обязан выдавать зарплату?","uz":"Ish beruvchi oylikni bir oyda necha marta berishi kerak?","expected":["lex:-6257288:m253"]},
+ {"topic":"Увольнение","ru":"Меня уволили, пока я лежал в больнице. Разве так можно?","uz":"Kasalxonada yotganimda meni ishdan boʻshatishibdi. Shunday qilish mumkinmi?","expected":["lex:-6257288:m163"]},
+ {"topic":"Увольнение","ru":"Сколько у меня времени, чтобы оспорить увольнение в суде?","uz":"Ishdan boʻshatilganim ustidan sudga qancha muddatda murojaat qilishim mumkin?","expected":["lex:-6257288:m560"]},
+ {"topic":"Увольнение","ru":"Меня сократили. Какое выходное пособие мне положено?","uz":"Shtat qisqarishi bilan ishdan ketyapman. Menga qancha ishdan boʻshatish nafaqasi beriladi?","expected":["lex:-6257288:m173"]},
+ {"topic":"Развод","ru":"У нас двое детей. Можно развестись через ЗАГС или только через суд?","uz":"Ikkita farzandimiz bor. FHDYO orqali ajrashsak boʻladimi yoki faqat sud orqalimi?","expected":["lex:-104720:m38","lex:-104720:m40","lex:-104720:m42"]},
+ {"topic":"Развод","ru":"С кем останется сын, если мы разведёмся?","uz":"Ajrashsak, oʻgʻlimiz kim bilan qoladi?","expected":["lex:-104720:m44"]},
+ {"topic":"Развод","ru":"Машину купили в браке, но оформили на мужа. При разводе мне достанется половина?","uz":"Mashinani nikohda olganmiz, lekin erimning nomida. Ajrashganda yarmi menga tegadimi?","expected":["lex:-104720:m23","lex:-104720:m27","lex:-104720:m28"]},
+ {"topic":"Алименты","ru":"Какую часть зарплаты удержат на алименты, если детей трое?","uz":"Uchta bolaga aliment uchun oylikning qancha qismi ushlab qolinadi?","expected":["lex:-104720:m99"]},
+ {"topic":"Алименты","ru":"Бывший муж полгода не платит алименты. Что ему за это грозит?","uz":"Sobiq erim yarim yildan beri aliment bermayapti. Unga qanday jazo bor?","expected":["lex:-104720:m142","lex:-104720:m116","lex:-104720:m139"]},
+ {"topic":"Аренда","ru":"Снимаю квартиру по договору. Может ли хозяин выгнать меня раньше срока?","uz":"Shartnoma bilan ijarada turaman. Uy egasi meni muddatidan oldin chiqarib yubora oladimi?","expected":["lex:-180552:m615"]},
+ {"topic":"Аренда","ru":"В съёмной квартире потекли трубы. Кто должен платить за ремонт, я или хозяин?","uz":"Ijaradagi uyda quvur oqyapti. Taʼmirga kim toʻlaydi, menmi yoki uy egasimi?","expected":["lex:-180552:m610"]},
+ {"topic":"Аренда","ru":"Хозяин квартиры не хочет подписывать договор, предлагает договориться на словах. Так можно?","uz":"Uy egasi ijara shartnomasini yozma tuzishni istamayapti, ogʻzaki kelishaylik deyapti. Shunday boʻladimi?","expected":["lex:-180552:m603"]},
+ {"topic":"Возврат товара","ru":"Купил куртку, дома понял, что мала. Магазин обязан её поменять?","uz":"Kurtka oldim, uyda kiysam kichik ekan. Doʻkon uni almashtirib berishi shartmi?","expected":["lex:-4704:m18"]},
+ {"topic":"Возврат товара","ru":"Новый телефон сломался через два дня. Могу я вернуть деньги?","uz":"Yangi telefonim ikki kunda buzilib qoldi. Pulimni qaytarib olsam boʻladimi?","expected":["lex:-4704:m13","lex:-4704:m14","lex:-4704:m17"]},
+ {"topic":"Пенсия","ru":"Мне 59 лет. Когда я, мужчина, смогу выйти на пенсию?","uz":"Men 59 yoshdagi erkakman. Pensiyaga qachon chiqaman?","expected":["lex:-112314:m7"]},
+ {"topic":"Пенсия","ru":"Я проработала только 10 лет. Дадут ли мне пенсию?","uz":"Atigi 10 yil ishlaganman. Menga pensiya berishadimi?","expected":["lex:-112314:m8","lex:-112314:m29"]},
+ {"topic":"Штраф ГАИ","ru":"Камера сняла превышение на 30 километров в час. Какой будет штраф?","uz":"Kamera tezlikni 30 kilometrga oshirganimni olibdi. Qancha jarima toʻlayman?","expected":["lex:-97664:m128^3"]},
+ {"topic":"Штраф ГАИ","ru":"Есть ли скидка, если сразу оплатить штраф ГАИ?","uz":"YHXB jarimasini darrov toʻlasam, chegirma boʻladimi?","expected":["lex:-97664:m332^1"]}
+]

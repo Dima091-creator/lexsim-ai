@@ -140,7 +140,7 @@ private fun isCramped(): Boolean {
 }
 
 @Composable
-private fun LanguageSwitch(current: AppLanguage, onSelect: (AppLanguage) -> Unit) {
+internal fun LanguageSwitch(current: AppLanguage, onSelect: (AppLanguage) -> Unit) {
     val description = stringResource(R.string.language_switch_description)
     Row(
         Modifier
@@ -215,7 +215,7 @@ private fun OnlineBadge() {
         Arrangement.spacedBy(6.dp),
         Alignment.CenterVertically,
     ) {
-        Icon(painterResource(R.drawable.ic_mic), null, Modifier.size(18.dp), tint = LexColors.Primary)
+        Icon(painterResource(R.drawable.ic_assistant), null, Modifier.size(18.dp), tint = LexColors.Primary)
         Text(stringResource(R.string.home_assistant_name), style = MaterialTheme.typography.titleSmall)
         OnlineDot()
         Text(
@@ -241,9 +241,9 @@ private fun Content(settings: UserSettings, open: (String) -> Unit, openTab: (Ta
         SectionTitle(stringResource(R.string.home_tools))
         Tiles(
             listOf(
-                TileData(R.string.tile_cases, R.drawable.ic_scale) { open(Routes.cases(DemoData.cases.first().id)) },
+                TileData(R.string.tile_cases, R.drawable.ic_cases) { open(Routes.cases(DemoData.cases.first().id)) },
                 TileData(R.string.tile_laws, R.drawable.ic_book) { openTab(Tab.LAWS) },
-                TileData(R.string.tile_documents, R.drawable.ic_document) { open(Routes.DOCUMENTS) },
+                TileData(R.string.tile_documents, R.drawable.ic_analysis) { open(Routes.DOCUMENTS) },
                 TileData(R.string.tile_learning, R.drawable.ic_learn) { openTab(Tab.LEARN) },
                 TileData(R.string.tile_favorites, R.drawable.ic_bookmark) { open(Routes.FAVORITES) },
                 TileData(R.string.tile_analytics, R.drawable.ic_chart) { open(Routes.PROGRESS) },
@@ -269,7 +269,7 @@ private fun ContinueLesson(settings: UserSettings, open: (String) -> Unit) {
         padding = PaddingValues(14.dp),
     ) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-            IconTile(R.drawable.ic_play, tint = LexColors.Surface, color = LexColors.Primary)
+            IconTile(R.drawable.ic_lesson, tint = LexColors.Surface, color = LexColors.Primary)
             Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
                 Text(
                     stringResource(R.string.home_continue),

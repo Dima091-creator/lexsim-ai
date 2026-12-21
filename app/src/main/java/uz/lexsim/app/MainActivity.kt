@@ -27,7 +27,11 @@ class MainActivity : ComponentActivity() {
         viewModelFactory {
             initializer {
                 val app = application as LexSimApplication
-                AppViewModel(createSavedStateHandle(), app.chatStore, { question, previous -> app.assistant.answer(question, previous) })
+                AppViewModel(
+                    createSavedStateHandle(), app.chatStore,
+                    correctSpeech = { uz.lexsim.app.ai.UzbekTranscript.correct(app.ai, it) },
+                    answer = { question, previous -> app.assistant.answer(question, previous) },
+                )
             }
         }
     }

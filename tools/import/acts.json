@@ -30,9 +30,29 @@
     "-6952742": ["Manfaatlar toʻqnashuvi toʻgʻrisida", "О конфликте интересов", "Закон «О конфликте интересов»"],
     "-3088008": ["Korrupsiyaga qarshi kurashish toʻgʻrisida", "О противодействии коррупции", "Закон «О противодействии коррупции»"],
     "-6561894": ["Hujjatlarning korrupsiyaga qarshi ekspertizasi toʻgʻrisida", "Об антикоррупционной экспертизе", "Закон «Об антикоррупционной экспертизе нормативно-правовых актов и их проектов»"],
-    "-5382974": ["Davlat xaridlari toʻgʻrisida", "О государственных закупках", "Закон «О государственных закупках»"]
+    "-5382974": ["Davlat xaridlari toʻgʻrisida", "О государственных закупках", "Закон «О государственных закупках»"],
+    "-5013007": ["Taʼlim toʻgʻrisida", "Об образовании", "Закон «Об образовании»"]
+  },
+  "summaries": {
+    "lex:-6257288:m408": {
+      "ru": "По общему правилу работодатель не может по своей инициативе уволить беременную сотрудницу. Исключения предусмотрены при ликвидации организации или её отдельного подразделения и при прекращении деятельности работодателя, если он индивидуальный предприниматель. Для срочного договора в статье есть отдельные правила.",
+      "uz": "Odatda ish beruvchi homilador xodimni oʻz tashabbusi bilan ishdan boʻshata olmaydi. Tashkilot yoki uning alohida boʻlinmasi tugatilsa yoki ish beruvchi yakka tartibdagi tadbirkor boʻlib, faoliyatini tugatsa, istisno bor. Muddatli shartnoma uchun alohida qoidalar amal qiladi."
+    },
+    "lex:-180552:m611": {
+      "ru": "Размер платы за жильё стороны согласуют в договоре. Владелец не может сам повысить плату, если такое изменение не предусмотрено законом или договором. Стоит проверить, что сказано в вашем договоре об изменении цены.",
+      "uz": "Ijara haqi shartnomada ikki tomonning kelishuvi bilan belgilanadi. Qonunda yoki shartnomada bunga ruxsat berilmagan boʻlsa, uy egasi ijara haqini bir tomonlama oshira olmaydi. Shartnomadagi narxni oʻzgartirish shartlarini koʻrib chiqishingiz mumkin."
+    },
+    "lex:-104720:m99": {
+      "ru": "Если родители не договорились о содержании несовершеннолетних детей, суд обычно взыскивает на одного ребёнка четверть ежемесячного заработка и другого дохода родителя, на двоих вместе треть, на троих и более половину. Суд может изменить долю с учётом обстоятельств семьи. Для каждого ребёнка установлен минимум в размере 26,5 процента минимального размера оплаты труда.",
+      "uz": "Voyaga yetmagan bolalar taʼminoti haqida kelishuv boʻlmasa, sud odatda ota yoki onaning oylik ish haqi va boshqa daromadidan bir bola uchun chorak qismini, ikki bola uchun jami uchdan bir qismini, uch va undan ortiq bola uchun yarmini undiradi. Sud oilaviy va moddiy holatni hisobga olib ulushni oʻzgartirishi mumkin. Har bir bola uchun eng kam miqdor mehnatga haq toʻlash eng kam miqdorining yigirma olti yarim foizidir."
+    },
+    "lex:-5013007:m47": {
+      "uz": "Talaba sifatida siz oʻquv dasturiga muvofiq sifatli taʼlim olish, taʼlim shaklini tanlash va taʼtil olish huquqiga egasiz. Siz haqorat, jismoniy va ruhiy zoʻravonlikdan himoyalanishga ham haqlisiz. Shuningdek, universitetingiz boshqaruviga oid masalalar muhokamasida qatnashishingiz mumkin.",
+      "ru": "Как студент вы имеете право на качественное образование в соответствии с учебной программой, выбор формы обучения и каникулы. У вас также есть право на защиту от оскорблений, физического и психологического насилия. Вы можете участвовать в обсуждении вопросов управления вузом."
+    }
   },
   "lexuz": {
+    "-5013007": {"file": "uz-5013007.html", "number": "O‘RQ-637", "adopted": "2020-09-23", "effective": "2020-09-24"},
     "-4704": {"file": "uz-4704.html", "number": "221-I", "adopted": "1996-04-26", "effective": "1996-05-17"},
     "-112314": {"file": "uz-112314.html", "number": "938-XII", "adopted": "1993-09-03", "effective": "1994-07-01"},
     "-5055690": {"file": "uz-5055690.html", "number": "O‘RQ-642", "adopted": "2020-10-20", "effective": "2021-01-21"}

@@ -32,6 +32,7 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -54,6 +55,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -197,6 +199,13 @@ private fun Dialog(
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.labelSmall,
         )
+        if (viewModel.checkingSpeech) {
+            Text(stringResource(R.string.chat_check_speech), style = MaterialTheme.typography.bodySmall)
+        } else if (viewModel.canUndoCorrection) {
+            TextButton(onClick = viewModel::undoCorrection) {
+                Text(stringResource(R.string.chat_undo_speech))
+            }
+        }
         InputBar(viewModel, voice, onAsk)
     }
 }
@@ -261,18 +270,7 @@ private fun Question(text: String, time: String, modifier: Modifier) {
         ) {
             Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), horizontalAlignment = Alignment.End) {
                 Text(text, style = MaterialTheme.typography.bodyLarge)
-                Row(
-                    Modifier.padding(top = 4.dp),
-                    Arrangement.spacedBy(4.dp),
-                    Alignment.CenterVertically,
-                ) {
-                    Text(time, style = MaterialTheme.typography.labelMedium)
-                    Icon(
-                        painterResource(R.drawable.ic_check_double),
-                        stringResource(R.string.chat_read),
-                        Modifier.size(16.dp),
-                    )
-                }
+                Text(time, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelMedium)
             }
         }
     }
@@ -299,10 +297,19 @@ private fun Answer(
     val laws = LocalLaws.current
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         when (answer.kind) {
+            AnswerKind.ADVICE -> {
+                Text(
+                    AnswerText(context, answer, laws).adviceNotice(),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(answer.right, style = MaterialTheme.typography.bodyLarge)
+            }
             AnswerKind.NOT_FOUND -> Text(stringResource(R.string.chat_no_answer), style = MaterialTheme.typography.bodyLarge)
-            AnswerKind.ARTICLES -> Text(stringResource(R.string.chat_only_articles), style = MaterialTheme.typography.bodyLarge)
-            AnswerKind.ANSWER -> {
-                AnswerTitle(R.string.chat_right)
+            AnswerKind.ARTICLES, AnswerKind.RATE_LIMITED, AnswerKind.UNAVAILABLE ->
+                Text(AnswerText(context, answer, null).forListening(), style = MaterialTheme.typography.bodyLarge)
+            AnswerKind.ANSWER, AnswerKind.LOCAL -> {
+                AnswerTitle(if (answer.kind == AnswerKind.LOCAL) R.string.chat_local_summary else R.string.chat_right)
                 Text(answer.right, style = MaterialTheme.typography.bodyLarge)
                 if (answer.steps.isNotEmpty()) AnswerTitle(R.string.chat_steps)
                 answer.steps.forEachIndexed { index, step -> Step(index + 1, step) }
@@ -315,12 +322,17 @@ private fun Answer(
             }
         }
         answer.sources.forEach { SourceCard(it, openArticle) }
+        if (!viewModel.isAnswering && answer.kind in listOf(AnswerKind.RATE_LIMITED, AnswerKind.UNAVAILABLE, AnswerKind.ARTICLES)) {
+            SecondaryButton(stringResource(R.string.chat_retry), { viewModel.retry(exchange.id) })
+        }
         SecondaryButton(
             stringResource(R.string.voice_listen),
             { voice.speak(AnswerText(context, answer, laws).forListening(), russian = answer.russian) },
             icon = R.drawable.ic_sound,
         )
-        if (answer.kind != AnswerKind.NOT_FOUND) AnswerActions(exchange, answer, viewModel)
+        if (answer.kind in listOf(AnswerKind.ANSWER, AnswerKind.ADVICE) || answer.sources.isNotEmpty()) {
+            AnswerActions(exchange, answer, viewModel)
+        }
     }
 }
 
@@ -362,10 +374,18 @@ private fun AnswerActions(exchange: Exchange, answer: LawAnswer, viewModel: AppV
     val rating = viewModel.ratings[exchange.id]
     val saved = exchange.id in viewModel.favorites
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        ActionIcon(R.drawable.ic_like, R.string.chat_like, rating == Rating.LIKE) {
+        ActionIcon(
+            if (rating == Rating.LIKE) R.drawable.ic_like_filled else R.drawable.ic_like,
+            R.string.chat_like,
+            rating == Rating.LIKE,
+        ) {
             viewModel.rate(exchange.id, Rating.LIKE)
         }
-        ActionIcon(R.drawable.ic_dislike, R.string.chat_dislike, rating == Rating.DISLIKE) {
+        ActionIcon(
+            if (rating == Rating.DISLIKE) R.drawable.ic_dislike_filled else R.drawable.ic_dislike,
+            R.string.chat_dislike,
+            rating == Rating.DISLIKE,
+        ) {
             viewModel.rate(exchange.id, Rating.DISLIKE)
         }
         ActionIcon(R.drawable.ic_copy, R.string.chat_copy) {
@@ -376,7 +396,7 @@ private fun AnswerActions(exchange: Exchange, answer: LawAnswer, viewModel: AppV
         }
         ActionIcon(R.drawable.ic_share, R.string.chat_share) { share(context, text()) }
         ActionIcon(
-            R.drawable.ic_bookmark,
+            if (saved) R.drawable.ic_bookmark_filled else R.drawable.ic_bookmark,
             if (saved) R.string.chat_saved else R.string.chat_save,
             saved,
         ) { viewModel.toggleFavorite(exchange.id) }
@@ -389,13 +409,13 @@ private fun share(context: Context, text: String) {
 }
 
 @Composable
-private fun ActionIcon(@DrawableRes icon: Int, description: Int, active: Boolean = false, onClick: () -> Unit) {
-    IconButton(onClick, Modifier.size(44.dp)) {
+private fun ActionIcon(@DrawableRes icon: Int, description: Int, active: Boolean? = null, onClick: () -> Unit) {
+    IconButton(onClick, Modifier.size(44.dp).semantics { if (active != null) selected = active }) {
         Icon(
             painterResource(icon),
             stringResource(description),
             Modifier.size(22.dp),
-            tint = if (active) LexColors.Primary else LexColors.InkSoft,
+            tint = if (active == true) LexColors.Primary else LexColors.InkSoft,
         )
     }
 }
